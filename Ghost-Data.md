@@ -15,11 +15,11 @@ Below is a table detailing each portion of the filename. The offset is in terms 
 | 0      | 2    | Type of Replay<br>`gs`: Player's Own Record<br>`sg`: Staff Ghost<br>`dg`: Downloaded Ghost<br>`rp`: MKTV Replay (completely different filename and file format) |
 | 2      | 2    | An identifier value that takes one of two forms:<br><ol><li>For `gs` & `sg` ghosts:<br>Simply the track ID minus 0x10<br><br></li><li>For `dg` ghosts:<br>Normally one of four possible values: `00`, `01`, `02`, `03`<br>This is likely because the game only lets you download 4 ghosts per track. This also allows the game to differentiate between ghosts which have otherwise identical data in the filename.</li></ol> |
 | 4      | 2    | [Track ID](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) |
-| 6      | 2    | [Character ID]() |
+| 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
 | 8      | 4    | Padding or Controller flag (?)<br>Seems to always have a value of `0000`, but I may not have enough ghosts to verify. |
-| 12     | 2    | [Kart ID]() |
-| 14     | 2    | [Tires ID]() |
-| 16     | 2    | [Glider ID]() |
+| 12     | 2    | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) |
+| 14     | 2    | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) |
+| 16     | 2    | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
 | 18     | 6    | Total Time<br>This is divided up into three sections. Each section is a big-endian hex string representation, with the first, middle, and final sections being one, two, and three characters in length respectively. The first, middle, and final sections represent the following respectively: <ol><li>Minutes</li><li>Seconds</li><li>Milliseconds</li></ol>To show how this works in practice, take an example value of `1170d8`.<br>`1` = 1 minute<br>`17` = 23 seconds<br>`0d8` = 216 milliseconds<br>Thus, `1170d8` represents a total time of 1:23.216. |
 | 24     | 6    | Lap 1 Splits (same format as above) |
 | 30     | 6    | Lap 2 Splits (same format as above) |
@@ -66,12 +66,12 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x24   | 4    | uint32 (Big Endian) | Second (?)    |
 
 ### Character and Vehicle Combination
-| Offset | Size | Format |   Description    |
-| ------ | ---- | ------ | ---------------- |
-| 0x2C   | 4    | uint32 | [Kart ID]()      |
-| 0x30   | 4    | uint32 | [Tires ID]()     |
-| 0x34   | 4    | uint32 | [Glider ID]()    |
-| 0x38   | 4    | uint32 | [Character ID]() |
+| Offset | Size | Format | Description |
+| ------ | ---- | ------ | ----------- |
+| 0x2C   | 4    | uint32 | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) |
+| 0x30   | 4    | uint32 | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) |
+| 0x34   | 4    | uint32 | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
+| 0x38   | 4    | uint32 | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
 
 ### Course Info
 | Offset  | Size | Format | Description |
