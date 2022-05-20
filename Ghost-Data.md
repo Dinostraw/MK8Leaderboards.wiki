@@ -82,8 +82,8 @@ When a new ghost is created, the timestamp from the user's local time is used an
 ### Mii Info
 | Offset  | Size |          Format          | Description |
 | ------- | ---- | ------------------------ | ----------- |
-| 0x25E   | 0x16 | UTF-16[] (Little Endian) | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
-| 0x28C   | 0x16 | UTF-16[] (Little Endian) | Mii Creator Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
+| 0x25E   | 0x14 | UTF-16[] (Little Endian) | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
+| 0x28C   | 0x14 | UTF-16[] (Little Endian) | Mii Creator Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
 
 ### Location Info
 | Offset | Size | Format | Description |
@@ -96,7 +96,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 ### Player Info
 | Offset | Size |        Format         | Description |
 | ------ | ---- | --------------------- | ----------- |
-| 0x304  | 0x16 | UTF-16[] (Big Endian) | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
+| 0x304  | 0x14 | UTF-16[] (Big Endian) | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
 
 ### Total Time and Lap Splits
 #### Lap 1 Time
