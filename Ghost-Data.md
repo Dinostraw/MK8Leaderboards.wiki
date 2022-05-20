@@ -72,7 +72,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x30   | 4    | uint32 | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) |
 | 0x34   | 4    | uint32 | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
 | 0x38   | 4    | uint32 | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
-| 0x3C   | 1    | uint8  | [Character Alt ID (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs/_edit#character-alt-ids)<br>Used only by Yoshi, Shy Guy, and Mii; defaults to `00` for all other characters
+| 0x3C   | 1    | uint8  | [Character Alt ID (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-alt-ids)<br>Used only by Yoshi, Shy Guy, and Mii; defaults to `00` for all other characters
 
 ### Course Info
 | Offset  | Size | Format | Description |
