@@ -4,39 +4,25 @@ Below are the IDs for each character and vehicle part in the game. Currently inc
 | ------------------ | ---- |
 | Mario              | 0x00 |
 | Luigi              | 0x01 |
-| Yoshi              | 0x04 |
+| Yoshi*             | 0x04 |
+| Toad               | 0x05 |
 | Koopa Troopa       | 0x07 |
 | Bowser             | 0x08 |
 | Wario              | 0x0A |
 | Lakitu             | 0x0F |
+| Shy Guy*           | 0x10 |
 | Morton             | 0x1C |
 | Mii                | 0x1D |
+| Tanooki Mario      | 0x1E |
 | Link               | 0x1F |
 | Male Villager      | 0x20 |
+| Cat Peach          | 0x22 |
 | Dry Bowser         | 0x23 |
 | Female Villager    | 0x24 |
 | Peach              | ???? |
 | Daisy              | ???? |
 | Rosalina           | ???? |
 | Metal Mario        | ???? |
-| Light-blue Yoshi   | ???? |
-| Black Yoshi        | ???? |
-| Red Yoshi          | ???? |
-| Yellow Yoshi       | ???? |
-| White Yoshi        | ???? |
-| Blue Yoshi         | ???? |
-| Pink Yoshi         | ???? |
-| Orange Yoshi       | ???? |
-| Toad               | ???? |
-| Shy Guy            | ???? |
-| Light-blue Shy Guy | ???? |
-| Black Shy Guy      | ???? |
-| Green Shy Guy      | ???? |
-| Yellow Shy Guy     | ???? |
-| White Shy Guy      | ???? |
-| Blue Shy Guy       | ???? |
-| Pink Shy Guy       | ???? |
-| Orange Shy Guy     | ???? |
 | Toadette           | ???? |
 | Baby Mario         | ???? |
 | Baby Luigi         | ???? |
@@ -52,9 +38,62 @@ Below are the IDs for each character and vehicle part in the game. Currently inc
 | Larry              | ???? |
 | Wendy              | ???? |
 | Ludwig             | ???? |
-| Tanooki Mario      | ???? |
-| Cat Peach          | ???? |
 | Isabelle           | ???? |
+
+## Character Alt IDs
+Yoshi, Shy Guy, and Mii also have variants which share the exact same Character ID. However, these alts are differentiated by their own IDs in an adjacent offset. Below are the following ID values for each character's set of alts.
+### Yoshi Alts
+|    Yoshi Color     |  ID  |
+| ------------------ | ---- |
+| (Green) Yoshi      | 0x00 |
+| Red Yoshi          | 0x01 (?) |
+| Blue Yoshi         | 0x02 (?) |
+| Light-blue Yoshi   | 0x03 |
+| Pink Yoshi         | 0x05 |
+| Orange Yoshi       | 0x08 |
+| Black Yoshi        | ???? |
+| Yellow Yoshi       | ???? |
+| White Yoshi        | ???? |
+
+
+
+### Shy Guy Alts
+|   Shy Guy Color    |  ID  |
+| ------------------ | ---- |
+| (Red) Shy Guy      | 0x00 |
+| Green Shy Guy      | 0x01 |
+| Blue Shy Guy       | 0x02 |
+| Light-blue Shy Guy | 0x03 |
+| Pink Shy Guy       | 0x05 (?) |
+| Orange Shy Guy     | 0x08 |
+| Black Shy Guy      | ???? |
+| Yellow Shy Guy     | ???? |
+| White Shy Guy      | ???? |
+
+### Mii Suits
+These are unlocked by touching the appropriate amiibo figure to the NFC module.
+|      Mii Suits       |  ID  |
+| -------------------- | ---- |
+| Normal Suit          | 0x00 |
+| Mario Suit           | ???? |
+| Luigi Suit           | ???? |
+| Peach Suit           | ???? |
+| Yoshi Suit           | ???? |
+| Donkey Kong Suit     | ???? |
+| Link Suit            | ???? |
+| Captain Falcon Suit  | ???? |
+| Kirby Suit           | ???? |
+| Samas Aran Suit      | ???? |
+| Fox McCloud Suit     | ???? |
+| Toad Suit            | ???? |
+| Bowser Suit          | ???? |
+| Wario Suit           | ???? |
+| Rosalina Suit        | ???? |
+| Pikmin Suit          | ???? |
+| Animal Crossing Suit | ???? |
+| Mega Man Suit        | ???? |
+| PAC-MAN Suit         | ???? |
+| Sonic Suit           | ???? |
 
 # Vehicle Body IDs
 ## Kart IDs
@@ -101,7 +140,6 @@ Below are the IDs for each character and vehicle part in the game. Currently inc
 | Jet Bike     | 0x15 |
 | Yoshi Bike   | 0x16 |
 | Master Cycle | 0x20 |
-
 
 ## ATV IDs
 |     ATV      |  ID  |
