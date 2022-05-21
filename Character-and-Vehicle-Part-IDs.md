@@ -56,29 +56,37 @@ Yoshi, Shy Guy, and Mii also have variants which share the exact same Character 
 | Orange            | Orange          | 0x08 | 8            |
 
 ### Mii Suits
-These are unlocked by touching the appropriate amiibo figure to the NFC module.
+These are unlocked by touching the appropriate amiibo figure to the NFC module. It appears that some suits can have multiple ID values. This could perhaps be the game tracking which amiibo figure was used to unlock the particular suit and the subsequently using that value thereafter.
 |      Mii Suits       |  ID  | ID (decimal) |
 | -------------------- | :--: | :----------: |
 | Normal Suit          | 0x00 | 0            |
-| Mario Suit           | ???? |
-| Luigi Suit           | ???? |
-| Peach Suit           | ???? |
-| Yoshi Suit           | ???? |
-| Donkey Kong Suit     | ???? |
-| Link Suit            | ???? |
-| Captain Falcon Suit  | ???? |
-| Kirby Suit           | ???? |
-| Samas Aran Suit      | ???? |
-| Fox McCloud Suit     | ???? |
-| Toad Suit            | ???? |
-| Bowser Suit          | ???? |
-| Wario Suit           | ???? |
-| Rosalina Suit        | ???? |
-| Pikmin Suit          | ???? |
-| Animal Crossing Suit | ???? |
-| Mega Man Suit        | ???? |
-| PAC-MAN Suit         | ???? |
-| Sonic Suit           | ???? |
+| Mario Suit           | 0x1B | 27           |
+| Luigi Suit           | 0x24 | 36           |
+| Yoshi Suit           | 0x2B<br>0x2C | 43<br>44 |
+| Peach Suit           | 0x37 | 55           |
+| Toad Suit            | 0x3E | 62           |
+| Donkey Kong Suit     | 0x47 | 71           |
+| Bowser Suit          | 0x4C | 76           |
+| Wario Suit           | 0x54 | 84           |
+| Pikmin Suit          | 0x58 (?) |
+| Captain Falcon Suit  | 0x5C | 92           |
+| Fox Suit             | 0x60 | 96           |
+| Varia Suit           | 0x6E | 110          |
+| Hylian Suit          | 0x74<br>0x76 | 116<br>118 |
+| Kirby Suit           | 0x87 | 135          |
+| Rosalina Suit        | 0x8C | 140          |
+| Animal Crossing Suit | 0x98 | 152          |
+| PAC-MAN Suit         | 0xA4 | 164          |
+| Mega Man Suit        | 0xA8 | 168          |
+| Sonic Suit           | 0xB6 | 182          |
+
+### Mii Weight Classes
+There appears to be an *additional* field at a separate offset, and this field is used to indicate the weight class of the Mii.
+| Weight Class |  ID  | ID (decimal) |
+| ------------ | :--: | :----------: |
+| Light        | 0x00 (?) |
+| Medium       | 0x01 (?) |
+| Heavy        | 0x02 | 2            |
 
 
 # Vehicle Body IDs
