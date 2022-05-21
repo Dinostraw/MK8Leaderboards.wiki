@@ -68,8 +68,7 @@ These are unlocked by touching the appropriate amiibo figure to the NFC module. 
 | Donkey Kong Suit     | 0x47 | 71           |
 | Bowser Suit          | 0x4C | 76           |
 | Wario Suit           | 0x54 | 84           |
-| Pikmin Suit          | 0x58 (?) |
-| Captain Falcon Suit  | 0x5C | 92           |
+| Captain Falcon Suit  | 0x58<br>0x5C | 88<br>92 |
 | Fox Suit             | 0x60 | 96           |
 | Varia Suit           | 0x6E | 110          |
 | Hylian Suit          | 0x74<br>0x76 | 116<br>118 |
@@ -79,6 +78,7 @@ These are unlocked by touching the appropriate amiibo figure to the NFC module. 
 | PAC-MAN Suit         | 0xA4 | 164          |
 | Mega Man Suit        | 0xA8 | 168          |
 | Sonic Suit           | 0xB6 | 182          |
+| Pikmin Suit          | ???? |
 
 ### Mii Weight Classes
 There appears to be an *additional* field at a separate offset, and this field is used to indicate the weight class of the Mii.
