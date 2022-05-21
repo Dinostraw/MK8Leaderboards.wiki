@@ -42,31 +42,18 @@ Below are the IDs for each character and vehicle part in the game. Currently inc
 
 ## Character Variant IDs
 Yoshi, Shy Guy, and Mii also have variants which share the exact same Character ID. These variants are instead differentiated by their own IDs in an adjacent offset. Below are the following ID values for each character's set of alts.
-### Yoshi Variants and Shy Guy Variants
-|    Yoshi Color     |  ID  | ID (decimal) |
-| ------------------ | :--: | :----------: |
-| (Green) Yoshi      | 0x00 | 0            |
-| Red Yoshi          | 0x01 | 1            |
-| Blue Yoshi         | 0x02 | 2            |
-| Light-blue Yoshi   | 0x03 | 3            |
-| Yellow Yoshi       | 0x04 | 4            |
-| Pink Yoshi         | 0x05 | 5            |
-| Black Yoshi        | 0x06 | 6            |
-| White Yoshi        | 0x07 | 7            |
-| Orange Yoshi       | 0x08 | 8            |
-
-### Shy Guy Variants
-|   Shy Guy Color    |  ID  | ID (decimal) |
-| ------------------ | :--: | :----------: |
-| (Red) Shy Guy      | 0x00 | 0            |
-| Green Shy Guy      | 0x01 | 1            |
-| Blue Shy Guy       | 0x02 | 2            |
-| Light-blue Shy Guy | 0x03 | 3            |
-| Yellow Shy Guy     | 0x04 | 4            |
-| Pink Shy Guy       | 0x05 | 5            |
-| Black Shy Guy      | 0x06 | 6            |
-| White Shy Guy      | 0x07 | 7            |
-| Orange Shy Guy     | 0x08 | 8            |
+### Yoshi and Shy Guy Color Variants
+|    Yoshi Color    |  Shy Guy Color  |  ID  | ID (decimal) |
+| ----------------- | --------------- | :--: | :----------: |
+| Default (*Green*) | Default (*Red*) | 0x00 | 0            |
+| *Red*             | *Green*         | 0x01 | 1            |
+| Blue              | Blue            | 0x02 | 2            |
+| Light-blue        | Light-blue      | 0x03 | 3            |
+| Yellow            | Yellow          | 0x04 | 4            |
+| Pink              | Pink            | 0x05 | 5            |
+| Black             | Black           | 0x06 | 6            |
+| White             | White           | 0x07 | 7            |
+| Orange            | Orange          | 0x08 | 8            |
 
 ### Mii Suits
 These are unlocked by touching the appropriate amiibo figure to the NFC module.
