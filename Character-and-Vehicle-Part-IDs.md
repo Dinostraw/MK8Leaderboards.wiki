@@ -35,7 +35,7 @@ Below are the IDs for each character and vehicle part in the game. Currently inc
 | Tanooki Mario      | 0x1E | 30           |
 | Link               | 0x1F | 31           |
 | Male Villager      | 0x20 | 32           |
-| Isabelle           | 0x21 (?) |            |
+| Isabelle           | 0x21 | 33           |
 | Cat Peach          | 0x22 | 34           |
 | Dry Bowser         | 0x23 | 35           |
 | Female Villager    | 0x24 | 36           |
@@ -62,10 +62,10 @@ Yoshi, Shy Guy, and Mii also have variants which share the exact same Character 
 | Green Shy Guy      | 0x01 | 1            |
 | Blue Shy Guy       | 0x02 | 2            |
 | Light-blue Shy Guy | 0x03 | 3            |
-| Yellow Shy Guy     | 0x04 (?) |
-| Pink Shy Guy       | 0x05 (?) |
-| Black Shy Guy      | 0x06 (?) |
-| White Shy Guy      | 0x07 (?) |
+| Yellow Shy Guy     | 0x04 | 4            |
+| Pink Shy Guy       | 0x05 | 5            |
+| Black Shy Guy      | 0x06 | 6            |
+| White Shy Guy      | 0x07 | 7            |
 | Orange Shy Guy     | 0x08 | 8            |
 
 ### Mii Suits
