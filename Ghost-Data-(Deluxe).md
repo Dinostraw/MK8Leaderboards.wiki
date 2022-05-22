@@ -4,13 +4,13 @@ Special thanks to [Adam](https://gbatemp.net/threads/post-your-wiiu-cheat-codes-
 The game is unable to download or playback times that are exactly 0:00.000. The player can also never get a time that is slower than 9:59.999, since the game simply ends the Time Trial run instantly once it hits this time. Additionally, if a player manages to complete a Time Trial run with a time of 5:00.000 or slower, then the game will not create a ghost for this run. Therefore, the slowest possible time that one can achieve in this game while still being able to save the ghost data is a 4:59.999. (The slowest possible times are actually a 4:59.983 on both Mount Wario and Big Blue and a 4:59.984 on Tour Paris Promenade, and this is because each of these tracks have timer oddities.)
 
 # Filename Format
-Mario Kart 8 Deluxe ghost files take the `.dat` extension. The filenames for these ghost files also have a special format that must be followed. This is done so that whenever a user previews a ghost on the ghost selection screen, the game can quickly load the relevant data without needing to directly access a particular ghost file's contents. Below are a few sample ghost filenames. (Note that spaces are added for clarity, no filename ever contains a space.)
+Mario Kart 8 Deluxe ghost files take the `.dat` extension. The filenames for these ghost files also have a special format that must be followed. This is done so that whenever a user previews a ghost on the ghost selection screen, the game can quickly load the relevant data without needing to directly access a particular ghost file's contents. So for any data value that spans more than a single byte (take each character in the Player name for instance), then the byte order will be the reverse of what appears in the actual ghost data. Below are a few sample ghost filenames. (Note that spaces are added for clarity, no filename ever contains a space.)
 <pre>sg 1e 2e 0a 00 00 06 07 02 2090ab 02b31b 02a2b9 02a2a7 000000 000000 000000 000000 004e0069006e2605004d0069007a00750068006f 4a50 000000.dat
 sg 37 52 10 06 00 17 00 00 21432d 02f3aa 02e17a 02e1f1 000000 000000 000000 000000 004e0069006e2605004600610075007300740069 4652 000000.dat
 fg 2d 3d 15 00 00 19 0f 03 03b2fd 00a1ca 008253 00730c 0080aa 008016 0081aa 00813a 004e0069006e2605004c0065006f006e0065006c 5553 000000.dat
 fg 2f 3f 01 00 00 1b 03 09 10d204 01a10a 015190 019352 000000 000000 000000 000000 004e0069006e2605005200690065000000060000 4a50 000000.dat
 </pre>
-Below is a table detailing each portion of the filename. The offset is in terms of characters. The offset and size values are also in _decimal_ to make counting easier in this instance.
+Below is a table detailing each portion of the filename. For some reason, data that was originally more than one byte long gets represented as big-endian hex strings despite the fact that the ghost data itself is formatted as little-endian. The offset is in terms of characters. The offset and size values are also in _decimal_ to make counting easier in this instance.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0      | 2    | Type of Replay<br>`gs`: Player's Own Record<br>`sg`: 150cc Staff Ghost<br>`fg`: 200cc Staff Ghost<br>`dg`: Downloaded Ghost<br>`rp`: MKTV Replay (completely different filename and file format) |
@@ -30,8 +30,8 @@ Below is a table detailing each portion of the filename. The offset is in terms 
 | 48     | 6    | Lap 5 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
 | 54     | 6    | Lap 6 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
 | 60     | 6    | Lap 7 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
-| 66     | 40   | Mii Name (represented as a hex string that follows a UTF-16 Little-Endian format) |
-| 106    | 4    | Country / Region ID (?) (represented as a big-endian hex string, which is flipped from the byte order that appears in the ghost data itself) |
+| 66     | 40   | Player Name (represented as a hex string that follows a UTF-16 Big-Endian format) |
+| 106    | 4    | Country / Region ID (?) (represented as a big-endian hex string) |
 | 110    | 6    | Padding (?)<br>Seems to always be `000000`. |
 
 ---
