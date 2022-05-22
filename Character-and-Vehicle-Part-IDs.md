@@ -74,11 +74,11 @@ These are unlocked by touching the appropriate amiibo figure to the NFC module. 
 | Hylian Suit          | 0x74<br>0x76 | 116<br>118 |
 | Kirby Suit           | 0x87 | 135          |
 | Rosalina Suit        | 0x8C | 140          |
+| Pikmin Suit          | 0x90 | 144          |
 | Animal Crossing Suit | 0x98 | 152          |
 | PAC-MAN Suit         | 0xA4 | 164          |
 | Mega Man Suit        | 0xA8 | 168          |
 | Sonic Suit           | 0xB6 | 182          |
-| Pikmin Suit          | ???? |
 
 ### Mii Weight Classes
 There appears to be an *additional* field at a separate offset, and this field is used to indicate the weight class of the Mii.
