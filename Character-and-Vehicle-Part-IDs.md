@@ -71,7 +71,7 @@ These are unlocked by touching the appropriate amiibo figure to the NFC module. 
 | Captain Falcon Suit  | 0x58<br>0x5C | 88<br>92 |
 | Fox Suit             | 0x60 | 96           |
 | Varia Suit           | 0x6E | 110          |
-| Hylian Suit          | 0x74<br>0x76 | 116<br>118 |
+| Hylian Suit          | 0x74<br>0x75<br>0x76 | 116<br>117<br>118 |
 | Kirby Suit           | 0x87 | 135          |
 | Rosalina Suit        | 0x8C | 140          |
 | Pikmin Suit          | 0x90 | 144          |
