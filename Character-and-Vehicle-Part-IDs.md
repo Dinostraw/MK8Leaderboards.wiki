@@ -1,4 +1,4 @@
-Below are the IDs for each character and vehicle part in the game. Currently incomplete.
+Below are the IDs for each character and vehicle part in the game. **Characters and vehicle parts that are marked with (DX) are exclusive to Mario Kart 8 Deluxe.** These Deluxe-exclusive IDs will also be visually sectioned off in each respective table. Currently incomplete.
 # Character IDs
 |     Character      |  ID  | ID (decimal) |
 | ------------------ | :--: | :----------: |
@@ -39,9 +39,16 @@ Below are the IDs for each character and vehicle part in the game. Currently inc
 | Cat Peach          | 0x22 | 34           |
 | Dry Bowser         | 0x23 | 35           |
 | Female Villager    | 0x24 | 36           |
+|||
+| Gold Mario (DX)    | 0x25 | 37           |
+| Dry Bones (DX)     | 0x26 | 38           |
+| Bowser Jr. (DX)    | 0x27 | 39           |
+| King Boo (DX)      | 0x28 | 40           |
+| Inkling Girl (DX)  | 0x29 | 41           |
+| Inkling Boy (DX)   | 0x2A | 42           |
 
 ## Character Variant IDs
-Yoshi, Shy Guy, and Mii also have variants which share the exact same Character ID. These variants are instead differentiated by their own IDs in an adjacent offset. Below are the following ID values for each character's set of alts.
+Yoshi, Shy Guy, both Inklings, Link, and Mii also have variants which share the exact same Character ID. These variants are instead differentiated by their own IDs in an adjacent offset. Below are the following ID values for each character's set of alts.
 ### Yoshi and Shy Guy Color Variants
 |    Yoshi Color    |  Shy Guy Color  |  ID  | ID (decimal) |
 | ----------------- | --------------- | :--: | :----------: |
@@ -54,6 +61,21 @@ Yoshi, Shy Guy, and Mii also have variants which share the exact same Character 
 | Black             | Black           | 0x06 | 6            |
 | White             | White           | 0x07 | 7            |
 | Orange            | Orange          | 0x08 | 8            |
+
+### Inkling Girl and Inkling Boy Color Variants (Deluxe Only)
+Inkling Girl and Inkling Boy were introduced in Deluxe, so these characters and thus their color variants are exclusive to Deluxe.
+|    Girl Color    |   Boy Color    |  ID  | ID (decimal) |
+| ---------------- | -------------- | :--: | :----------: |
+| Default (Orange) | Default (Blue) | 0x00 | 0            |
+| Lime Green (?)   | Purple         | 0x01 | 1            |
+| Magenta (?)      | Teal (?)       | 0x02 (?) | 
+
+### Link Outfit Variants (Deluxe Only)
+Version 1.6.0 was a free update which was themed around The Legend of Zelda: Breath of the Wild (BotW). It provided new vehicle parts themed after BotW and also gave Link an extra outfit in the form of the Champion's Tunic.
+|      Outfit      |  ID  | ID (decimal) |
+| ---------------- | :--: | :----------: |
+| Normal           | 0x00 | 0            |
+| Champion's Tunic | 0x01 (?) | 
 
 ### Mii Suits
 These are unlocked by touching the appropriate amiibo figure to the NFC module. It appears that some suits can have multiple ID values. This could perhaps be the game tracking which amiibo figure was used to unlock the particular suit and the subsequently using that value thereafter.
@@ -79,6 +101,8 @@ These are unlocked by touching the appropriate amiibo figure to the NFC module. 
 | PAC-MAN Suit         | 0xA4 | 164          |
 | Mega Man Suit        | 0xA8 | 168          |
 | Sonic Suit           | 0xB6 | 182          |
+|||
+| Inkling Suit (DX)    | ???? |
 
 ### Mii Weight Classes
 There appears to be an *additional* field at a separate offset, and this field is used to indicate the weight class of the Mii.
@@ -115,6 +139,8 @@ There appears to be an *additional* field at a separate offset, and this field i
 | B Dasher           | 0x1F | 31           |
 | Streetle           | 0x23 | 35           |
 | P-Wing             | 0x24 | 36           |
+|||
+| Koopa Clown (DX)   | ???? |
 
 ## Outward Bike IDs
 | Outward Bike  |  ID  | ID (decimal) |
@@ -125,6 +151,8 @@ There appears to be an *additional* field at a separate offset, and this field i
 | Varmint       | 0x13 | 19           |
 | Mr. Scooty    | 0x14 | 20           |
 | City Tripper  | 0x25 | 37           |
+|||
+| Master Cycle Zero (DX) | ????
 
 ## Inward Bike IDs
 | Inward Bike  |  ID  | ID (decimal) |
@@ -142,6 +170,9 @@ There appears to be an *additional* field at a separate offset, and this field i
 | Wild Wiggler | 0x18 | 24           |
 | Teddy Buggy  | 0x19 | 25           |
 | Bone Rattler | 0x26 | 38           |
+|||
+| Splat Buggy (DX) | ???? |
+| Inkstriker (DX)  | ????
 
 
 # Tires IDs
@@ -168,6 +199,8 @@ There appears to be an *additional* field at a separate offset, and this field i
 | GLA Tires      | 0x12 | 18           |
 | Triforce Tires | 0x13 | 19           |
 | Leaf Tires     | 0x14 | 20           |
+|||
+| Ancient Tires (DX) | ????
 
 
 # Glider IDs
@@ -187,3 +220,5 @@ There appears to be an *additional* field at a separate offset, and this field i
 | Gold Glider   | 0x0B | 11           |
 | Hylian Kite   | 0x0C | 12           |
 | Paper Glider  | 0x0D | 13           |
+|||
+| Paraglider (DX) | ????
