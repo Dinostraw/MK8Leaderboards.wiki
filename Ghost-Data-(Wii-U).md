@@ -5,10 +5,10 @@ The game is unable to download or playback times that are exactly 0:00.000. The 
 
 # Filename Format
 Mario Kart 8 ghost files take the `.dat` extension. The filenames for these ghost files also have a special format that must be followed. This is done so that whenever a user previews a ghost on the ghost selection screen, the game can quickly load the relevant data without needing to directly access a particular ghost file's contents. Below are a few sample ghost filenames. (Note that spaces are added for clarity, no filename ever contains a space.)
-<pre>gs 14 24 07 0000 00 03 06 20d377 02f3d5 02a21e 02b16c 93b3e7 93b3e7 00570069006c006c00690061006d000000000000 31 0000                .dat
-gs 0c 1c 00 0000 00 00 00 2031ba 02a0b5 028190 02835d 93b3e7 93b3e7 00570069006c006c00690061006d000000000000 31 000000              .dat
-sg 23 33 1f 0000 20 13 0c 20b09c 02d00b 02b0e2 02a397 93b3e7 93b3e7 004e0069006e26050043006c0061007500640069 6e 000000              .dat
-dg 00 26 1d 0000 1d 0f 0b 000004 00000c 000003 000000 93b3e7 93b3e7 004f006c006900760069006100200048002e0000 9a 000000 93b3e793b3e7 .dat</pre>
+<pre>gs 14 24 07 00 00 00 03 06 20d377 02f3d5 02a21e 02b16c 93b3e7 93b3e7 00570069006c006c00690061006d000000000000 31 0000                .dat
+gs 0c 1c 00 00 00 00 00 00 2031ba 02a0b5 028190 02835d 93b3e7 93b3e7 00570069006c006c00690061006d000000000000 31 000000              .dat
+sg 23 33 1f 00 00 20 13 0c 20b09c 02d00b 02b0e2 02a397 93b3e7 93b3e7 004e0069006e26050043006c0061007500640069 6e 000000              .dat
+dg 00 26 1d 00 00 1d 0f 0b 000004 00000c 000003 000000 93b3e7 93b3e7 004f006c006900760069006100200048002e0000 9a 000000 93b3e793b3e7 .dat</pre>
 Below is a table detailing each portion of the filename. The offset is in terms of characters. The offset and size values are also in _decimal_ to make counting easier in this instance.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
@@ -16,7 +16,8 @@ Below is a table detailing each portion of the filename. The offset is in terms 
 | 2      | 2    | An identifier value that takes one of two forms:<br><ol><li>For `gs` & `sg` ghosts:<br>Simply the track ID minus 0x10<br><br></li><li>For `dg` ghosts:<br>Normally one of four possible values: `00`, `01`, `02`, `03`<br>This is likely because the game only lets you download 4 ghosts per track. This also allows the game to differentiate between ghosts which have otherwise identical data in the filename.</li></ol> |
 | 4      | 2    | [Track ID](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) |
 | 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
-| 8      | 4    | Padding or Controller flag (?)<br>Seems to always have a value of `0000`, but I may not have enough ghosts to verify. |
+| 8      | 2    | [Character Variant ID (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Only used by Yoshi, Shy Guy, and Mii. All other characters default to a value of `00`. |
+| 10     | 2    | [Mii Weight Class ID (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Only used by Mii. All other characters default to a value of `00`. |
 | 12     | 2    | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) |
 | 14     | 2    | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) |
 | 16     | 2    | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
