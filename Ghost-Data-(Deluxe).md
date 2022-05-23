@@ -39,12 +39,19 @@ Below is a table detailing each portion of the filename. For some reason, data t
 # Ghost Data Format
 Ghost data can either be extracted directly from the game and its save data or be downloaded from the leaderboards server by using the [HTTP](https://anynet.readthedocs.io/en/latest/reference/http/) module from the [anynet](https://github.com/kinnay/anynet) package alongside the [DataStoreGetParam](https://github.com/Kinnay/NintendoClients/wiki/Data-Store-Protocol#datastorepreparegetparam-structure) class from the [Nintendo Clients](https://github.com/kinnay/NintendoClients) package. Below are some of the known offsets and their descriptions. **Assume everything to be *Little-Endian* unless otherwise specified.**
 
-## Header
+## Additional Header
+Ghost data that either was set by the player themselves in-game or was downloaded from the leaderboards in-game has an additional 0x48-byte header at the very beginning of the data. **This header does not exist in staff ghost data nor in ghost data that is downloaded using the Nintendo Clients package.** While most of this 0x48-byte header is unknown, below is some information that is known about it.
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+| 0x04   | 4    | Unknown, but the hex values are always the same:<br>`43 54 47 30` (or `0GTC` when converting each byte to ASCII) |
+
+## Information Section
+The remaining offset values will assume that the additional 0x48 bytes of header data are **not present** in the ghost file, so if you're using ghost data that was either set in-game or downloaded in-game, then add an additional 0x48 to each of the offsets below.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0x00   | 8    | Unknown, but the hex values are always the same:<br>`00 0C 00 00 00 00 20 00` |
 
-## Timestamp
+### Timestamp
 When a new ghost is created, the timestamp from the user's local time is used and included in the ghost data.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
@@ -56,7 +63,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x20   | 4    | uint32 | Minute (?)    |
 | 0x24   | 4    | uint32 | Second (?)    |
 
-## Character and Vehicle Combination
+### Character and Vehicle Combination
 It is currently unclear why each of these values occur at two separate offsets and in the exact same sequence.
 |    Offsets    | Size | Format | Description |
 | ------------- | ---- | ------ | ----------- |
@@ -67,41 +74,41 @@ It is currently unclear why each of these values occur at two separate offsets a
 | 0x06C & 0x220 | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, Link (?), and Mii; defaults to `00` for all other characters
 | 0x06D & 0x221 | 1    | uint8  | [Mii Weight Class (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Seems to be used only by runs which use Mii; defaults to `00` for all other characters
 
-## Course Info
+### Course Info
 | Offset  | Size | Format | Description |
 | ------- | ---- | ------ | ----------- |
 | 0x1CC   | 4    | uint32 | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 
-## Player Info
+### Player Info
 | Offset  | Size |  Format  | Description |
 | ------- | ---- | -------- | ----------- |
 | 0x254   | 0x14 | UTF-16[] | Mii Name    |
 | 0x2A0   | 0x04 | uint32   | Country / Region ID (?) |
 | 0x300   | 0x14 | UTF-16[] | Player Name (Nickname on the User Profile) |
 
-## Total Time and Lap Splits
-### Lap 1 Time
+### Total Time and Lap Splits
+#### Lap 1 Time
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
 | 0x334  | 1    | uint8  | Minutes       |
 | 0x335  | 1    | uint8  | Seconds       |
 | 0x336  | 2    | uint16 | Milliseconds  |
 
-### Lap 2 Time
+#### Lap 2 Time
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
 | 0x33C  | 1    | uint8  | Minutes       |
 | 0x33D  | 1    | uint8  | Seconds       |
 | 0x33E  | 2    | uint16 | Milliseconds  |
 
-### Lap 3 Time
+#### Lap 3 Time
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
 | 0x344  | 1    | uint8  | Minutes       |
 | 0x345  | 1    | uint8  | Seconds       |
 | 0x346  | 2    | uint16 | Milliseconds  |
 
-### Lap 4 Time
+#### Lap 4 Time
 Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
@@ -109,7 +116,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | 0x34D  | 1    | uint8  | Seconds       |
 | 0x34E  | 2    | uint16 | Milliseconds  |
 
-### Lap 5 Time
+#### Lap 5 Time
 Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
@@ -117,7 +124,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | 0x355  | 1    | uint8  | Seconds       |
 | 0x356  | 2    | uint16 | Milliseconds  |
 
-### Lap 6 Time
+#### Lap 6 Time
 Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
@@ -125,7 +132,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | 0x35D  | 1    | uint8  | Seconds       |
 | 0x35E  | 2    | uint16 | Milliseconds  |
 
-### Lap 7 Time
+#### Lap 7 Time
 Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
@@ -133,7 +140,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | 0x365  | 1    | uint8  | Seconds       |
 | 0x366  | 2    | uint16 | Milliseconds  |
 
-### Lap 8 Time
+#### Lap 8 Time
 All ghost data seems to contain filler values across the 4 bytes which make up a lap time. This filler value is `09 3B E7 03`, which is equivalent to a time of 9:59.999. This suggests that the developers left room for a track in Time Trials to last for up to 10 laps, but the offsets for this, Lap 9, and Lap 10 currently go unused by any track in the game. It's interesting that this data isn't simply all zeros, since for tracks other than GCN Baby Park, laps 4 through 7 simply contain zero values at each offset.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
@@ -141,7 +148,7 @@ All ghost data seems to contain filler values across the 4 bytes which make up a
 | 0x36D  | 1    | uint8  | Seconds       |
 | 0x36E  | 2    | uint16 | Milliseconds  |
 
-### Lap 9 Time
+#### Lap 9 Time
 All ghost data seems to contain filler values that read `09 3B E7 03`, refer to Lap 8 for the full explanation.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
@@ -149,7 +156,7 @@ All ghost data seems to contain filler values that read `09 3B E7 03`, refer to 
 | 0x375  | 1    | uint8  | Seconds       |
 | 0x376  | 2    | uint16 | Milliseconds  |
 
-### Lap 10 Time
+#### Lap 10 Time
 All ghost data seems to contain filler values that read `09 3B E7 03`, refer to Lap 8 for the full explanation.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
@@ -157,7 +164,7 @@ All ghost data seems to contain filler values that read `09 3B E7 03`, refer to 
 | 0x37D  | 1    | uint8  | Seconds       |
 | 0x37E  | 2    | uint16 | Milliseconds  |
 
-### Total Time
+#### Total Time
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
 | 0x384  | 1    | uint8  | Minutes       |
