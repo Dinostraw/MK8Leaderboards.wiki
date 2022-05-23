@@ -114,45 +114,46 @@ There appears to be an *additional* field at a separate offset, and this field i
 
 
 # Vehicle Body IDs
+Below are the IDs for each vehicle body. They will be divided into four distinct categories: karts, outward bikes, inward bikes, and ATVs. There is a gap in the ID values for the vehicle bodies on Wii U, so when Deluxe released, a few of the vehicle bodies' IDs were downshifted in order to close the gap. Thus, both ID values will be listed for a part *if and only if* its Wii U ID differs from its Deluxe ID.
 ## Kart IDs
-|        Kart        |  ID  | ID (decimal) |
-| ------------------ | :--: | :----------: |
-| Standard Kart      | 0x00 | 0            |
-| Pipe Frame         | 0x01 | 1            |
-| Mach 8             | 0x02 | 2            |
-| Steel Driver       | 0x03 | 3            |
-| Cat Cruiser        | 0x04 | 4            |
-| Circuit Special    | 0x05 | 5            |
-| Tri-Speeder        | 0x06 | 6            |
-| Badwagon           | 0x07 | 7            |
-| Prancer            | 0x08 | 8            |
-| Biddybuggy         | 0x09 | 9            |
-| Landship           | 0x0A | 10           |
-| Sneeker            | 0x0B | 11           |
-| Sports Coupe       | 0x0C | 12           |
-| Gold Standard      | 0x0D | 13           |
-| GLA                | 0x1A | 26           |
-| W 25 Silver Arrow  | 0x1B | 27           |
-| 300 SL Roadster    | 0x1C | 28           |
-| Blue Falcon        | 0x1D | 29           |
-| Tanooki Kart       | 0x1E | 30           |
-| B Dasher           | 0x1F | 31           |
-| Streetle           | 0x23 | 35           |
-| P-Wing             | 0x24 | 36           |
+|       Kart        |  ID  | ID (decimal) |
+| ----------------- | ---- | ------------ |
+| Standard Kart     | 0x00 | 0            |
+| Pipe Frame        | 0x01 | 1            |
+| Mach 8            | 0x02 | 2            |
+| Steel Driver      | 0x03 | 3            |
+| Cat Cruiser       | 0x04 | 4            |
+| Circuit Special   | 0x05 | 5            |
+| Tri-Speeder       | 0x06 | 6            |
+| Badwagon          | 0x07 | 7            |
+| Prancer           | 0x08 | 8            |
+| Biddybuggy        | 0x09 | 9            |
+| Landship          | 0x0A | 10           |
+| Sneeker           | 0x0B | 11           |
+| Sports Coupe      | 0x0C | 12           |
+| Gold Standard     | 0x0D | 13           |
+| GLA               | 0x1A | 26           |
+| W 25 Silver Arrow | 0x1B | 27           |
+| 300 SL Roadster   | 0x1C | 28           |
+| Blue Falcon       | 0x1D | 29           |
+| Tanooki Kart      | 0x1E | 30           |
+| B Dasher          | 0x1F | 31           |
+| Streetle          | 0x23 (Wii U)<br>0x21 (Deluxe) | 35 (Wii U)<br>33 (Deluxe) |
+| P-Wing            | 0x24 (Wii U)<br>0x22 (Deluxe) | 36 (Wii U)<br>34 (Deluxe) |
 |||
-| Koopa Clown (DX)   | ???? |
+| Koopa Clown (DX)  | N/A (Wii U)<br>0x25 (Deluxe) | N/A (Wii U)<br>37 (Deluxe) |
 
 ## Outward Bike IDs
-| Outward Bike  |  ID  | ID (decimal) |
-| ------------- | :--: | :----------: |
-| Standard Bike | 0x0E | 14           |
-| The Duke      | 0x11 | 17           |
-| Flame Rider   | 0x12 | 18           |
-| Varmint       | 0x13 | 19           |
-| Mr. Scooty    | 0x14 | 20           |
-| City Tripper  | 0x25 | 37           |
+|      Outward Bike      |  ID  | ID (decimal) |
+| ---------------------- | ---- | ------------ |
+| Standard Bike          | 0x0E | 14           |
+| The Duke               | 0x11 | 17           |
+| Flame Rider            | 0x12 | 18           |
+| Varmint                | 0x13 | 19           |
+| Mr. Scooty             | 0x14 | 20           |
+| City Tripper           | 0x25 (Wii U)<br>0x23 (Deluxe) | 37 (Wii U)<br>35 (Deluxe) |
 |||
-| Master Cycle Zero (DX) | ????
+| Master Cycle Zero (DX) | N/A (Wii U)<br>0x28 (?) (Deluxe) | N/A (Wii U)<br>???? (Deluxe)      |
 
 ## Inward Bike IDs
 | Inward Bike  |  ID  | ID (decimal) |
@@ -164,15 +165,15 @@ There appears to be an *additional* field at a separate offset, and this field i
 | Master Cycle | 0x20 | 32           |
 
 ## ATV IDs
-|     ATV      |  ID  | ID (decimal) |
-| ------------ | :--: | :----------: |
-| Standard ATV | 0x17 | 23           |
-| Wild Wiggler | 0x18 | 24           |
-| Teddy Buggy  | 0x19 | 25           |
-| Bone Rattler | 0x26 | 38           |
+|       ATV        |  ID  | ID (decimal) |
+| ---------------- | ---- | ------------ |
+| Standard ATV     | 0x17 | 23           |
+| Wild Wiggler     | 0x18 | 24           |
+| Teddy Buggy      | 0x19 | 25           |
+| Bone Rattler     | 0x26 (Wii U)<br>0x24 (Deluxe) | 38 (Wii U)<br>36 (Deluxe) |
 |||
-| Splat Buggy (DX) | ???? |
-| Inkstriker (DX)  | ????
+| Splat Buggy (DX) | N/A (Wii U)<br>0x26 (Deluxe) | N/A (Wii U)<br>38 (Deluxe) |
+| Inkstriker (DX)  | N/A (Wii U)<br>0x27 (Deluxe) | N/A (Wii U)<br>39 (Deluxe) |
 
 
 # Tires IDs
@@ -185,7 +186,7 @@ There appears to be an *additional* field at a separate offset, and this field i
 | Slick          | 0x04 | 4            |
 | Metal          | 0x05 | 5            |
 | Button         | 0x06 | 6            |
-| Off Road       | 0x07 | 7            |
+| Off-Road       | 0x07 | 7            |
 | Sponge         | 0x08 | 8            |
 | Wood           | 0x09 | 9            |
 | Cushion        | 0x0A | 10           |
@@ -194,13 +195,13 @@ There appears to be an *additional* field at a separate offset, and this field i
 | Azure Roller   | 0x0D | 13           |
 | Crimson Slim   | 0x0E | 14           |
 | Cyber Slick    | 0x0F | 15           |
-| Retro Off Road | 0x10 | 16           |
+| Retro Off-Road | 0x10 | 16           |
 | Gold Tires     | 0x11 | 17           |
 | GLA Tires      | 0x12 | 18           |
 | Triforce Tires | 0x13 | 19           |
 | Leaf Tires     | 0x14 | 20           |
 |||
-| Ancient Tires (DX) | ????
+| Ancient Tires (DX) | 0x15 (?)
 
 
 # Glider IDs
@@ -221,4 +222,4 @@ There appears to be an *additional* field at a separate offset, and this field i
 | Hylian Kite   | 0x0C | 12           |
 | Paper Glider  | 0x0D | 13           |
 |||
-| Paraglider (DX) | ????
+| Paraglider (DX) | 0x0E (?)
