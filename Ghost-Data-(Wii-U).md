@@ -27,7 +27,7 @@ Below is a table detailing each portion of the filename. The offset is in terms 
 | 36     | 6    | Lap 3 Splits (same format as above) |
 | 42     | 6    | Lap 4 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `93b3e7`, which represents a time of 9:59.999. |
 | 48     | 6    | Lap 5 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `93b3e7`. |
-| 54     | 40   | Mii Name (represented as a hex string that follows a UTF-16 Big Endian format) |
+| 54     | 40   | Mii Name (represented as a hex string that follows a UTF-16 Big-Endian format) |
 | 94     | 2    | [Country ID](https://docs.google.com/spreadsheets/d/1mSAomO_msfNllNsPeXbgU6UbJaGV5t6NvbZi6ebPFx4) |
 | 96     | 4/6  | Padding (?)<br>Seems to always be either `0000` or `000000`. Although it isn't entirely known what causes it to be either 4 or 6 characters in length, this portion _must_ be 6 characters in length in the following cases:<ul><li>If the ghost is either a staff ghost or a downloaded ghost</li><li>If there is more information in the filename that follows this portion</li></ul>
 
@@ -40,13 +40,13 @@ The following portions are not included in every ghost's filename. Although it i
 ---
 
 # Ghost Data Format
-Ghost data can either be extracted directly from the game and its save data or be downloaded from the leaderboards server by using the [HTTP](https://anynet.readthedocs.io/en/latest/reference/http/) module from the [anynet](https://github.com/kinnay/anynet) package alongside the [DataStoreGetParam](https://github.com/Kinnay/NintendoClients/wiki/Data-Store-Protocol#datastorepreparegetparam-structure) class from the [Nintendo Clients](https://github.com/kinnay/NintendoClients) package.
+Ghost data can either be extracted directly from the game and its save data or be downloaded from the leaderboards server by using the [HTTP](https://anynet.readthedocs.io/en/latest/reference/http/) module from the [anynet](https://github.com/kinnay/anynet) package alongside the [DataStoreGetParam](https://github.com/Kinnay/NintendoClients/wiki/Data-Store-Protocol#datastorepreparegetparam-structure) class from the [Nintendo Clients](https://github.com/kinnay/NintendoClients) package. **Assume everything to be *Big-Endian* unless otherwise specified.**
 
 ## Additional Header
 Ghost data that either was set by the player themselves in-game or was downloaded from the leaderboards in-game has an additional 0x48-byte header at the very beginning of the data. **This header does not exist in staff ghost data nor in ghost data that is downloaded using the Nintendo Clients package.** While most of this 0x48-byte header is unknown, below is some information that is known about it.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
-| 0x04   | 4    | Unknown, but the hex values are always the same:<br>`43 54 47 30` (or `CTG0` when converted to ASCII) |
+| 0x04   | 4    | Unknown, but the hex values are always the same:<br>`43 54 47 30` (or `CTG0` when converting each byte to ASCII) |
 
 ## Information Section
 The remaining offset values will assume that the additional 0x48 bytes of header data are **not present** in the ghost file, so if you're using ghost data that was either set in-game or downloaded in-game, then add an additional 0x48 to each of the offsets below.
@@ -56,15 +56,15 @@ The remaining offset values will assume that the additional 0x48 bytes of header
 
 ### Timestamp
 When a new ghost is created, the timestamp from the user's local time is used and included in the ghost data.
-| Offset | Size |       Format        |  Description  |
-| ------ | ---- | ------------------- | ------------- |
-| 0x0C   | 4    | uint32 (Big Endian) | Year          |
-| 0x10   | 4    | uint32 (Big Endian) | Month         |
-| 0x14   | 4    | uint32 (Big Endian) | Day           |
-| 0x18   | 4    | uint32 (Big Endian) | Time Zone (?) |
-| 0x1C   | 4    | uint32 (Big Endian) | Hour (?)      |
-| 0x20   | 4    | uint32 (Big Endian) | Minute (?)    |
-| 0x24   | 4    | uint32 (Big Endian) | Second (?)    |
+| Offset | Size | Format |  Description  |
+| ------ | ---- | ------ | ------------- |
+| 0x0C   | 4    | uint32 | Year          |
+| 0x10   | 4    | uint32 | Month         |
+| 0x14   | 4    | uint32 | Day           |
+| 0x18   | 4    | uint32 | Time Zone (?) |
+| 0x1C   | 4    | uint32 | Hour (?)      |
+| 0x20   | 4    | uint32 | Minute (?)    |
+| 0x24   | 4    | uint32 | Second (?)    |
 
 ### Character and Vehicle Combination
 | Offset | Size | Format | Description |
@@ -84,8 +84,8 @@ When a new ghost is created, the timestamp from the user's local time is used an
 ### Mii Info
 | Offset  | Size |          Format          | Description |
 | ------- | ---- | ------------------------ | ----------- |
-| 0x25E   | 0x14 | UTF-16[] (Little Endian) | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
-| 0x28C   | 0x14 | UTF-16[] (Little Endian) | Mii Creator Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
+| 0x25E   | 0x14 | UTF-16[] (Little-Endian) | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
+| 0x28C   | 0x14 | UTF-16[] (Little-Endian) | Mii Creator Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
 
 ### Location Info
 | Offset | Size | Format | Description |
@@ -96,66 +96,66 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x2A9  | 1    | uint8  | Sub-region ID (unknown why it's repeated) |
 
 ### Player Info
-| Offset | Size |        Format         | Description |
-| ------ | ---- | --------------------- | ----------- |
-| 0x304  | 0x14 | UTF-16[] (Big Endian) | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
+| Offset | Size |  Format  | Description |
+| ------ | ---- | -------- | ----------- |
+| 0x304  | 0x14 | UTF-16[] | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
 
 ### Total Time and Lap Splits
 #### Lap 1 Time
-| Offset | Size |       Format        |  Description  |
-| ------ | ---- | ------------------- | ------------- |
-| 0x330  | 2    | uint16 (Big Endian) | Minutes       |
-| 0x332  | 1    | uint8               | Seconds       |
-| 0x334  | 2    | uint16 (Big Endian) | Milliseconds  |
+| Offset | Size | Format |  Description  |
+| ------ | ---- | ------ | ------------- |
+| 0x330  | 2    | uint16 | Minutes       |
+| 0x332  | 1    | uint8  | Seconds       |
+| 0x334  | 2    | uint16 | Milliseconds  |
 
 #### Lap 2 Time
-| Offset | Size |       Format        |  Description  |
-| ------ | ---- | ------------------- | ------------- |
-| 0x33C  | 2    | uint16 (Big Endian) | Minutes       |
-| 0x33E  | 1    | uint8               | Seconds       |
-| 0x340  | 2    | uint16 (Big Endian) | Milliseconds  |
+| Offset | Size | Format |  Description  |
+| ------ | ---- | -------| ------------- |
+| 0x33C  | 2    | uint16 | Minutes       |
+| 0x33E  | 1    | uint8  | Seconds       |
+| 0x340  | 2    | uint16 | Milliseconds  |
 
 #### Lap 3 Time
-| Offset | Size |       Format        |  Description  |
-| ------ | ---- | ------------------- | ------------- |
-| 0x348  | 2    | uint16 (Big Endian) | Minutes       |
-| 0x34A  | 1    | uint8               | Seconds       |
-| 0x34C  | 2    | uint16 (Big Endian) | Milliseconds  |
+| Offset | Size | Format |  Description  |
+| ------ | ---- | ------ | ------------- |
+| 0x348  | 2    | uint16 | Minutes       |
+| 0x34A  | 1    | uint8  | Seconds       |
+| 0x34C  | 2    | uint16 | Milliseconds  |
 
 #### Lap 4 Time
-| Offset | Size |       Format        |  Description  |
-| ------ | ---- | ------------------- | ------------- |
-| 0x354  | 2    | uint16 (Big Endian) | Minutes       |
-| 0x356  | 1    | uint8               | Seconds       |
-| 0x358  | 2    | uint16 (Big Endian) | Milliseconds  |
+| Offset | Size | Format |  Description  |
+| ------ | ---- | ------ | ------------- |
+| 0x354  | 2    | uint16 | Minutes       |
+| 0x356  | 1    | uint8  | Seconds       |
+| 0x358  | 2    | uint16 | Milliseconds  |
 
 #### Lap 5 Time
-| Offset | Size |       Format        |  Description  |
-| ------ | ---- | ------------------- | ------------- |
-| 0x360  | 2    | uint16 (Big Endian) | Minutes       |
-| 0x362  | 1    | uint8               | Seconds       |
-| 0x364  | 2    | uint16 (Big Endian) | Milliseconds  |
+| Offset | Size | Format |  Description  |
+| ------ | ---- | ------ | ------------- |
+| 0x360  | 2    | uint16 | Minutes       |
+| 0x362  | 1    | uint8  | Seconds       |
+| 0x364  | 2    | uint16 | Milliseconds  |
 
 #### Total Time
-| Offset | Size |       Format        |  Description  |
-| ------ | ---- | ------------------- | ------------- |
-| 0x36C  | 2    | uint16 (Big Endian) | Minutes       |
-| 0x36E  | 1    | uint8               | Seconds       |
-| 0x370  | 2    | uint16 (Big Endian) | Milliseconds  |
+| Offset | Size | Format |  Description  |
+| ------ | ---- | ------ | ------------- |
+| 0x36C  | 2    | uint16 | Minutes       |
+| 0x36E  | 1    | uint8  | Seconds       |
+| 0x370  | 2    | uint16 | Milliseconds  |
 
 #### Lap 6 Time
-| Offset | Size |       Format        |  Description  |
-| ------ | ---- | ------------------- | ------------- |
-| 0x384  | 2    | uint16 (Big Endian) | Minutes       |
-| 0x386  | 1    | uint8               | Seconds       |
-| 0x388  | 2    | uint16 (Big Endian) | Milliseconds  |
+| Offset | Size | Format |  Description  |
+| ------ | ---- | ------ | ------------- |
+| 0x384  | 2    | uint16 | Minutes       |
+| 0x386  | 1    | uint8  | Seconds       |
+| 0x388  | 2    | uint16 | Milliseconds  |
 
 #### Lap 7 Time
-| Offset | Size |       Format        |  Description  |
-| ------ | ---- | ------------------- | ------------- |
-| 0x390  | 2    | uint16 (Big Endian) | Minutes       |
-| 0x392  | 1    | uint8               | Seconds       |
-| 0x394  | 2    | uint16 (Big Endian) | Milliseconds  |
+| Offset | Size | Format |  Description  |
+| ------ | ---- | ------ | ------------- |
+| 0x390  | 2    | uint16 | Minutes       |
+| 0x392  | 1    | uint8  | Seconds       |
+| 0x394  | 2    | uint16 | Milliseconds  |
 
 ### Potential Controller Flags
 None of these are confirmed, but they are currently being investigated to see whether these offsets indicate whether a run makes substantial use of motion controls (these runs are indicated with a Wii Wheel icon in-game).
