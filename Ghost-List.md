@@ -6,7 +6,12 @@ Exclusive to Mario Kart 8 Deluxe is a file called `ghostlist.dat`, which lists i
 There is a 0x48-byte header at the start of the file. While most of this header is currently unknown, below is some information that is known about it.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
-| 0x00   | 4    | Unknown, but the hex values appear to always be the same:<br>`4C 47 54 43` (or `LGTC` when converting each byte to ASCII) |
+| 0x00   | 0x04 | Unknown, but the hex values appear to always be the same:<br>`4C 47 54 43` (or `LGTC` when converting each byte to ASCII) |
+| 0x04   | 0x04 | Unknown, but the hex values appear to always be the same:<br>`00 00 00 00` |
+| 0x08   | 0x04 | Unknown, but the hex values appear to always be the same:<br>`48 2E 00 00` |
+| 0x0C   | 0x2C | Unknown, but the hex values appear to always consist of zeros |
+| 0x38   | 0x04 | CRC-32 Checksum |
+| 0x3C   | 0x0C | Unknown, but the hex values appear to always consist of zeros |
 
 # Records
 After the header (or in other words, starting at offset 0x48), the remaining data can currently be divided up into 128 sections. 16 of these sections are reserved for any ghosts which the player has downloaded. The remaining 112 sections are for each of the player's records. There are currently 56 tracks in the game, and a player may set a record in 150cc and 200cc for each track. Each of these sections is 0x5C bytes in length and corresponds to a specific ghost either downloaded or set by the player. If a player has not set a personal record on a specific track, then its corresponding section in the file will be unfilled. An unfilled section starts with `FF FF FF FF` and follows up with 0x58 bytes of zeros. For the sake of brevity, each offset mentioned in this entire section (including all subsections) will be *relative* to the offsets listed in the tables under the [Base Offsets](#Base-Offsets) section.
