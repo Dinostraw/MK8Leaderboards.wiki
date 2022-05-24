@@ -46,7 +46,7 @@ Ghost data can either be extracted directly from the game and its save data or b
 Ghost data that either was set by the player themselves in-game or was downloaded from the leaderboards in-game has an additional 0x48-byte header at the very beginning of the data. **This header does not exist in staff ghost data nor in ghost data that is downloaded using the Nintendo Clients package.** While most of this 0x48-byte header is unknown, below is some information that is known about it.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
-| 0x04   | 4    | Unknown, but the hex values are always the same:<br>`43 54 47 30` (or `CTG0` when converting each byte to ASCII) |
+| 0x00   | 4    | Unknown, but the hex values are always the same:<br>`43 54 47 30` (or `CTG0` when converting each byte to ASCII) |
 
 ## Information Section
 The remaining offset values will assume that the additional 0x48 bytes of header data are **not present** in the ghost file, so if you're using ghost data that was either set in-game or downloaded in-game, then add an additional 0x48 to each of the offsets below.
