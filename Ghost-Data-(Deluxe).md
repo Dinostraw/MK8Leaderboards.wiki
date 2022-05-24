@@ -3,25 +3,54 @@ Special thanks to [Adam](https://gbatemp.net/threads/post-your-wiiu-cheat-codes-
 **Quick Note about Mario Kart 8 Deluxe Ghost Data**<br>
 The game is unable to download or playback times that are exactly 0:00.000. The player can also never get a time that is slower than 9:59.999, since the game simply ends the Time Trial run instantly once it hits this time. Additionally, if a player manages to complete a Time Trial run with a time of 5:00.000 or slower, then the game will not create a ghost for this run. Therefore, the slowest possible time that one can achieve in this game while still being able to save the ghost data is a 4:59.999. (The slowest possible times are actually a 4:59.983 on both Mount Wario and Big Blue and a 4:59.984 on Tour Paris Promenade, and this is because each of these tracks have timer oddities.)
 
-# Filename Format
-Mario Kart 8 Deluxe ghost files take the `.dat` extension. The filenames for these ghost files also have a special format that must be followed. This is done so that whenever a user previews a ghost on the ghost selection screen, the game can quickly load the relevant data without needing to directly access a particular ghost file's contents. So for any data value that spans more than a single byte (take each character in the Player name for instance), then the byte order will be the reverse of what appears in the actual ghost data. Below are a few sample ghost filenames. (Note that spaces are added for clarity, no filename ever contains a space.)
+# Filename Formats
+Mario Kart 8 Deluxe ghost files take the `.dat` extension. Much like the [filenames for the ghost files from Mario Kart 8 on Wii U](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format), the filenames for these ghost files also have a special format that must be followed. However, instead of there being just a single filename format (as was the case with Wii U), there appears to be multiple different filename formats for the ghost files in Deluxe. Whichever format gets used depends on one of three things:
+1. If the ghost is a player's own record
+2. If it's downloaded from the leaderboards
+3. If it's a staff ghost
+
+The prefixes used in the filenames appear to be the same across all cases, however:
+- `sg`: 150cc Ghost
+- `fg`: 200cc Ghost
+- `dg`: Downloaded Ghost (*currently unclear whether this prefix actually exists for ghosts on Deluxe*)
+- `rp`: MKTV Replay (completely different filename and file format)
+
+## Player's Own Ghosts
+The filename format for these times are actually very simple (if this isn't just a quirk of Yuzu at least). Instead of using the filenames to load in the information needed to preview ghosts on the ghost selection screen, the game instead pulls this information from the appropriate portion of data in the `ghostlist.dat` file. Below are a few sample ghost filenames.
+<pre>sg35.dat
+fg09.dat
+fg19.dat
+fg22.dat
+fg33.dat
+fg36.dat</pre>
+Below is a short table detailing each portion of the filename. Note that the offset and size values are in terms of characters.
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+| 0      | 2    | Type of Ghost<br>`sg`: 150cc Ghost<br>`fg`: 200cc Ghost |
+| 2      | 2    | Modified Track ID (represented as a *decimal* string)<br>This takes one of two forms:<br><ol><li>If the track is one of the 48 base-game tracks, then simply subtract 16 from the track ID (in decimal).</li><li>If the track is one of the new DLC tracks, subtract 27 from the track ID (in decimal) instead.</li></ol>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
+
+## Downloaded Ghosts
+The filename format for these times are currently unknown. It's likely that `ghostlist.dat` also stores all the information needed to preview downloaded ghosts on the ghost selection screen.
+
+## Staff Ghosts
+The staff ghosts have filenames which much more closely resemble the [filename format used for all ghosts on Wii U](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format), though it is still formatted somewhat differently. It's unclear why Nintendo chose to go this route versus doing something similar to the above filename formats; nonetheless, the files are probably formatted in this manner so that whenever a user previews a ghost on the ghost selection screen, the game can quickly load the relevant data without needing to directly access a particular ghost file's contents. Below are a few sample staff ghost filenames. (Note that spaces are added for clarity, no filename ever contains a space.)
 <pre>sg 1e 2e 0a 00 00 06 07 02 2090ab 02b31b 02a2b9 02a2a7 000000 000000 000000 000000 004e0069006e2605004d0069007a00750068006f 4a50 000000.dat
 sg 37 52 10 06 00 17 00 00 21432d 02f3aa 02e17a 02e1f1 000000 000000 000000 000000 004e0069006e2605004600610075007300740069 4652 000000.dat
 fg 2d 3d 15 00 00 19 0f 03 03b2fd 00a1ca 008253 00730c 0080aa 008016 0081aa 00813a 004e0069006e2605004c0065006f006e0065006c 5553 000000.dat
 fg 2f 3f 01 00 00 1b 03 09 10d204 01a10a 015190 019352 000000 000000 000000 000000 004e0069006e2605005200690065000000060000 4a50 000000.dat
 </pre>
-Below is a table detailing each portion of the filename. For some reason, data that was originally more than one byte long gets represented as big-endian hex strings despite the fact that the ghost data itself is formatted as little-endian. The offset is in terms of characters. The offset and size values are also in _decimal_ to make counting easier in this instance.
+Below is a table detailing each portion of the filename. For some reason, data that was originally more than one-byte long in the actual ghost data instead gets represented as big-endian hex strings, despite the fact that the ghost data itself is formatted as little-endian. So for any data value that spans more than a single byte (take each character in the Player Name for instance), the byte order will be the reverse of what appears in the actual ghost data. Note that the offset and size values are in terms of characters. They are also in _decimal_ to make counting easier in this instance.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
-| 0      | 2    | Type of Replay<br>`gs`: Player's Own Record<br>`sg`: 150cc Staff Ghost<br>`fg`: 200cc Staff Ghost<br>`dg`: Downloaded Ghost<br>`rp`: MKTV Replay (completely different filename and file format) |
-| 2      | 2    | An identifier value that takes one of two forms:<br><ol><li>For `gs`, `sg`, & `fg` ghosts:<br>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.<br>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.<br><br></li><li>For `dg` ghosts:<br>Normally one of four possible values: `00`, `01`, `02`, `03`<br>This is likely because the game only lets you download 4 ghosts per track. This also allows the game to differentiate between ghosts which have otherwise identical data in the filename.</li></ol> |
-| 4      | 2    | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
-| 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
-| 8      | 2    | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Only used by Yoshi, Shy Guy, both Inklings, Link (?), and Mii. All other characters default to a value of `00`. |
-| 10     | 2    | [Mii Weight Class ID (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Only used by Mii. All other characters default to a value of `00`. |
-| 12     | 2    | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) |
-| 14     | 2    | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) |
-| 16     | 2    | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
+| 0      | 2    | Type of Ghost<br>`sg`: 150cc Ghost<br>`fg`: 200cc Ghost |
+| 2      | 2    | Modified Track ID (represented as a hex string)<br>This takes one of two forms:<br><ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol> |
+| 4      | 2    | Track ID (represented as a hex string)<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
+| 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) (represented as a hex string) |
+| 8      | 2    | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids) (represented as a hex string)<br>Only used by Yoshi, Shy Guy, both Inklings, Link (?), and Mii. All other characters default to a value of `00`. |
+| 10     | 2    | [Mii Weight Class ID (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes) (represented as a hex string)<br>Only used by Mii. All other characters default to a value of `00`. |
+| 12     | 2    | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) (represented as a hex string) |
+| 14     | 2    | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) (represented as a hex string) |
+| 16     | 2    | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) (represented as a hex string) |
 | 18     | 6    | Total Time<br>This is divided up into three sections. Each section is a big-endian hex string representation, with the first, middle, and final sections being one, two, and three characters in length respectively. The first, middle, and final sections represent the following respectively: <ol><li>Minutes</li><li>Seconds</li><li>Milliseconds</li></ol>To show how this works in practice, take an example value of `1170d8`.<br>`1` = 1 minute<br>`17` = 23 seconds<br>`0d8` = 216 milliseconds<br>Thus, `1170d8` represents a total time of 1:23.216. |
 | 24     | 6    | Lap 1 Splits (same format as above) |
 | 30     | 6    | Lap 2 Splits (same format as above) |
