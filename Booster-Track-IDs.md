@@ -1,5 +1,7 @@
 Below are the ID values for each of the tracks in the Booster Course Pass DLC, which is exclusive to Mario Kart 8 Deluxe. If you are looking for the ID values for the tracks found in both the Wii U version and the base-game for Deluxe, then these can instead be found [here](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs).
 
+If you wish to access the leaderboards for any of these tracks, subtract 0x1B (27 in decimal) from the appropriate track ID.
+
 |     Cup     |        Track         |  ID  | ID (decimal) |
 | ----------- | -------------------- | ---- | ------------ |
 | Golden Dash | Tour Paris Promenade | 0x4B | 75           |
