@@ -9,7 +9,7 @@ Mario Kart 8 ghost files take the `.dat` extension. The filenames for these ghos
 gs 0c 1c 00 00 00 00 00 00 2031ba 02a0b5 028190 02835d 93b3e7 93b3e7 00570069006c006c00690061006d000000000000 31 000000              .dat
 sg 23 33 1f 00 00 20 13 0c 20b09c 02d00b 02b0e2 02a397 93b3e7 93b3e7 004e0069006e26050043006c0061007500640069 6e 000000              .dat
 dg 00 26 1d 00 00 1d 0f 0b 000004 00000c 000003 000000 93b3e7 93b3e7 004f006c006900760069006100200048002e0000 9a 000000 93b3e793b3e7 .dat</pre>
-Below is a table detailing each portion of the filename. The offset is in terms of characters. The offset and size values are also in _decimal_ to make counting easier in this instance.
+Below is a table detailing each portion of the filename. Note that the offset and size values are in terms of characters. They are also in _decimal_ to make counting easier in this instance.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0      | 2    | Type of Replay<br>`gs`: Player's Own Record<br>`sg`: Staff Ghost<br>`dg`: Downloaded Ghost<br>`rp`: MKTV Replay (completely different filename and file format) |
