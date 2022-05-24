@@ -1,0 +1,16 @@
+- [[Home]]
+- Both Versions
+  - [[Character and Vehicle Part IDs]]
+    - [Character IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids)
+    - [Vehicle Body IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids)
+    - [Tires IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids)
+    - [Glider IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids)
+- Wii U
+  - [[Ghost Data (Wii U)]]
+    - [Filename Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format)
+    - [Ghost Data Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#ghost-data-format)
+- Deluxe
+  - [[Booster Track IDs]]
+  - [[Ghost Data (Deluxe)]]
+    - [Filename Formats](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Deluxe)#filename-formats)
+    - [Ghost Data Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Deluxe)#ghost-data-format)
