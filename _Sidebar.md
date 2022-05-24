@@ -14,3 +14,4 @@
   - [[Ghost Data (Deluxe)]]
     - [Filename Formats](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Deluxe)#filename-formats)
     - [Ghost Data Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Deluxe)#ghost-data-format)
+  - [[Ghost List]]
