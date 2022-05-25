@@ -7,7 +7,7 @@ There is a 0x48-byte header at the start of the file. Below is information about
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0x00   | 0x04 | File Type<br>The hex values are always `4C 47 54 43` (or `LGTC` when converting each byte to ASCII) |
-| 0x04   | 0x04 | Padding (?)<br>The hex values are always `00 00 00 00` |
+| 0x04   | 0x04 | Padding (?)<br>The hex values appear to always be `00 00 00 00` |
 | 0x08   | 0x04 | File Size (in bytes) |
 | 0x0C   | 0x2C | Padding (?)<br>The hex values appear to always consist of zeros |
 | 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
@@ -19,9 +19,9 @@ After the header (or in other words, starting at offset 0x48), the remaining dat
 | Offset | Size |  Type  | Description |
 | ------ | ---- | ------ | ----------- |
 | 0x00   | 4    | uint32 | Modified Track ID (takes one of two forms):<ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol> |
-| 0x04   | 4    | uint32 | Unknown |
+| 0x04   | 4    | uint32 | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids) |
 | 0x08   | 4    | uint32 | Unknown |
-| 0x0C   | 4    | uint32 | Motion Controls Flag (?)<br>`0`: No Substantial Motion Controls Usage<br>`1`: Substantial Motion Controls Usage|
+| 0x0C   | 4    | uint32 | Motion Controls Flag<br>`0`: No Substantial Motion Controls Usage<br>`1`: Substantial Motion Controls Usage|
 | 0x10   | 4    | uint32 | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 
 ## Character and Vehicle Combo
