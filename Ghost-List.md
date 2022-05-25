@@ -14,13 +14,15 @@ There is a 0x48-byte header at the start of the file. Below is information about
 | 0x3C   | 0x0C | Padding (?)<br>The hex values appear to always consist of zeros |
 
 # Records
-After the header (or in other words, starting at offset 0x48), the remaining data can currently be divided up into 128 sections. 16 of these sections are reserved for any ghosts which the player has downloaded. The remaining 112 sections are for each of the player's records. There are currently 56 tracks in the game, and a player may set a record in 150cc and 200cc for each track. Each of these sections is 0x5C bytes in length and corresponds to a specific ghost either downloaded or set by the player. If a player has not set a personal record on a specific track, then its corresponding section in the file will be unfilled. An unfilled section starts with `FF FF FF FF` and follows up with 0x58 bytes of zeros. For the sake of brevity, each offset mentioned in this entire section (including all subsections) will be *relative* to the offsets listed in the tables under the [Base Offsets](#Base-Offsets) section.
+After the header (or in other words, starting at offset 0x48), the remaining data can currently be divided up into 128 sections. 16 of these sections are reserved for any ghosts which the player has downloaded. The remaining 112 sections are for each of the player's records. There are currently 56 tracks in the game, and a player may set a record in 150cc and 200cc for each track. Each of these sections is 0x5C bytes in length and corresponds to a specific ghost either downloaded or set by the player. If a player has not set a personal record on a specific track, then its corresponding section in the file will be unfilled. An unfilled section starts with `FF FF FF FF` and follows up with 0x58 bytes of zeros. For the sake of brevity, each offset mentioned in this entire section (including all subsections) will be *relative* to the base offsets listed in the tables under the [Base Offsets](#Base-Offsets) section.
 ## General Info
 | Offset | Size |  Type  | Description |
 | ------ | ---- | ------ | ----------- |
 | 0x00   | 4    | uint32 | Modified Track ID (takes one of two forms):<ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol> |
-| 0x04   | 4    | uint32 | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids) |
-| 0x08   | 4    | uint32 | Unknown |
+| 0x04   | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, Link (?), and Mii; defaults to `00` for all other characters |
+| 0x05   | 1    | uint8  | [Mii Weight Class](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Used only by runs which use Mii; defaults to `00` for all other characters |
+| 0x06   | 2    | uint16 | Padding (?)<br>The hex values appear to always be `00 00` |
+| 0x08   | 4    | uint32 | Padding (?)<br>The hex values appear to always be `00 00 00 00` |
 | 0x0C   | 4    | uint32 | Motion Controls Flag<br>`0`: No Substantial Motion Controls Usage<br>`1`: Substantial Motion Controls Usage|
 | 0x10   | 4    | uint32 | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 
@@ -99,7 +101,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | Offset | Size |   Type   | Description  |
 | ------ | ---- | -------- | ------------ |
 | 0x44   | 0x14 | UTF-16[] | Player Name  |
-| 0x58   | 0x04 | uint32   | Unknown      |
+| 0x58   | 0x04 | uint32   | Padding (?)<br>The hex values appear to always be `00 00 00 00` |
 
 # Base Offsets
 ## Downloaded Ghosts
