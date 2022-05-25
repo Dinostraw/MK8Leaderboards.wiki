@@ -67,8 +67,8 @@ Inkling Girl and Inkling Boy were introduced in Deluxe, so these characters and 
 |    Girl Color    |   Boy Color    |  ID  | ID (decimal) |
 | ---------------- | -------------- | :--: | :----------: |
 | Default (Orange) | Default (Blue) | 0x00 | 0            |
-| Lime Green (?)   | Purple         | 0x01 | 1            |
-| Magenta (?)      | Teal (?)       | 0x02 (?) | 
+| Lime Green       | Purple         | 0x01 | 1            |
+| Magenta          | Teal           | 0x02 | 2            |
 
 ### Link Outfit Variants (Deluxe Only)
 Version 1.6.0 was a free update which was themed around The Legend of Zelda: Breath of the Wild (BotW). It provided new vehicle parts themed after BotW and also gave Link an extra outfit in the form of the Champion's Tunic.
