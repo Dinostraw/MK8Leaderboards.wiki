@@ -72,13 +72,19 @@ Ghost data can either be extracted directly from the game and its save data or b
 Ghost data that either was set by the player themselves in-game or was downloaded from the leaderboards in-game has an additional 0x48-byte header at the very beginning of the data. **This header does not exist in staff ghost data nor in ghost data that is downloaded using the Nintendo Clients package.** While most of this 0x48-byte header is unknown, below is some information that is known about it.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
-| 0x00   | 4    | Unknown, but the hex values are always the same:<br>`43 54 47 30` (or `0GTC` when converting each byte to ASCII) |
+| 0x00   | 0x04 | File Type<br>The hex values are always `43 54 47 30` (or `0GTC` when converting each byte to ASCII) |
+| 0x04   | 0x04 | Padding (?)<br>The hex values appear to always be `00 00 00 00` |
+| 0x08   | 0x04 | File Size (in bytes) |
+| 0x0C   | 0x2C | Padding (?)<br>The hex values appear to always consist of zeros |
+| 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
+| 0x3C   | 0x0C | Padding (?)<br>The hex values appear to always consist of zeros |
 
 ## Information Section
 The remaining offset values will assume that the additional 0x48 bytes of header data are **not present** in the ghost file, so if you're using ghost data that was either set in-game or downloaded in-game, then add an additional 0x48 to each of the offsets below.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
-| 0x00   | 8    | Unknown, but the hex values are always the same:<br>`00 0C 00 00 00 00 20 00` |
+| 0x00   | 8    | Unknown, but the hex values appear to always the same:<br>`00 0C 00 00 00 00 20 00` |
+| 0x08   | 4    | Size of Payload (everything after the 0x48-byte header) |
 
 ### Timestamp
 When a new ghost is created, the timestamp from the user's local time is used and included in the ghost data.
