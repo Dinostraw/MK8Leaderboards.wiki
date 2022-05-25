@@ -3,15 +3,15 @@ Exclusive to Mario Kart 8 Deluxe is a file called `ghostlist.dat`, which lists i
 **All data in this file is formatted as *Little-Endian.***
 
 # Header
-There is a 0x48-byte header at the start of the file. While most of this header is currently unknown, below is some information that is known about it.
+There is a 0x48-byte header at the start of the file. Below is a table .
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
-| 0x00   | 0x04 | Unknown, but the hex values appear to always be the same:<br>`4C 47 54 43` (or `LGTC` when converting each byte to ASCII) |
-| 0x04   | 0x04 | Unknown, but the hex values appear to always be the same:<br>`00 00 00 00` |
-| 0x08   | 0x04 | Unknown, but the hex values appear to always be the same:<br>`48 2E 00 00` |
-| 0x0C   | 0x2C | Unknown, but the hex values appear to always consist of zeros |
-| 0x38   | 0x04 | CRC-32 Checksum |
-| 0x3C   | 0x0C | Unknown, but the hex values appear to always consist of zeros |
+| 0x00   | 0x04 | File Type<br>The hex values are always `4C 47 54 43` (or `LGTC` when converting each byte to ASCII) |
+| 0x04   | 0x04 | Padding (?)<br>The hex values are always `00 00 00 00` |
+| 0x08   | 0x04 | File Size (in bytes) |
+| 0x0C   | 0x2C | Padding (?)<br>The hex values appear to always consist of zeros |
+| 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
+| 0x3C   | 0x0C | Padding (?)<br>The hex values appear to always consist of zeros |
 
 # Records
 After the header (or in other words, starting at offset 0x48), the remaining data can currently be divided up into 128 sections. 16 of these sections are reserved for any ghosts which the player has downloaded. The remaining 112 sections are for each of the player's records. There are currently 56 tracks in the game, and a player may set a record in 150cc and 200cc for each track. Each of these sections is 0x5C bytes in length and corresponds to a specific ghost either downloaded or set by the player. If a player has not set a personal record on a specific track, then its corresponding section in the file will be unfilled. An unfilled section starts with `FF FF FF FF` and follows up with 0x58 bytes of zeros. For the sake of brevity, each offset mentioned in this entire section (including all subsections) will be *relative* to the offsets listed in the tables under the [Base Offsets](#Base-Offsets) section.
@@ -103,7 +103,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 
 # Base Offsets
 ## Downloaded Ghosts
-A player may download only 4 ghosts per track and may not download more than 16 ghosts in total. Given that there are currently 56 tracks in the game and two engine classes to choose from in Time Trials (giving 112 categories in total), this limitation is quite harsh. The current limitation makes it so that one may download only a single ghost for every 7 categories, and this ratio will only continue to get worse if the limit isn't raised to any capacity. Despite this, there unfortunately aren't any indications that this limitation will be either lifted or relaxed at all. Below are the *base offsets* for each of the downloaded ghosts.
+A player may download only 4 ghosts per track and may not download more than 16 ghosts in total. Given that there are currently 56 tracks in the game and two engine classes to choose from in Time Trials (giving 112 categories in total), this limitation is quite harsh. The current limitation makes it so that one may download only a single ghost for every 7 categories, and this ratio will only continue to get worse if the limit isn't raised to any capacity. Despite this, there unfortunately aren't any indications that this limitation will be either lifted or relaxed at all. Below are the *base offsets* for each of the downloaded ghosts. (*They are currently unverified and may be incorrect.*)
 | Ghost Slot | Base Offset |
 | ---------- | ----------- |
 | 0          | 0x22C8 (?)  |
@@ -124,7 +124,7 @@ A player may download only 4 ghosts per track and may not download more than 16 
 | 15         | 0x282C (?)  |
 
 ## Personal Ghosts
-The bulk of this file is dedicated to each of the player's personal records and basic information from their corresponding ghost data. Each personal record for a given track on a given engine class (150cc or 200cc) has a specific base offset. If the player has not set a record for a given track on a given engine class, then the corresponding record (starting at the appropriate base offset) will remain unfilled until the player does. See the [Records](#Records) section above for more info. Below are the *base offsets* for each track in each engine class.
+The bulk of this file is dedicated to each of the player's personal records and basic information from their corresponding ghost data. Each personal record for a given track on a given engine class (150cc or 200cc) has a specific base offset. If the player has not set a record for a given track on a given engine class, then the corresponding record (starting at the appropriate base offset) will remain unfilled until the player does. See the [Records](#Records) section above for more info. Below are the *base offsets* for each track in each engine class. (*The ones for the new DLC tracks are unverified and may be incorrect.*)
 |     Cup     |          Track          | Base Offset (150cc) | Base Offset (200cc) |
 | ----------- | ----------------------- | ------------------- | ------------------- |
 | Mushroom    | Mario Kart Stadium      | 0x043C              | 0x157C              |
