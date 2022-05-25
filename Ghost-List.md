@@ -3,7 +3,7 @@ Exclusive to Mario Kart 8 Deluxe is a file called `ghostlist.dat`, which lists i
 **All data in this file is formatted as *Little-Endian.***
 
 # Header
-There is a 0x48-byte header at the start of the file. Below is a table .
+There is a 0x48-byte header at the start of the file. Below is information about this header portion.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0x00   | 0x04 | File Type<br>The hex values are always `4C 47 54 43` (or `LGTC` when converting each byte to ASCII) |
