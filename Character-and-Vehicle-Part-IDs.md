@@ -88,75 +88,20 @@ For the sake of clarity, this section will be split into two subsections: [Norma
 
 #### Normal Suits
 The Normal Suits come in a total of 12 different colors, which corresponds directly to the 12 colored outfits that a Mii can have. The player cannot directly choose which color of the Normal Suit they wish to use on their Mii, as the colored suit which gets used is directly determined by the color of their Mii. As such, if the player wishes to use a different colored Normal Suit for their Mii, they need to edit the Mii itself in order to sport a different colored suit. Each colored Normal Suit also comes in both a male and female variety, which brings the total number of Normal Suits to 24. Since (as explained above) the voice of a Mii is determined by its gender and colored outfit, these values also serve the purpose of determining which voice gets used for the Mii in the ghost data.
-<table>
-  <thead>
-    <tr>
-      <th>Color</th><th>Gender</th><th>ID</th><th>ID (decimal)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Red</td><td>Male<br>Female</td>
-      <td align="center">0x00<br>0x01 (?)</td>
-      <td align="center">0<br> &nbsp; </td>
-    </tr>
-    <tr>
-      <td>Orange</td><td>Male<br>Female</td>
-      <td align="center">0x02<br>0x03 (?)</td>
-      <td align="center">2<br> &nbsp; </td>
-    </tr>
-    <tr>
-      <td>Yellow</td><td>Male<br>Female</td>
-      <td align="center">0x04 (?)<br>0x05</td>
-      <td align="center"> &nbsp; <br>5</td>
-    </tr>
-    <tr>
-      <td>Light-green</td><td>Male<br>Female</td>
-      <td align="center">0x06 (?)<br>0x07 (?)</td>
-      <td align="center"> <br> </td>
-    </tr>
-    <tr>
-      <td>Green</td><td>Male<br>Female</td>
-      <td align="center">0x08 (?)<br>0x09 (?)</td>
-      <td align="center"> <br> </td>
-    </tr>
-    <tr>
-      <td>Blue</td><td>Male<br>Female</td>
-      <td align="center">0x0A<br>0x0B</td>
-      <td align="center">10<br>11</td>
-    </tr>
-    <tr>
-      <td>Light-blue</td><td>Male<br>Female</td>
-      <td align="center">0x0C (?)<br>0x0D (?)</td>
-      <td align="center"> <br> </td>
-    </tr>
-    <tr>
-      <td>Pink</td><td>Male<br>Female</td>
-      <td align="center">0x0E (?)<br>0x0F (?)</td>
-      <td align="center"> <br> </td>
-    </tr>
-    <tr>
-      <td>Purple</td><td>Male<br>Female</td>
-      <td align="center">0x10<br>0x11</td>
-      <td align="center">16<br>17</td>
-    </tr>
-    <tr>
-      <td>Brown</td><td>Male<br>Female</td>
-      <td align="center">0x12<br>0x13</td>
-      <td align="center">18<br>19</td>
-    </tr>
-    <tr>
-      <td>White</td><td>Male<br>Female</td>
-      <td align="center">0x14 (?)<br>0x15</td>
-      <td align="center"> &nbsp; <br>21</td>
-    </tr>
-    <tr>
-      <td>Black</td><td>Male<br>Female</td>
-      <td align="center">0x16<br>0x17</td>
-      <td align="center">22<br>23</td>
-    </tr>
-  </tbody>
-</table>
+|    Color    |     Gender     |      ID      | ID (decimal) |
+| ----------- | -------------- | :----------: | :----------: |
+| Red         | Male<br>Female | 0x00<br>0x01 | 0<br>1   |
+| Orange      | Male<br>Female | 0x02<br>0x03 (?) | 2<br>&nbsp; |
+| Yellow      | Male<br>Female | 0x04 (?)<br>0x05 | <br>5 |
+| Light-green | Male<br>Female | 0x06<br>0x07 | 6<br>7   |
+| Green       | Male<br>Female | 0x08<br>0x09 | 8<br>9   |
+| Blue        | Male<br>Female | 0x0A<br>0x0B | 10<br>11 |
+| Light-blue  | Male<br>Female | 0x0C<br>0x0D (?) | 12<br>&nbsp; |
+| Pink        | Male<br>Female | 0x0E (?)<br>0x0F | <br>15 |
+| Purple      | Male<br>Female | 0x10<br>0x11 | 16<br>17 |
+| Brown       | Male<br>Female | 0x12<br>0x13 | 18<br>19 |
+| White       | Male<br>Female | 0x14<br>0x15 | 20<br>21 |
+| Black       | Male<br>Female | 0x16<br>0x17 | 22<br>23 |
 
 #### Amiibo Suits
 All Amiibo Suits are locked to the player by default, and none of the Amiibo Suits are obtainable through normal gameplay. The only way to unlock an Amiibo Suit is by touching any of the appropriate amiibo figures to the NFC module. However, many of these Amiibo Suits also support multiple different amiibo figurines to be used to unlock them. Once an Amiibo Suit is unlocked, the player then has it permanently on their save file.
@@ -197,7 +142,9 @@ Neither the Character ID nor the Character Variant ID fields determine the weigh
 
 # Vehicle Body IDs
 Below are the IDs for each vehicle body. They will be divided into four distinct categories: karts, outward bikes, inward bikes, and ATVs. There is a gap in the ID values for the vehicle bodies on Wii U, so when Deluxe released, a few of the vehicle bodies' IDs were downshifted in order to close the gap. Thus, both ID values will be listed for a part *if and only if* its Wii U ID differs from its Deluxe ID.
+
 ## Kart IDs
+Karts are the largest category of vehicle bodies in both versions of Mario Kart 8. They are the dominate class of vehicles across both versions of the game, though the karts which are used most vary greatly between each version.
 |       Kart        |  ID  | ID (decimal) |
 | ----------------- | ---- | ------------ |
 | Standard Kart     | 0x00 | 0            |
@@ -226,6 +173,7 @@ Below are the IDs for each vehicle body. They will be divided into four distinct
 | Koopa Clown (DX)  | N/A (Wii U)<br>0x25 (Deluxe) | N/A (Wii U)<br>37 (Deluxe) |
 
 ## Outward Bike IDs
+Outward-drifting bikes (also known as simply outward bikes or standard bikes), are bikes which drift in the same manner as karts and ATVs.
 |      Outward Bike      |  ID  | ID (decimal) |
 | ---------------------- | ---- | ------------ |
 | Standard Bike          | 0x0E | 14           |
@@ -238,6 +186,7 @@ Below are the IDs for each vehicle body. They will be divided into four distinct
 | Master Cycle Zero (DX) | N/A (Wii U)<br>0x28 (?) (Deluxe) | N/A (Wii U)<br>???? (Deluxe) |
 
 ## Inward Bike IDs
+Inward-drifting bikes (also known as simply inward bikes, sport bikes, or hang-on bikes in some locales), are bikes which drift in a style that is more reminiscent of the ones which dominate the Mario Kart Wii scene.
 | Inward Bike  |  ID  | ID (decimal) |
 | ------------ | :--: | :----------: |
 | Comet        | 0x0F | 15           |
@@ -247,6 +196,7 @@ Below are the IDs for each vehicle body. They will be divided into four distinct
 | Master Cycle | 0x20 | 32           |
 
 ## ATV IDs
+ATVs are a new class of vehicles which were introduced in Mario Kart 8. They behave essentially in the same manner as karts and outward bikes.
 |       ATV        |  ID  | ID (decimal) |
 | ---------------- | ---- | ------------ |
 | Standard ATV     | 0x17 | 23           |
