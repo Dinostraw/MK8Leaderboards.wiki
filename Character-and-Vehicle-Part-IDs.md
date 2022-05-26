@@ -78,38 +78,120 @@ Version 1.6.0 was a free update which was themed around The Legend of Zelda: Bre
 | Champion's Tunic | 0x01 (?) | 
 
 ### Mii Suits
-These are unlocked by touching the appropriate amiibo figure to the NFC module. It appears that some suits can have multiple ID values. This could perhaps be the game tracking which amiibo figure was used to unlock the particular suit and the subsequently using that value thereafter.
-|      Mii Suits       |  ID  | ID (decimal) |
-| -------------------- | :--: | :----------: |
-| Normal Suit          | 0x00 | 0            |
-| Mario Suit           | 0x1B | 27           |
-| Luigi Suit           | 0x24 | 36           |
-| Yoshi Suit           | 0x2B<br>0x2C | 43<br>44 |
-| Peach Suit           | 0x37 | 55           |
-| Toad Suit            | 0x3E | 62           |
-| Donkey Kong Suit     | 0x47 | 71           |
-| Bowser Suit          | 0x4C | 76           |
-| Wario Suit           | 0x54 | 84           |
-| Captain Falcon Suit  | 0x58<br>0x5C | 88<br>92 |
-| Fox Suit             | 0x60 | 96           |
-| Varia Suit           | 0x6E | 110          |
-| Hylian Suit          | 0x74<br>0x75<br>0x76 | 116<br>117<br>118 |
-| Kirby Suit           | 0x87 | 135          |
-| Rosalina Suit        | 0x8C | 140          |
-| Pikmin Suit          | 0x90 | 144          |
-| Animal Crossing Suit | 0x98 | 152          |
-| PAC-MAN Suit         | 0xA4 | 164          |
-| Mega Man Suit        | 0xA8 | 168          |
-| Sonic Suit           | 0xB6 | 182          |
+For the sake of clarity, this section will be split into two subsections: [Normal Suits](#normal-suits) and [Amiibo Suits](#amiibo-suits). The Normal Suits are the ones which are accessible to all players, whereas the Amiibo Suits are unlocked by touching the appropriate amiibo figurine to the NFC module. If the player has not unlocked any of the Amiibo Suits, then the Normal Suits are the only ones the player has access to. The voice that gets used for a Mii when replaying the ghost data is also determined by this value. This is because the voice of the Mii is determined by both the color of its outfit and also its gender. There is not a unique voice for every individual combination of color and gender, however. Instead, the game divides the each of the 12 possible colors into distinct groups of three, and each of these distinct groups gets assigned to a unique voice. Each of these 4 groups of colors also has a male and female voice counterpart, which brings the total number of voice groups to 8. Below are each of the voice groups in the game. *The numbers assigned to each color group will be used strictly for convenience in the upcoming subsections.*
+|             Colors              |     Gender     | Group Number |
+| ------------------------------- | -------------- | :----------: |
+| Red, Orange, Pink               | Male<br>Female | 0<br>1       |
+| Yellow, Light-green, Light-blue | Male<br>Female | 2<br>3       |
+| Green, Blue, Purple             | Male<br>Female | 4<br>5       |
+| Brown, White, Black             | Male<br>Female | 6<br>7       |
+
+#### Normal Suits
+The Normal Suits come in a total of 12 different colors, which corresponds directly to the 12 colored outfits that a Mii can have. The player cannot directly choose which color of the Normal Suit they wish to use on their Mii, as the colored suit which gets used is directly determined by the color of their Mii. As such, if the player wishes to use a different colored Normal Suit for their Mii, they need to edit the Mii itself in order to sport a different colored suit. Each colored Normal Suit also comes in both a male and female variety, which brings the total number of Normal Suits to 24. Since (as explained above) the voice of a Mii is determined by its gender and colored outfit, these values also serve the purpose of determining which voice gets used for the Mii in the ghost data.
+<table>
+  <thead>
+    <tr>
+      <th>Color</th><th>Gender</th><th>ID</th><th>ID (decimal)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Red</td><td>Male<br>Female</td>
+      <td align="center">0x00<br>0x01 (?)</td>
+      <td align="center">0<br> &nbsp; </td>
+    </tr>
+    <tr>
+      <td>Orange</td><td>Male<br>Female</td>
+      <td align="center">0x02<br>0x03 (?)</td>
+      <td align="center">2<br> &nbsp; </td>
+    </tr>
+    <tr>
+      <td>Yellow</td><td>Male<br>Female</td>
+      <td align="center">0x04 (?)<br>0x05</td>
+      <td align="center"> &nbsp; <br>5</td>
+    </tr>
+    <tr>
+      <td>Light-green</td><td>Male<br>Female</td>
+      <td align="center">0x06 (?)<br>0x07 (?)</td>
+      <td align="center"> <br> </td>
+    </tr>
+    <tr>
+      <td>Green</td><td>Male<br>Female</td>
+      <td align="center">0x08 (?)<br>0x09 (?)</td>
+      <td align="center"> <br> </td>
+    </tr>
+    <tr>
+      <td>Blue</td><td>Male<br>Female</td>
+      <td align="center">0x0A<br>0x0B</td>
+      <td align="center">10<br>11</td>
+    </tr>
+    <tr>
+      <td>Light-blue</td><td>Male<br>Female</td>
+      <td align="center">0x0C (?)<br>0x0D (?)</td>
+      <td align="center"> <br> </td>
+    </tr>
+    <tr>
+      <td>Pink</td><td>Male<br>Female</td>
+      <td align="center">0x0E (?)<br>0x0F (?)</td>
+      <td align="center"> <br> </td>
+    </tr>
+    <tr>
+      <td>Purple</td><td>Male<br>Female</td>
+      <td align="center">0x10<br>0x11</td>
+      <td align="center">16<br>17</td>
+    </tr>
+    <tr>
+      <td>Brown</td><td>Male<br>Female</td>
+      <td align="center">0x12<br>0x13</td>
+      <td align="center">18<br>19</td>
+    </tr>
+    <tr>
+      <td>White</td><td>Male<br>Female</td>
+      <td align="center">0x14 (?)<br>0x15</td>
+      <td align="center"> &nbsp; <br>21</td>
+    </tr>
+    <tr>
+      <td>Black</td><td>Male<br>Female</td>
+      <td align="center">0x16<br>0x17</td>
+      <td align="center">22<br>23</td>
+    </tr>
+  </tbody>
+</table>
+
+#### Amiibo Suits
+All Amiibo Suits are locked to the player by default, and none of the Amiibo Suits are obtainable through normal gameplay. The only way to unlock an Amiibo Suit is by touching any of the appropriate amiibo figures to the NFC module. However, many of these Amiibo Suits also support multiple different amiibo figurines to be used to unlock them. Once an Amiibo Suit is unlocked, the player then has it permanently on their save file.
+
+Each Amiibo suit has a range of 8 consecutive ID values. This is because the game needs to keep track of which voice to use for the Mii upon replaying the ghost data. For each Amiibo Suit, instead of having separate ID values for each combination of color and gender, it instead has a distinct value for each voice group as described at the [start of the whole Mii Suits section](#mii-suits). In order to determine which voice group gets assigned to which Amiibo Suit ID, simply add the voice group number from the voice group table detailed earlier to the desired Amiibo suit's lowest ID. Below are the ID ranges for each Amiibo Suit. Each of these ranges are also inclusive of both its ends. *Note that the below ranges still need to be verified that they hold completely true.*
+|     Amiibo Suit      |  ID Range   | ID Range (decimal) |
+| -------------------- | :---------: | :----------------: |
+| Mario Suit           | 0x18 - 0x1F | 24 - 31            |
+| Luigi Suit           | 0x20 - 0x27 | 32 - 39            |
+| Yoshi Suit           | 0x28 - 0x2F | 40 - 47            |
+| Peach Suit           | 0x30 - 0x37 | 48 - 55            |
+| Toad Suit            | 0x38 - 0x3F | 56 - 63            |
+| Donkey Kong Suit     | 0x40 - 0x47 | 64 - 71            |
+| Bowser Suit          | 0x48 - 0x4F | 72 - 79            |
+| Wario Suit           | 0x50 - 0x57 | 80 - 87            |
+| Captain Falcon Suit  | 0x58 - 0x5F | 88 - 95            |
+| Fox Suit             | 0x60 - 0x67 | 96 - 103           |
+| Varia Suit           | 0x68 - 0x6F | 104 - 111          |
+| Hylian Suit          | 0x70 - 0x77 | 112 - 119          |
+| Kirby Suit           | 0x80 - 0x87 | 128 - 135          |
+| Rosalina Suit        | 0x88 - 0x8F | 136 - 143          |
+| Pikmin Suit          | 0x90 - 0x97 | 144 - 151          |
+| Animal Crossing Suit | 0x98 - 0x9F | 152 - 159          |
+| PAC-MAN Suit         | 0xA0 - 0xA7 | 160 - 167          |
+| Mega Man Suit        | 0xA8 - 0xAF | 168 - 175          |
+| Sonic Suit           | 0xB0 - 0xBF | 176 - 183          |
 |||
 | Inkling Suit (DX)    | ???? |
 
 ### Mii Weight Classes
-There appears to be an *additional* field at a separate offset, and this field is used to indicate the weight class of the Mii.
+Neither the Character ID nor the Character Variant ID fields determine the weight class of the Mii used in the run. Instead, at a separate offset there is an *additional* field which holds the value for the Mii's weight class. Below are the ID values for each of the three weight classes.
 | Weight Class |  ID  | ID (decimal) |
 | ------------ | :--: | :----------: |
-| Light        | 0x00 (?) |
-| Medium       | 0x01 (?) |
+| Light        | 0x00 | 0            |
+| Medium       | 0x01 | 1            |
 | Heavy        | 0x02 | 2            |
 
 
@@ -153,7 +235,7 @@ Below are the IDs for each vehicle body. They will be divided into four distinct
 | Mr. Scooty             | 0x14 | 20           |
 | City Tripper           | 0x25 (Wii U)<br>0x23 (Deluxe) | 37 (Wii U)<br>35 (Deluxe) |
 |||
-| Master Cycle Zero (DX) | N/A (Wii U)<br>0x28 (?) (Deluxe) | N/A (Wii U)<br>???? (Deluxe)      |
+| Master Cycle Zero (DX) | N/A (Wii U)<br>0x28 (?) (Deluxe) | N/A (Wii U)<br>???? (Deluxe) |
 
 ## Inward Bike IDs
 | Inward Bike  |  ID  | ID (decimal) |
