@@ -91,12 +91,12 @@ The Normal Suits come in a total of 12 different colors, which corresponds direc
 |    Color    |     Gender     |      ID      | ID (decimal) |
 | ----------- | -------------- | :----------: | :----------: |
 | Red         | Male<br>Female | 0x00<br>0x01 | 0<br>1   |
-| Orange      | Male<br>Female | 0x02<br>0x03 (?) | 2<br>&nbsp; |
-| Yellow      | Male<br>Female | 0x04 (?)<br>0x05 | <br>5 |
+| Orange      | Male<br>Female | 0x02<br>0x03 | 2<br>3   |
+| Yellow      | Male<br>Female | 0x04<br>0x05 | 4<br>5   |
 | Light-green | Male<br>Female | 0x06<br>0x07 | 6<br>7   |
 | Green       | Male<br>Female | 0x08<br>0x09 | 8<br>9   |
 | Blue        | Male<br>Female | 0x0A<br>0x0B | 10<br>11 |
-| Light-blue  | Male<br>Female | 0x0C<br>0x0D (?) | 12<br>&nbsp; |
+| Light-blue  | Male<br>Female | 0x0C<br>0x0D | 12<br>13 |
 | Pink        | Male<br>Female | 0x0E (?)<br>0x0F | <br>15 |
 | Purple      | Male<br>Female | 0x10<br>0x11 | 16<br>17 |
 | Brown       | Male<br>Female | 0x12<br>0x13 | 18<br>19 |
