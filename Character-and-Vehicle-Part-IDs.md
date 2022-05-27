@@ -90,18 +90,18 @@ For the sake of clarity, this section will be split into two subsections: [Norma
 The Normal Suits come in a total of 12 different colors, which corresponds directly to the 12 colored outfits that a Mii can have. The player cannot directly choose which color of the Normal Suit they wish to use on their Mii, as the colored suit which gets used is directly determined by the color of their Mii. As such, if the player wishes to use a different colored Normal Suit for their Mii, they need to edit the Mii itself in order to sport a different colored suit. Each colored Normal Suit also comes in both a male and female variety, which brings the total number of Normal Suits to 24. Since (as explained above) the voice of a Mii is determined by its gender and colored outfit, these values also serve the purpose of determining which voice gets used for the Mii in the ghost data.
 |    Color    |     Gender     |      ID      | ID (decimal) |
 | ----------- | -------------- | :----------: | :----------: |
-| Red         | Male<br>Female | 0x00<br>0x01 | 0<br>1   |
-| Orange      | Male<br>Female | 0x02<br>0x03 | 2<br>3   |
-| Yellow      | Male<br>Female | 0x04<br>0x05 | 4<br>5   |
-| Light-green | Male<br>Female | 0x06<br>0x07 | 6<br>7   |
-| Green       | Male<br>Female | 0x08<br>0x09 | 8<br>9   |
-| Blue        | Male<br>Female | 0x0A<br>0x0B | 10<br>11 |
-| Light-blue  | Male<br>Female | 0x0C<br>0x0D | 12<br>13 |
-| Pink        | Male<br>Female | 0x0E (?)<br>0x0F | <br>15 |
-| Purple      | Male<br>Female | 0x10<br>0x11 | 16<br>17 |
-| Brown       | Male<br>Female | 0x12<br>0x13 | 18<br>19 |
-| White       | Male<br>Female | 0x14<br>0x15 | 20<br>21 |
-| Black       | Male<br>Female | 0x16<br>0x17 | 22<br>23 |
+| Red         | Male<br>Female | 0x00<br>0x01 | 0<br>1       |
+| Orange      | Male<br>Female | 0x02<br>0x03 | 2<br>3       |
+| Yellow      | Male<br>Female | 0x04<br>0x05 | 4<br>5       |
+| Light-green | Male<br>Female | 0x06<br>0x07 | 6<br>7       |
+| Green       | Male<br>Female | 0x08<br>0x09 | 8<br>9       |
+| Blue        | Male<br>Female | 0x0A<br>0x0B | 10<br>11     |
+| Light-blue  | Male<br>Female | 0x0C<br>0x0D | 12<br>13     |
+| Pink        | Male<br>Female | 0x0E<br>0x0F | 14<br>15     |
+| Purple      | Male<br>Female | 0x10<br>0x11 | 16<br>17     |
+| Brown       | Male<br>Female | 0x12<br>0x13 | 18<br>19     |
+| White       | Male<br>Female | 0x14<br>0x15 | 20<br>21     |
+| Black       | Male<br>Female | 0x16<br>0x17 | 22<br>23     |
 
 #### Amiibo Suits
 All Amiibo Suits are locked to the player by default, and none of the Amiibo Suits are obtainable through normal gameplay. The only way to unlock an Amiibo Suit is by touching any of the appropriate amiibo figures to the NFC module. However, many of these Amiibo Suits also support multiple different amiibo figurines to be used to unlock them. Once an Amiibo Suit is unlocked, the player then has it permanently on their save file.
