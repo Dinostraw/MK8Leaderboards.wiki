@@ -84,15 +84,21 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x3D   | 1    | uint8  | [Mii Weight Class (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Seems to be used only by runs which use Mii; defaults to `00` for all other characters
 
 ### Course Info
-| Offset  | Size | Format | Description |
-| ------- | ---- | ------ | ----------- |
-| 0x17C   | 4    | uint32 | [Track ID](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) |
+| Offset | Size | Format | Description |
+| ------ | ---- | ------ | ----------- |
+| 0x17C  | 4    | uint32 | [Track ID](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) |
 
 ### Mii Info
-| Offset  | Size |          Format          | Description |
-| ------- | ---- | ------------------------ | ----------- |
-| 0x25E   | 0x14 | UTF-16[] (Little-Endian) | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
-| 0x28C   | 0x14 | UTF-16[] (Little-Endian) | Mii Creator Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
+In every single ghost file there is embedded Mii data so that the game can reconstruct the Mii in the case that a Mii was used in the run. Below is the start offset and size of the Mii data. The complete breakdown of the Mii data structure can be found [here](https://www.3dbrew.org/wiki/Mii#Mii_format).
+| Offset | Size |       Format       |    Description    |
+| ------ | ---- | ------------------ | ----------------- |
+| 0x244  | 0x60 | Mii Data Structure | Embedded Mii Data |
+
+Below are a few offsets within the embedded Mii data that may be of interest.
+| Offset | Size |          Format          | Description |
+| ------ | ---- | ------------------------ | ----------- |
+| 0x25E  | 0x14 | UTF-16[] (Little-Endian) | Mii Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
+| 0x28C  | 0x14 | UTF-16[] (Little-Endian) | Mii Creator Name (if a Mii wasn't used in the run then the User Mii data is used instead) |
 
 ### Location Info
 | Offset | Size | Format | Description |
