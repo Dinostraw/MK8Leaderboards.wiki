@@ -16,8 +16,8 @@ Below is a table detailing each portion of the filename. Note that the offset an
 | 2      | 2    | An identifier value that takes one of two forms:<br><ol><li>For `gs` & `sg` ghosts:<br>Simply the track ID minus 0x10<br><br></li><li>For `dg` ghosts:<br>Normally one of four possible values: `00`, `01`, `02`, `03`<br>This is likely because the game only lets you download 4 ghosts per track. This also allows the game to differentiate between ghosts which have otherwise identical data in the filename.</li></ol> |
 | 4      | 2    | [Track ID](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) |
 | 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
-| 8      | 2    | [Character Variant ID (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Only used by Yoshi, Shy Guy, and Mii. All other characters default to a value of `00`. |
-| 10     | 2    | [Mii Weight Class ID (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Only used by Mii. All other characters default to a value of `00`. |
+| 8      | 2    | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Only used by Yoshi, Shy Guy, and Mii. All other characters default to a value of `00`. |
+| 10     | 2    | [Mii Weight Class ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Only used by Mii. All other characters default to a value of `00`. |
 | 12     | 2    | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) |
 | 14     | 2    | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) |
 | 16     | 2    | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
@@ -169,11 +169,3 @@ Below are a few offsets within the embedded Mii data that may be of interest.
 | 0x390  | 2    | uint16 | Minutes       |
 | 0x392  | 1    | uint8  | Seconds       |
 | 0x394  | 2    | uint16 | Milliseconds  |
-
-### Potential Controller Flags
-None of these are confirmed, but they are currently being investigated to see whether these offsets indicate whether a run makes substantial use of motion controls (these runs are indicated with a Wii Wheel icon in-game).
-| Offset | Size | Format |             Description              |
-| ------ | ---- | ------ | ------------------------------------ |
-| 0x083  | 1    | uint8  | Unknown, but may be a potential flag |
-| 0x1AB  | 1    | uint8  | Unknown, but may be a potential flag |
-| 0x2B3  | 1    | uint8  | Unknown, but may be a potential flag |
