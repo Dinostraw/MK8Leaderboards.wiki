@@ -121,15 +121,17 @@ Each Amiibo suit has a range of 8 consecutive ID values. This is because the gam
 | Fox Suit             | 0x60 - 0x67 | 96 - 103           |
 | Varia Suit           | 0x68 - 0x6F | 104 - 111          |
 | Hylian Suit          | 0x70 - 0x77 | 112 - 119          |
+|||
+| Inkling Suit (DX)    | 0x78 - 0x7F | 120 - 127          |
+|||
 | Kirby Suit           | 0x80 - 0x87 | 128 - 135          |
 | Rosalina Suit        | 0x88 - 0x8F | 136 - 143          |
 | Pikmin Suit          | 0x90 - 0x97 | 144 - 151          |
 | Animal Crossing Suit | 0x98 - 0x9F | 152 - 159          |
 | PAC-MAN Suit         | 0xA0 - 0xA7 | 160 - 167          |
 | Mega Man Suit        | 0xA8 - 0xAF | 168 - 175          |
-| Sonic Suit           | 0xB0 - 0xBF | 176 - 183          |
-|||
-| Inkling Suit (DX)    | ???? |
+| Sonic Suit           | 0xB0 - 0xB7 | 176 - 183          |
+
 
 ### Mii Weight Classes
 Neither the Character ID nor the Character Variant ID fields determine the weight class of the Mii used in the run. Instead, at a separate offset there is an *additional* field which holds the value for the Mii's weight class. Below are the ID values for each of the three weight classes.
