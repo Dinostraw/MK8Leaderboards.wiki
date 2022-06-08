@@ -1,5 +1,7 @@
-Below are the IDs for each character and vehicle part in the game. **Characters and vehicle parts that are marked with (DX) are exclusive to Mario Kart 8 Deluxe.** These Deluxe-exclusive IDs will also be visually sectioned off in each respective table. Currently incomplete.
+Below are the IDs for each character and vehicle part in the game. **Characters and vehicle parts that are marked with (DX) are exclusive to Mario Kart 8 Deluxe.** These Deluxe-exclusive IDs will also be visually sectioned off in each respective table. All of the characters, character variants, and vehicle parts that were originally exclusive to the DLC Packs on Mario Kart 8 for the Wii U are included in the base-game of Mario Kart 8 Deluxe. Additionally, when Deluxe was updated to Version 1.6.0, there was new content themed around *The Legend of Zelda: Breath of the Wild* (BotW) which was given to everyone for free. This free update provided new vehicle parts themed after BotW and also gave Link an extra outfit in the form of the Champion's Tunic. However, just like Gold Mario and Metal Mario, Champion Link has his own Character ID instead of internally being a character variant of regular Link.
+
 # Character IDs
+Characters marked with `*` have variants that are detailed in the [Character Variant IDs subsection](#character-variant-ids) below.
 |     Character      |  ID  | ID (decimal) |
 | ------------------ | :--: | :----------: |
 | Mario              | 0x00 | 0            |
@@ -31,7 +33,7 @@ Below are the IDs for each character and vehicle part in the game. **Characters 
 | Iggy               | 0x1A | 26           |
 | Roy                | 0x1B | 27           |
 | Morton             | 0x1C | 28           |
-| Mii                | 0x1D | 29           |
+| Mii*               | 0x1D | 29           |
 | Tanooki Mario      | 0x1E | 30           |
 | Link               | 0x1F | 31           |
 | Male Villager      | 0x20 | 32           |
@@ -44,11 +46,13 @@ Below are the IDs for each character and vehicle part in the game. **Characters 
 | Dry Bones (DX)     | 0x26 | 38           |
 | Bowser Jr. (DX)    | 0x27 | 39           |
 | King Boo (DX)      | 0x28 | 40           |
-| Inkling Girl (DX)  | 0x29 | 41           |
-| Inkling Boy (DX)   | 0x2A | 42           |
+| Inkling Girl* (DX) | 0x29 | 41           |
+| Inkling Boy* (DX)  | 0x2A | 42           |
+| Champion Link (DX) | 0x2B | 43           |
 
 ## Character Variant IDs
 Yoshi, Shy Guy, both Inklings, Link, and Mii also have variants which share the exact same Character ID. These variants are instead differentiated by their own IDs in an adjacent offset. Below are the following ID values for each character's set of alts.
+
 ### Yoshi and Shy Guy Color Variants
 |    Yoshi Color    |  Shy Guy Color  |  ID  | ID (decimal) |
 | ----------------- | --------------- | :--: | :----------: |
@@ -69,13 +73,6 @@ Inkling Girl and Inkling Boy were introduced in Deluxe, so these characters and 
 | Default (Orange) | Default (Blue) | 0x00 | 0            |
 | Lime Green       | Purple         | 0x01 | 1            |
 | Magenta          | Teal           | 0x02 | 2            |
-
-### Link Outfit Variants (Deluxe Only)
-Version 1.6.0 was a free update which was themed around The Legend of Zelda: Breath of the Wild (BotW). It provided new vehicle parts themed after BotW and also gave Link an extra outfit in the form of the Champion's Tunic.
-|      Outfit      |  ID  | ID (decimal) |
-| ---------------- | :--: | :----------: |
-| Normal           | 0x00 | 0            |
-| Champion's Tunic | 0x01 (?) | 
 
 ### Mii Suits
 For the sake of clarity, this section will be split into two subsections: [Normal Suits](#normal-suits) and [Amiibo Suits](#amiibo-suits). The Normal Suits are the ones which are accessible to all players, whereas the Amiibo Suits are unlocked by touching the appropriate amiibo figurine to the NFC module. If the player has not unlocked any of the Amiibo Suits, then the Normal Suits are the only ones the player has access to. The voice that gets used for a Mii when replaying the ghost data is also determined by this value. This is because the voice of the Mii is determined by both the color of its outfit and also its gender. There is not a unique voice for every individual combination of color and gender, however. Instead, the game divides the each of the 12 possible colors into distinct groups of three, and each of these distinct groups gets assigned to a unique voice. Each of these 4 groups of colors also has a male and female voice counterpart, which brings the total number of voice groups to 8. Below are each of the voice groups in the game. *The numbers assigned to each color group will be used strictly for convenience in the upcoming subsections.*
@@ -106,7 +103,7 @@ The Normal Suits come in a total of 12 different colors, which corresponds direc
 #### Amiibo Suits
 All Amiibo Suits are locked to the player by default, and none of the Amiibo Suits are obtainable through normal gameplay. The only way to unlock an Amiibo Suit is by touching any of the appropriate amiibo figures to the NFC module. However, many of these Amiibo Suits also support multiple different amiibo figurines to be used to unlock them. Once an Amiibo Suit is unlocked, the player then has it permanently on their save file.
 
-Each Amiibo suit has a range of 8 consecutive ID values. This is because the game needs to keep track of which voice to use for the Mii upon replaying the ghost data. For each Amiibo Suit, instead of having separate ID values for each combination of color and gender, it instead has a distinct value for each voice group as described at the [start of the whole Mii Suits section](#mii-suits). In order to determine which voice group gets assigned to which Amiibo Suit ID, simply add the voice group number from the voice group table detailed earlier to the desired Amiibo suit's lowest ID. Below are the ID ranges for each Amiibo Suit. Each of these ranges are also inclusive of both its ends. *Note that the below ranges still need to be verified that they hold completely true.*
+Each Amiibo suit has a range of 8 consecutive ID values. This is because the game needs to keep track of which voice to use for the Mii upon replaying the ghost data. For each Amiibo Suit, instead of having separate ID values for each combination of color and gender, it instead has a distinct value for each voice group as described at the [start of the whole Mii Suits section](#mii-suits). In order to determine which voice group gets assigned to which Amiibo Suit ID, simply add the voice group number from the voice group table detailed earlier to the desired Amiibo suit's lowest ID. Below are the ID ranges for each Amiibo Suit. Each of these ranges are also inclusive of both its ends.
 |     Amiibo Suit      |  ID Range   | ID Range (decimal) |
 | -------------------- | :---------: | :----------------: |
 | Mario Suit           | 0x18 - 0x1F | 24 - 31            |
@@ -185,7 +182,7 @@ Outward-drifting bikes (also known as simply outward bikes or standard bikes), a
 | Mr. Scooty             | 0x14 | 20           |
 | City Tripper           | 0x25 (Wii U)<br>0x23 (Deluxe) | 37 (Wii U)<br>35 (Deluxe) |
 |||
-| Master Cycle Zero (DX) | N/A (Wii U)<br>0x28 (?) (Deluxe) | N/A (Wii U)<br>???? (Deluxe) |
+| Master Cycle Zero (DX) | N/A (Wii U)<br>0x28 (Deluxe) | N/A (Wii U)<br>40 (Deluxe) |
 
 ## Inward Bike IDs
 Inward-drifting bikes (also known as simply inward bikes, sport bikes, or hang-on bikes in some locales), are bikes which drift in a style that is more reminiscent of the ones which dominate the Mario Kart Wii scene.
@@ -211,49 +208,49 @@ ATVs are a new class of vehicles which were introduced in Mario Kart 8. They beh
 
 
 # Tires IDs
-|     Tires      |  ID  | ID (decimal) |
-| -------------- | :--: | :----------: |
-| Standard       | 0x00 | 0            |
-| Monster        | 0x01 | 1            |
-| Roller         | 0x02 | 2            |
-| Slim           | 0x03 | 3            |
-| Slick          | 0x04 | 4            |
-| Metal          | 0x05 | 5            |
-| Button         | 0x06 | 6            |
-| Off-Road       | 0x07 | 7            |
-| Sponge         | 0x08 | 8            |
-| Wood           | 0x09 | 9            |
-| Cushion        | 0x0A | 10           |
-| Blue Standard  | 0x0B | 11           |
-| Hot Monster    | 0x0C | 12           |
-| Azure Roller   | 0x0D | 13           |
-| Crimson Slim   | 0x0E | 14           |
-| Cyber Slick    | 0x0F | 15           |
-| Retro Off-Road | 0x10 | 16           |
-| Gold Tires     | 0x11 | 17           |
-| GLA Tires      | 0x12 | 18           |
-| Triforce Tires | 0x13 | 19           |
-| Leaf Tires     | 0x14 | 20           |
+|       Tires        |  ID  | ID (decimal) |
+| ------------------ | :--: | :----------: |
+| Standard           | 0x00 | 0            |
+| Monster            | 0x01 | 1            |
+| Roller             | 0x02 | 2            |
+| Slim               | 0x03 | 3            |
+| Slick              | 0x04 | 4            |
+| Metal              | 0x05 | 5            |
+| Button             | 0x06 | 6            |
+| Off-Road           | 0x07 | 7            |
+| Sponge             | 0x08 | 8            |
+| Wood               | 0x09 | 9            |
+| Cushion            | 0x0A | 10           |
+| Blue Standard      | 0x0B | 11           |
+| Hot Monster        | 0x0C | 12           |
+| Azure Roller       | 0x0D | 13           |
+| Crimson Slim       | 0x0E | 14           |
+| Cyber Slick        | 0x0F | 15           |
+| Retro Off-Road     | 0x10 | 16           |
+| Gold Tires         | 0x11 | 17           |
+| GLA Tires          | 0x12 | 18           |
+| Triforce Tires     | 0x13 | 19           |
+| Leaf Tires         | 0x14 | 20           |
 |||
-| Ancient Tires (DX) | 0x15 (?)
+| Ancient Tires (DX) | 0x15 | 21           |
 
 
 # Glider IDs
-|    Glider     |  ID  | ID (decimal) |
-| ------------- | :--: | :----------: |
-| Super Glider  | 0x00 | 0            |
-| Cloud Glider  | 0x01 | 1            |
-| Wario Wing    | 0x02 | 2            |
-| Waddle Wing   | 0x03 | 3            |
-| Peach Parasol | 0x04 | 4            |
-| Parachute     | 0x05 | 5            |
-| Parafoil      | 0x06 | 6            |
-| Flower Glider | 0x07 | 7            |
-| Bowser Kite   | 0x08 | 8            |
-| Plane Glider  | 0x09 | 9            |
-| MKTV Parafoil | 0x0A | 10           |
-| Gold Glider   | 0x0B | 11           |
-| Hylian Kite   | 0x0C | 12           |
-| Paper Glider  | 0x0D | 13           |
+|     Glider      |  ID  | ID (decimal) |
+| --------------- | :--: | :----------: |
+| Super Glider    | 0x00 | 0            |
+| Cloud Glider    | 0x01 | 1            |
+| Wario Wing      | 0x02 | 2            |
+| Waddle Wing     | 0x03 | 3            |
+| Peach Parasol   | 0x04 | 4            |
+| Parachute       | 0x05 | 5            |
+| Parafoil        | 0x06 | 6            |
+| Flower Glider   | 0x07 | 7            |
+| Bowser Kite     | 0x08 | 8            |
+| Plane Glider    | 0x09 | 9            |
+| MKTV Parafoil   | 0x0A | 10           |
+| Gold Glider     | 0x0B | 11           |
+| Hylian Kite     | 0x0C | 12           |
+| Paper Glider    | 0x0D | 13           |
 |||
-| Paraglider (DX) | 0x0E (?)
+| Paraglider (DX) | 0x0E | 14           |
