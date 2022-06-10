@@ -61,7 +61,8 @@ Below is a table detailing each portion of the filename. For some reason, data t
 | 60     | 6    | Lap 7 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
 | 66     | 40   | Player Name (represented as a hex string that follows a UTF-16 Big-Endian format) |
 | 106    | 4    | Country / Region ID (?) (represented as a big-endian hex string) |
-| 110    | 6    | Padding (?)<br>Seems to always be `000000`. |
+| 110    | 2    | Motion Controls Flag (shows up as Wheel icon in-game)<br>`00`: Without motion controls<br>`01`: With motion controls
+| 112    | 4    | Padding (?)<br>Seems to always be `0000`. |
 
 ---
 
