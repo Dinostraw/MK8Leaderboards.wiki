@@ -68,7 +68,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x0C   | 4    | uint32 | Year          |
 | 0x10   | 4    | uint32 | Month         |
 | 0x14   | 4    | uint32 | Day           |
-| 0x18   | 4    | uint32 | Time Zone (?) |
+| 0x18   | 4    | uint32 | Unknown       |
 | 0x1C   | 4    | uint32 | Hour (?)      |
 | 0x20   | 4    | uint32 | Minute (?)    |
 | 0x24   | 4    | uint32 | Second (?)    |
