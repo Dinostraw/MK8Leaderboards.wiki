@@ -46,7 +46,7 @@ Below is a table detailing each portion of the filename. For some reason, data t
 | 2      | 2    | Modified Track ID (represented as a hex string)<br>This takes one of two forms:<br><ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol> |
 | 4      | 2    | Track ID (represented as a hex string)<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 | 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) (represented as a hex string) |
-| 8      | 2    | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids) (represented as a hex string)<br>Only used by Yoshi, Shy Guy, both Inklings, Link (?), and Mii. All other characters default to a value of `00`. |
+| 8      | 2    | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids) (represented as a hex string)<br>Only used by Yoshi, Shy Guy, both Inklings, and Mii. All other characters default to a value of `00`. |
 | 10     | 2    | [Mii Weight Class ID (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes) (represented as a hex string)<br>Only used by Mii. All other characters default to a value of `00`. |
 | 12     | 2    | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) (represented as a hex string) |
 | 14     | 2    | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) (represented as a hex string) |
@@ -61,7 +61,7 @@ Below is a table detailing each portion of the filename. For some reason, data t
 | 60     | 6    | Lap 7 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
 | 66     | 40   | Player Name (represented as a hex string that follows a UTF-16 Big-Endian format) |
 | 106    | 4    | Country / Region ID (?) (represented as a big-endian hex string) |
-| 110    | 2    | Motion Controls Flag (shows up as Wheel icon in-game)<br>`00`: Without motion controls<br>`01`: With motion controls
+| 110    | 2    | Motion Controls Flag (indicated by the Wheel icon in-game)<br>`00`: Without motion controls<br>`01`: With motion controls
 | 112    | 4    | Padding (?)<br>Seems to always be `0000`. |
 
 ---
@@ -94,7 +94,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x0C   | 4    | uint32 | Year          |
 | 0x10   | 4    | uint32 | Month         |
 | 0x14   | 4    | uint32 | Day           |
-| 0x18   | 4    | uint32 | Time Zone (?) |
+| 0x18   | 4    | uint32 | Unknown       |
 | 0x1C   | 4    | uint32 | Hour (?)      |
 | 0x20   | 4    | uint32 | Minute (?)    |
 | 0x24   | 4    | uint32 | Second (?)    |
@@ -107,7 +107,7 @@ It is currently unclear why each of these values occur at two separate offsets a
 | 0x060 & 0x214 | 4    | uint32 | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) |
 | 0x064 & 0x218 | 4    | uint32 | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
 | 0x068 & 0x21C | 4    | uint32 | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
-| 0x06C & 0x220 | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, Link (?), and Mii; defaults to `00` for all other characters
+| 0x06C & 0x220 | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, and Mii; defaults to `00` for all other characters
 | 0x06D & 0x221 | 1    | uint8  | [Mii Weight Class (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Seems to be used only by runs which use Mii; defaults to `00` for all other characters
 
 ### Course Info
