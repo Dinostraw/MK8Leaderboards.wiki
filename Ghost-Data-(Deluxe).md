@@ -35,9 +35,9 @@ The filename format for these times are currently unknown. It's likely that `gho
 ## Staff Ghosts
 The staff ghosts have filenames which much more closely resemble the [filename format used for all ghosts on Wii U](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format), though it is still formatted somewhat differently. It's unclear why Nintendo chose to go this route versus doing something similar to the above filename formats; nonetheless, the files are probably formatted in this manner so that whenever a user previews a ghost on the ghost selection screen, the game can quickly load the relevant data without needing to directly access a particular ghost file's contents. Below are a few sample staff ghost filenames. (Note that spaces are added for clarity, no filename ever contains a space.)
 <pre>sg 1e 2e 0a 00 00 06 07 02 2090ab 02b31b 02a2b9 02a2a7 000000 000000 000000 000000 004e0069006e2605004d0069007a00750068006f 4a50 000000.dat
-sg 37 52 10 06 00 17 00 00 21432d 02f3aa 02e17a 02e1f1 000000 000000 000000 000000 004e0069006e2605004600610075007300740069 4652 000000.dat
-fg 2d 3d 15 00 00 19 0f 03 03b2fd 00a1ca 008253 00730c 0080aa 008016 0081aa 00813a 004e0069006e2605004c0065006f006e0065006c 5553 000000.dat
-fg 2f 3f 01 00 00 1b 03 09 10d204 01a10a 015190 019352 000000 000000 000000 000000 004e0069006e2605005200690065000000060000 4a50 000000.dat
+sg 37 52 10 06 00 17 00 00 21432d 02f3aa 02e17a 02e1f1 000000 000000 000000 000000 004e0069006e2605004600610075007300740069 4652 00 0000.dat
+fg 2d 3d 15 00 00 19 0f 03 03b2fd 00a1ca 008253 00730c 0080aa 008016 0081aa 00813a 004e0069006e2605004c0065006f006e0065006c 5553 00 0000.dat
+fg 2f 3f 01 00 00 1b 03 09 10d204 01a10a 015190 019352 000000 000000 000000 000000 004e0069006e2605005200690065000000060000 4a50 00 0000.dat
 </pre>
 Below is a table detailing each portion of the filename. For some reason, data that was originally more than one-byte long in the actual ghost data instead gets represented as big-endian hex strings, despite the fact that the ghost data itself is formatted as little-endian. So for any data value that spans more than a single byte (take each character in the Player Name for instance), the byte order will be the reverse of what appears in the actual ghost data. Note that the offset and size values are in terms of characters. They are also in _decimal_ to make counting easier in this instance.
 | Offset | Size | Description |
