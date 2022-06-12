@@ -12,11 +12,11 @@ Mario Kart 8 Deluxe ghost files take the `.dat` extension. Much like the [filena
 The prefixes used in the filenames appear to be the same across all cases, however:
 - `sg`: 150cc Ghost
 - `fg`: 200cc Ghost
-- `dg`: Downloaded Ghost (*currently unclear whether this prefix actually exists for ghosts on Deluxe*)
+- `dg`: Downloaded Ghost
 - `rp`: MKTV Replay (completely different filename and file format)
 
 ## Player's Own Ghosts
-The filename format for these times are actually very simple (if this isn't just a quirk of Yuzu at least). Instead of using the filenames to load in the information needed to preview ghosts on the ghost selection screen, the game instead pulls this information from the appropriate portion of data in the `ghostlist.dat` file. Below are a few sample ghost filenames.
+The filename format for these ghosts are actually very simple. Instead of using the filenames to load in the information needed to preview ghosts on the ghost selection screen, the game instead pulls this information from the appropriate portion of data in the `ghostlist.dat` file. Below are a few sample ghost filenames.
 <pre>sg35.dat
 fg09.dat
 fg19.dat
@@ -30,7 +30,18 @@ Below is a short table detailing each portion of the filename. Note that the off
 | 2      | 2    | Modified Track ID (represented as a *decimal* string)<br>This takes one of two forms:<br><ol><li>If the track is one of the 48 base-game tracks, then simply subtract 16 from the track ID (in decimal).</li><li>If the track is one of the new DLC tracks, subtract 27 from the track ID (in decimal) instead.</li></ol>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 
 ## Downloaded Ghosts
-The filename format for these times are currently unknown. It's likely that `ghostlist.dat` also stores all the information needed to preview downloaded ghosts on the ghost selection screen.
+The filename format for these ghosts are also very simple. Just like with the Player's Own Ghosts, the does not use the filenames to load in the information needed to preview ghosts on the ghost selection screen but instead pulls this information from the appropriate portion of data in the `ghostlist.dat` file. Below are a few sample ghost filenames.
+<pre>dg00.dat
+dg01.dat
+dg03.dat
+dg04.dat
+dg05.dat
+dg07.dat</pre>
+Below is a short table detailing each portion of the filename. Note that the offset and size values are in terms of characters.
+| Offset | Size | Description |
+| ------ | ---- | ----------- |
+| 0      | 2    | Type of Ghost<br>This is always `dg`. |
+| 2      | 2    | Order ID (represented as a *decimal* string)<br>Ranges anywhere from `00` to `15` (?) inclusive. |
 
 ## Staff Ghosts
 The staff ghosts have filenames which much more closely resemble the [filename format used for all ghosts on Wii U](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format), though it is still formatted somewhat differently. It's unclear why Nintendo chose to go this route versus doing something similar to the above filename formats; nonetheless, the files are probably formatted in this manner so that whenever a user previews a ghost on the ghost selection screen, the game can quickly load the relevant data without needing to directly access a particular ghost file's contents. Below are a few sample staff ghost filenames. (Note that spaces are added for clarity, no filename ever contains a space.)
@@ -99,6 +110,11 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x20   | 4    | uint32 | Minute (?)    |
 | 0x24   | 4    | uint32 | Second (?)    |
 
+### Engine Class
+| Offset | Size | Format |  Description  |
+| ------ | ---- | ------ | ------------- |
+| 0x3C   | 4    | uint32 | Engine Class (?)<br>`02 00 00 00`: 150cc<br>`03 00 00 00`: 200cc |
+
 ### Character and Vehicle Combination
 It is currently unclear why each of these values occur at two separate offsets and in the exact same sequence.
 |    Offsets    | Size | Format | Description |
@@ -108,7 +124,7 @@ It is currently unclear why each of these values occur at two separate offsets a
 | 0x064 & 0x218 | 4    | uint32 | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
 | 0x068 & 0x21C | 4    | uint32 | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
 | 0x06C & 0x220 | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, and Mii; defaults to `00` for all other characters
-| 0x06D & 0x221 | 1    | uint8  | [Mii Weight Class (?)](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Seems to be used only by runs which use Mii; defaults to `00` for all other characters
+| 0x06D & 0x221 | 1    | uint8  | [Mii Weight Class](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Seems to be used only by runs which use Mii; defaults to `00` for all other characters
 
 ### Course Info
 | Offset  | Size | Format | Description |
