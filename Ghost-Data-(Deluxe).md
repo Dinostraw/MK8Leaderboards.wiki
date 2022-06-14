@@ -72,7 +72,7 @@ Below is a table detailing each portion of the filename. For some reason, data t
 | 60     | 6    | Lap 7 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
 | 66     | 40   | Player Name (represented as a hex string that follows a UTF-16 Big-Endian format) |
 | 106    | 4    | Country / Region ID (?) (represented as a big-endian hex string) |
-| 110    | 2    | Motion Controls Flag (indicated by the Wheel icon in-game)<br>`00`: Without motion controls<br>`01`: With motion controls
+| 110    | 2    | Motion Controls Flag (indicated by the Wheel icon in-game)<br>`00`: No Substantial Motion Controls Usage<br>`01`: Substantial Motion Controls Usage |
 | 112    | 4    | Padding (?)<br>Seems to always be `0000`. |
 
 ---
@@ -113,7 +113,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 ### Engine Class
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
-| 0x3C   | 4    | uint32 | Engine Class (?)<br>`02 00 00 00`: 150cc<br>`03 00 00 00`: 200cc |
+| 0x3C   | 4    | uint32 | Engine Class<br>`2`: 150cc<br>`3`: 200cc |
 
 ### Character and Vehicle Combination
 It is currently unclear why each of these values occur at two separate offsets and in the exact same sequence.
