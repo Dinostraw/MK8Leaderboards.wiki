@@ -22,17 +22,18 @@ An *unfilled* section always starts with `FF FF FF FF`. From there it takes one 
 1. For personal ghost entries on *unpurchased* DLC tracks (?):<br>After the initial `FF FF FF FF`, it follows up with 0x0C bytes of zeros, then 0x14 bytes of `FF`, and then finally 0x38 more bytes of zeros.
 2. For all other entries:<br>After the initial `FF FF FF FF`, it follows up with 0x58 bytes of zeros.
 
-For the sake of brevity, each offset mentioned in this entire section (including all subsections) will be *relative* to the base offsets listed in the tables under the [Base Offsets](#Base-Offsets) section.
+For the sake of brevity, each offset mentioned in this entire section (including all subsections) will be *relative* to the base offsets listed in the tables under the [Base Offsets](#base-offsets) section.
 
 ## General Info
 | Offset | Size |  Type  | Description |
 | ------ | ---- | ------ | ----------- |
-| 0x00   | 4    | uint32 | Order ID:<br><ul><li>For Personal Ghosts:<ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol></li><li>For Downloaded Ghosts:<ul><li>The first hex digit of the first byte must be either `0` for 150cc or `2` for 200cc.</li><li>The second hex digit of the first byte ranges from `0` to `F` inclusive.</li><li>The remaining three bytes all have a value of `00`.</li></ul></li></ul> |
+| 0x00   | 4    | uint32 | Order ID:<br><ul><li>For Personal Ghosts:<ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol></li><li>For Downloaded Ghosts:<ol><li>150cc: Hex form of the [Slot Number](#downloaded-ghosts) (ranges from `00` to `1F`).</li><li>200cc: Add 0x20 to the [Slot Number](#downloaded-ghosts) (ranges from `20` to `3F`).</li></ol></li></ul> |
 | 0x04   | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, and Mii; defaults to `00` for all other characters |
 | 0x05   | 1    | uint8  | [Mii Weight Class](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Used only by runs which use Mii; defaults to `00` for all other characters |
 | 0x06   | 2    | uint16 | Padding (?)<br>The hex values appear to always be `00 00` |
-| 0x08   | 4    | uint32 | Padding (?)<br>The hex values appear to always be `00 00 00 00` |
-| 0x0C   | 4    | uint32 | Motion Controls Flag<br>`0`: No Substantial Motion Controls Usage<br>`1`: Substantial Motion Controls Usage|
+| 0x08   | 2    | uint16 | Unknown<br><ul><li>Personal Ghost entries appear to always have `00 00`.</li><li>Downloaded Ghost entries appear to pull this value from offset 0x2E8 in the ghost data (including the header).</li></ul> |
+| 0x0A   | 2    | uint16 | Padding (?)<br>The hex values appear to always be `00 00` |
+| 0x0C   | 4    | uint32 | Motion Controls Flag (indicated by the Wheel icon in-game)<br>`0`: No Substantial Motion Controls Usage<br>`1`: Substantial Motion Controls Usage|
 | 0x10   | 4    | uint32 | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 
 ## Character and Vehicle Combo
@@ -116,7 +117,9 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 **Please note that all subsequent offsets listed in this section assume that the game is on Version 2.0.0 or later.** Each subsection will also indicate how to properly adjust the offsets in this file for versions of the game prior to the Version 2.0.0 update.
 
 ## Downloaded Ghosts
-A player may download only 4 ghosts per track and may not download more than 16 ghosts in total. Despite that, there actually appear to be 32 download slots available within the file itself, but the last 16 of these seem to go completely unused. Given that there are currently 56 tracks in the game and two engine classes to choose from in Time Trials (giving 112 categories in total), this limitation is quite harsh. The current limitation makes it so that one may download only a single ghost for every 7 categories, and this ratio will only continue to get worse if the limit isn't raised to any capacity. Despite this, there unfortunately aren't any indications that this limitation will be either lifted or relaxed at all. Below are the *base offsets* for each of the downloaded ghosts as of Version 2.0.0 and onward (*some are currently unverified and may be incorrect*). For versions of the game earlier than this, subtract 0x2280 from each of the offsets below.
+A player may download only 4 ghosts per engine class per track and may not download more than 16 ghosts in total. Despite this restriction of at most just 16 downloaded ghosts in total, there are actually 32 download slots available within the file itself, and all of these are fully functional. However, the last 16 of these seem to go completely unused. Given that there are currently 56 tracks in the game and two engine classes to choose from in Time Trials (giving 112 categories in total), this limitation is quite harsh. The current limitation makes it so that one may download only a single ghost for every 7 categories, and this ratio will only continue to get worse if the limit isn't raised by any capacity. Despite this, there unfortunately aren't any indications that this limitation will be either lifted or relaxed at all.
+
+Below are the *base offsets* for each of the downloaded ghosts as of Version 2.0.0 and onward. For versions of the game earlier than this, subtract 0x2280 from each of the offsets below.
 | Ghost Slot | Base Offset |
 | ---------- | ----------- |
 | 0          | 0x4548      |
@@ -135,22 +138,22 @@ A player may download only 4 ghosts per track and may not download more than 16 
 | 13         | 0x49F4      |
 | 14         | 0x4A50      |
 | 15         | 0x4AAC      |
-| 16 (?)     | 0x4B08      |
-| 17 (?)     | 0x4B64      |
-| 18 (?)     | 0x4BC0      |
-| 19 (?)     | 0x4C1C      |
-| 20 (?)     | 0x4C78      |
-| 21 (?)     | 0x4CD4      |
-| 22 (?)     | 0x4D30      |
-| 23 (?)     | 0x4D8C      |
-| 24 (?)     | 0x4DE8      |
-| 25 (?)     | 0x4E44      |
-| 26 (?)     | 0x4EA0      |
-| 27 (?)     | 0x4EFC      |
-| 28 (?)     | 0x4F58      |
-| 29 (?)     | 0x4FB4      |
-| 30 (?)     | 0x5010      |
-| 31 (?)     | 0x506C      |
+| 16         | 0x4B08      |
+| 17         | 0x4B64      |
+| 18         | 0x4BC0      |
+| 19         | 0x4C1C      |
+| 20         | 0x4C78      |
+| 21         | 0x4CD4      |
+| 22         | 0x4D30      |
+| 23         | 0x4D8C      |
+| 24         | 0x4DE8      |
+| 25         | 0x4E44      |
+| 26         | 0x4EA0      |
+| 27         | 0x4EFC      |
+| 28         | 0x4F58      |
+| 29         | 0x4FB4      |
+| 30         | 0x5010      |
+| 31         | 0x506C      |
 
 
 ## Personal Ghosts
