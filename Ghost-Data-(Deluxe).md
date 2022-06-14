@@ -41,7 +41,7 @@ Below is a short table detailing each portion of the filename. Note that the off
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0      | 2    | Type of Ghost<br>This is always `dg`. |
-| 2      | 2    | Order ID (represented as a *decimal* string)<br>Ranges anywhere from `00` to `15` (?) inclusive. |
+| 2      | 2    | Order ID (represented as a *decimal* string)<br>Ranges anywhere from `00` to `31` inclusive. |
 
 ## Staff Ghosts
 The staff ghosts have filenames which much more closely resemble the [filename format used for all ghosts on Wii U](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format), though it is still formatted somewhat differently. It's unclear why Nintendo chose to go this route versus doing something similar to the above filename formats; nonetheless, the files are probably formatted in this manner so that whenever a user previews a ghost on the ghost selection screen, the game can quickly load the relevant data without needing to directly access a particular ghost file's contents. Below are a few sample staff ghost filenames. (Note that spaces are added for clarity, no filename ever contains a space.)
