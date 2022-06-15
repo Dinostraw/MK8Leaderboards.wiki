@@ -1,6 +1,13 @@
 # Welcome to the MK8Leaderboards wiki!
-For the time being, this will probably contain just documentation for the file formats of both the Mario Kart 8 ghost data of a record and also the common data that gets returned with each record requested from the Mario Kart 8 leaderboards servers.
+At the moment this wiki contains just the documentation for various different file formats and identifiers across both versions of Mario Kart 8. Feel free to use either the links below or the sidebar to navigate around.
 
 ## File Formats
-- [Common Data]()
-- [Ghost Data]()
+- Common Data
+- [[Ghost Data (Wii U)]]
+- [[Ghost Data (Deluxe)]]
+- [[Ghost List]] (Deluxe Only)
+
+## Identifiers
+- [[Character and Vehicle Part IDs]]
+- [Track IDs (Nintendo Clients)](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs)
+- [[Booster Track IDs]] (Deluxe Only)
