@@ -5,6 +5,7 @@
     - [Vehicle Body IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids)
     - [Tires IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids)
     - [Glider IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids)
+  - [Track IDs (Nintendo Clients)](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs)
 - Wii U
   - [[Ghost Data (Wii U)]]
     - [Filename Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format)
