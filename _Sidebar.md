@@ -11,6 +11,7 @@
     - [Filename Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format)
     - [Ghost Data Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#ghost-data-format)
 - Deluxe
+  - [[Battle Course IDs]]
   - [[Booster Track IDs]]
   - [[Ghost Data (Deluxe)]]
     - [Filename Formats](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Deluxe)#filename-formats)
