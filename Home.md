@@ -8,6 +8,7 @@ At the moment this wiki contains just the documentation for various different fi
 - [[Ghost List]] (Deluxe Only)
 
 ## Identifiers
+- [[Battle Course IDs]] (Deluxe Only)
 - [[Character and Vehicle Part IDs]]
 - [Track IDs (Nintendo Clients)](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs)
 - [[Booster Track IDs]] (Deluxe Only)
