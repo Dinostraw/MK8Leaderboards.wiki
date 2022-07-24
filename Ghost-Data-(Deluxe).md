@@ -1,4 +1,4 @@
-Special thanks to [Adam](https://gbatemp.net/threads/post-your-wiiu-cheat-codes-here.395443/page-454#post-8640417) and Will for helping to gather the [Wii U equivalent](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)) of the below information.
+Special thanks to [Adam](https://gbatemp.net/threads/post-your-wiiu-cheat-codes-here.395443/page-454#post-8640417), [Scutlet](https://github.com/Scutlet), and Will for helping to gather the [Wii U equivalent](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)) of the below information.
 
 **Quick Note about Mario Kart 8 Deluxe Ghost Data**<br>
 The game is unable to download or playback times that are exactly 0:00.000. The player can also never get a time that is slower than 9:59.999, since the game simply ends the Time Trial run instantly once it hits this time. Additionally, if a player manages to complete a Time Trial run with a time of 5:00.000 or slower, then the game will not create a ghost for this run. Therefore, the slowest possible time that one can achieve in this game while still being able to save the ghost data is a 4:59.999. (The slowest possible times are actually a 4:59.983 on both Mount Wario and Big Blue and a 4:59.984 on Tour Paris Promenade, and this is because each of these tracks have timer oddities.)
@@ -105,7 +105,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x0C   | 4    | uint32 | Year          |
 | 0x10   | 4    | uint32 | Month         |
 | 0x14   | 4    | uint32 | Day           |
-| 0x18   | 4    | uint32 | Unknown       |
+| 0x18   | 4    | uint32 | Weekday<br>From `0` (Sunday) to `6` (Saturday) |
 | 0x1C   | 4    | uint32 | Hour (?)      |
 | 0x20   | 4    | uint32 | Minute (?)    |
 | 0x24   | 4    | uint32 | Second (?)    |
