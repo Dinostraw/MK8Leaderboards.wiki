@@ -1,4 +1,4 @@
-Special thanks to [Adam](https://gbatemp.net/threads/post-your-wiiu-cheat-codes-here.395443/page-454#post-8640417) and Will for helping to gather the below information.
+Special thanks to [Adam](https://gbatemp.net/threads/post-your-wiiu-cheat-codes-here.395443/page-454#post-8640417), [Scutlet](https://github.com/Scutlet), and Will for helping to gather the below information.
 
 **Quick Note about Mario Kart 8 Ghost Data**<br>
 The game is unable to download or playback times that are exactly 0:00.000. The player can also never get a time that is slower than 9:59.999, since the game simply ends the Time Trial run instantly once it hits this time. Additionally, if a player manages to complete a Time Trial run with a time of 5:00.000 or slower, then the game will not create a ghost for this run. Therefore, the slowest possible time that one can achieve in this game while still being able to save the ghost data is a 4:59.999 (or a 4:59.983 on both Mount Wario and Big Blue, since both of these tracks have timer oddities).
@@ -13,7 +13,7 @@ Below is a table detailing each portion of the filename. Note that the offset an
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0      | 2    | Type of Replay<br>`gs`: Player's Own Record<br>`sg`: Staff Ghost<br>`dg`: Downloaded Ghost<br>`rp`: MKTV Replay (completely different filename and file format) |
-| 2      | 2    | An identifier value that takes one of two forms:<br><ol><li>For `gs` & `sg` ghosts:<br>Simply the track ID minus 0x10<br><br></li><li>For `dg` ghosts:<br>Normally one of four possible values: `00`, `01`, `02`, `03`<br>This is likely because the game only lets you download 4 ghosts per track. This also allows the game to differentiate between ghosts which have otherwise identical data in the filename.</li></ol> |
+| 2      | 2    | An identifier value that takes one of two forms:<br><ol><li>For `gs` & `sg` ghosts:<br>Simply the track ID minus 0x10.<br><br></li><li>For `dg` ghosts:<br>Must be between `00` and `0f` inclusive.<br>This is used to enforce the 16 downloaded ghost limit. A ghost file with a value outside this range simply gets deleted. If two or more ghost files contain the same value, then the one with the lowest track ID remains and all others with this ID get deleted.</li></ol> |
 | 4      | 2    | [Track ID](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) |
 | 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
 | 8      | 2    | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Only used by Yoshi, Shy Guy, and Mii. All other characters default to a value of `00`. |
@@ -93,7 +93,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 In every single ghost file there is embedded Mii data so that the game can reconstruct the Mii in the case that a Mii was used in the run. Below is the start offset and size of the Mii data. The complete breakdown of the Mii data structure can be found [here](https://www.3dbrew.org/wiki/Mii#Mii_format).
 | Offset | Size |       Format       |    Description    |
 | ------ | ---- | ------------------ | ----------------- |
-| 0x244  | 0x60 | Mii Data Structure | Embedded Mii Data |
+| 0x244  | 0x5C | Mii Data Structure | Embedded Mii Data |
 
 Below are a few offsets within the embedded Mii data that may be of interest.
 | Offset | Size |          Format          | Description |
