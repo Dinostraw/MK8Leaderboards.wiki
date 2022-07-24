@@ -13,7 +13,7 @@ Below is a table detailing each portion of the filename. Note that the offset an
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0      | 2    | Type of Replay<br>`gs`: Player's Own Record<br>`sg`: Staff Ghost<br>`dg`: Downloaded Ghost<br>`rp`: MKTV Replay (completely different filename and file format) |
-| 2      | 2    | An identifier value that takes one of two forms:<br><ol><li>For `gs` & `sg` ghosts:<br>Simply the track ID minus 0x10.<br><br></li><li>For `dg` ghosts:<br>Must be between `00` and `0f` inclusive.<br>This is used to enforce the 16 downloaded ghost limit. A ghost file with a value outside this range simply gets deleted. If two or more ghost files contain the same value, then the one with the lowest track ID remains and all others with this ID get deleted.</li></ol> |
+| 2      | 2    | An identifier value that takes one of two forms:<br><ol><li>For `gs` & `sg` ghosts:<br>Simply subtract 0x10 from the track ID.<br><br></li><li>For `dg` ghosts:<br>Must be between `00` and `0f` inclusive.<br>This is used to enforce the 16 downloaded ghost limit. A ghost file with a value outside this range simply gets deleted. If two or more ghost files contain the same value, then the one with the lowest track ID remains and all others with this ID get deleted.</li></ol> |
 | 4      | 2    | [Track ID](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) |
 | 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
 | 8      | 2    | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Only used by Yoshi, Shy Guy, and Mii. All other characters default to a value of `00`. |
@@ -48,7 +48,7 @@ Ghost data that either was set by the player themselves in-game or was downloade
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0x00   | 0x04 | File Type<br>The hex values are always `43 54 47 30` (or `CTG0` when converting each byte to ASCII) |
-| 0x04   | 0x04 | Unknown |
+| 0x04   | 0x04 | Game Version (?) |
 | 0x08   | 0x04 | File Size (in bytes) |
 | 0x0C   | 0x2C | Padding (?)<br>The hex values appear to always consist of zeros |
 | 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
@@ -59,7 +59,7 @@ The remaining offset values will assume that the additional 0x48 bytes of header
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0x00   | 6    | Unknown, but the hex values are always the same:<br>`00 00 04 00 03 A0` |
-| 0x06   | 2    | Game Version (?) |
+| 0x06   | 2    | File Version (?) |
 | 0x08   | 4    | Size of Payload (everything after the 0x48-byte header) |
 
 ### Timestamp
@@ -69,7 +69,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x0C   | 4    | uint32 | Year          |
 | 0x10   | 4    | uint32 | Month         |
 | 0x14   | 4    | uint32 | Day           |
-| 0x18   | 4    | uint32 | Unknown       |
+| 0x18   | 4    | uint32 | Weekday<br>From `0` (Sunday) to `6` (Saturday) |
 | 0x1C   | 4    | uint32 | Hour (?)      |
 | 0x20   | 4    | uint32 | Minute (?)    |
 | 0x24   | 4    | uint32 | Second (?)    |
