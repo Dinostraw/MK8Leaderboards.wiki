@@ -14,9 +14,15 @@ If you wish to access the leaderboards for any of these tracks, subtract 0x1B (2
 | Lucky Cat   | GBA Sky Garden       | 0x51 | 81           |
 | Lucky Cat   | Tour Ninja Hideaway  | 0x52 | 82           |
 ||||
-| Turnip      | *Wave 2 not yet released*   |
+| Turnip      | Tour New York Minute | 0x53 (?) | 83 (?)       |
+| Turnip      | SNES Mario Circuit 3 | 0x54 (?) | 84 (?)       |
+| Turnip      | N64 Kalimari Desert  | 0x55 (?) | 85 (?)       |
+| Turnip      | DS Waluigi Pinball   | 0x56 (?) | 86 (?)       |
 ||||
-| Propeller   | *Wave 2 not yet released*   |
+| Propeller   | Tour Sydney Sprint   | 0x57 (?) | 87 (?)       |
+| Propeller   | GBA Snow Land        | 0x58 (?) | 88 (?)       |
+| Propeller   | Wii Mushroom Gorge   | 0x59 (?) | 89 (?)       |
+| Propeller   | Sky-High Sundae      | 0x5A (?) | 90 (?)       |
 ||||
 | Rock        | *Wave 3 not yet released*   |
 ||||
