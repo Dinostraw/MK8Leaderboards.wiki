@@ -131,10 +131,20 @@ It is currently unclear why each of these values occur at two separate offsets a
 | ------- | ---- | ------ | ----------- |
 | 0x1CC   | 4    | uint32 | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 
+### Mii Info
+Just like on the Wii U version, in every single ghost file there is embedded Mii data so that the game can reconstruct the Mii in the case that a Mii was used in the run. Below is the start offset and size of the Mii data. The complete breakdown of the Mii data structure can be found [here](https://github.com/HEYimHeroic/mii2studio/blob/master/gen3_switchgame.ksy).
+| Offset | Size |       Format       |    Description    |
+| ------ | ---- | ------------------ | ----------------- |
+| 0x244  | 0x58 | Mii Data Structure | Embedded Mii Data |
+
+Below is one particular offset within the embedded Mii data that may be of interest.
+| Offset | Size |  Format  |   Description    |
+| ------ | ---- | -------- | ---------------- |
+| 0x254  | 0x14 | UTF-16[] | Mii Name         |
+
 ### Player Info
 | Offset  | Size |  Format  | Description |
 | ------- | ---- | -------- | ----------- |
-| 0x254   | 0x14 | UTF-16[] | Mii Name    |
 | 0x2A0   | 0x04 | uint32   | Country / Region ID (?) |
 | 0x300   | 0x14 | UTF-16[] | Player Name (Nickname on the User Profile) |
 
