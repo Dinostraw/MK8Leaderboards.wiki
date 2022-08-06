@@ -90,10 +90,12 @@ When a new ghost is created, the timestamp from the user's local time is used an
 | 0x17C  | 4    | uint32 | [Track ID](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) |
 
 ### Mii Info
-In every single ghost file there is embedded Mii data so that the game can reconstruct the Mii in the case that a Mii was used in the run. Below is the start offset and size of the Mii data. The complete breakdown of the Mii data structure can be found [here](https://www.3dbrew.org/wiki/Mii#Mii_format).
+In every single ghost file there is embedded Mii data so that the game can reconstruct the Mii in the case that a Mii was used in the run. Below is the start offset and size of the Mii data. The complete breakdown of the Wii U Mii data structure can be found [here](https://www.3dbrew.org/wiki/Mii#Mii_format).
 | Offset | Size |       Format       |    Description    |
 | ------ | ---- | ------------------ | ----------------- |
 | 0x244  | 0x5C | Mii Data Structure | Embedded Mii Data |
+| 0x2A0  | 0x02 | Padding            | Always `00 00`    |
+| 0x2A2  | 0x02 | XMODEM CRC-16      | Checksum (for all bytes in the embedded Mii Data and the two bytes of padding) |
 
 Below are a few offsets within the embedded Mii data that may be of interest.
 | Offset | Size |          Format          | Description |
