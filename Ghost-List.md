@@ -1,6 +1,6 @@
 Exclusive to Mario Kart 8 Deluxe is a file called `ghostlist.dat`, which lists information about all of the player's current records as well as any downloaded ghosts. The information that is contained in these files is limited to just what is necessary to display on the ghost selection screen when previewing any particular ghost. This is different from how Mario Kart 8 for Wii U handles it, which appears to use the ghost's filename directly instead of an external file.
 
-From Version 1.0.0 through 1.7.2 of the game, this file is always 0x2E48 bytes in length. Starting with version 2.0.0, this file is now always 0x50C8 bytes in length. This is due to Version 2.0.0 coinciding with the release of the Booster Course Pass DLC, which will add 48 newly remade tracks to the game. The file was reorganized to make room for ghosts set by the player on these new DLC tracks, so a majority of the offsets in this file will be different earlier versions of the game and Version 2.0.0 onward. Though there doesn't seem to be a version number or indicator in the header info, the file size is perhaps enough to differentiate between different versions of this file.
+From Version 1.0.0 through 1.7.2 of the game, this file is always 0x2E48 bytes in length. Starting with Version 2.0.0, this file is now always 0x50C8 bytes in length. This is due to Version 2.0.0 coinciding with the release of the Booster Course Pass DLC, which will add 48 newly remade tracks to the game. The file was reorganized to make room for ghosts set by the player on these new DLC tracks, so a majority of the offsets in this file will be different earlier versions of the game and Version 2.0.0 onward. Though there doesn't seem to be a version number or indicator in the header info, the file size is perhaps enough to differentiate between different versions of this file.
 
 **All data in this file is formatted as *Little-Endian.***
 
@@ -31,7 +31,7 @@ For the sake of brevity, each offset mentioned in this entire section (including
 | 0x04   | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, and Mii; defaults to `00` for all other characters |
 | 0x05   | 1    | uint8  | [Mii Weight Class](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Used only by runs which use Mii; defaults to `00` for all other characters |
 | 0x06   | 2    | uint16 | Padding (?)<br>The hex values appear to always be `00 00` |
-| 0x08   | 2    | uint16 | Unknown<br><ul><li>Personal Ghost entries appear to always have `00 00`.</li><li>Downloaded Ghost entries appear to pull this value from offset 0x2E8 in the ghost data (including the header).</li></ul> |
+| 0x08   | 2    | uint16 | Country / Region ID (?)<br>Defaults to `00 00` for accounts without any associated location data |
 | 0x0A   | 2    | uint16 | Padding (?)<br>The hex values appear to always be `00 00` |
 | 0x0C   | 4    | uint32 | Motion Controls Flag (indicated by the Wheel icon in-game)<br>`0`: No Substantial Motion Controls Usage<br>`1`: Substantial Motion Controls Usage|
 | 0x10   | 4    | uint32 | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
@@ -117,7 +117,9 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 **Please note that all subsequent offsets listed in this section assume that the game is on Version 2.0.0 or later.** Each subsection will also indicate how to properly adjust the offsets in this file for versions of the game prior to the Version 2.0.0 update.
 
 ## Downloaded Ghosts
-A player may download only 4 ghosts per engine class per track and may not download more than 16 ghosts in total. Despite this restriction of at most just 16 downloaded ghosts in total, there are actually 32 download slots available within the file itself, and all of these are fully functional. However, the last 16 of these seem to go completely unused. Given that there are currently 56 tracks in the game and two engine classes to choose from in Time Trials (giving 112 categories in total), this limitation is quite harsh. The current limitation makes it so that one may download only a single ghost for every 7 categories, and this ratio will only continue to get worse if the limit isn't raised by any capacity. Despite this, there unfortunately aren't any indications that this limitation will be either lifted or relaxed at all.
+A player may download only 4 ghosts per engine class per track. This is a result of a UI limitation that exists on both Mario Kart 8 for Wii U and Mario Kart 8 Deluxe. If there are more than 6 ghosts per engine class per track, then when attempting to player that given track on that given engine class in Time Trials, the game will freeze upon selecting the track and attempting to load the ghost selection screen. Since the staff ghost and person record count towards this limit, the game restricts the player to just 4 downloaded ghosts per engine class per track so that this max limit of 6 is never violated.
+
+In all versions of the game, there are 32 fully functional download slots within the file. However, **only as of Version 2.1.0 and later may the player download up to 32 ghosts in total.** Prior to this version, it was possible to download up to just 16 ghosts in total when playing the game normally. As a result, in all versions of the game prior to Version 2.1.0, only the first 16 download slots were actually utilized, whereas the remaining 16 went completely unused by the game under normal circumstances. However, since these 16 unused download slots were still fully functional, it is possible to manually inject data into these slots, allowing for up to 32 downloaded ghosts even in these older versions.
 
 Below are the *base offsets* for each of the downloaded ghosts as of Version 2.0.0 and onward. For versions of the game earlier than this, subtract 0x2280 from each of the offsets below.
 | Ghost Slot | Base Offset |
@@ -224,7 +226,7 @@ These tracks were included in Mario Kart 8 Deluxe's initial release and are thus
 | Bell        | Big Blue                | 0x112C              | 0x33AC              |
 
 ### Booster Course Pass Tracks
-The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. At the moment, only 8 courses have been released, so most of the offsets below are simply unused until the remaining waves of the DLC are released in the future.
+The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. As of Version 2.1.0, only 16 courses have been released, so most of the offsets below are simply unused until the remaining four waves of the DLC are released in the future.
 |     Cup     |           Track           | Base Offset (150cc) | Base Offset (200cc) |
 | ----------- | ------------------------- | ------------------- | ------------------- |
 | Golden Dash | Tour Paris Promenade      | 0x1188 (?)          | 0x3408 (?)          |
@@ -237,15 +239,15 @@ The release of the Booster Course Pass coincided with the release of Version 2.0
 | Lucky Cat   | GBA Sky Garden            | 0x13B0 (?)          | 0x3630 (?)          |
 | Lucky Cat   | Tour Ninja Hideaway       | 0x140C (?)          | 0x368C (?)          |
 ||||
-| Turnip      | *Wave 2 not yet released* | 0x1468 (?)          | 0x36E8 (?)          |
-| Turnip      | *Wave 2 not yet released* | 0x14C4 (?)          | 0x3744 (?)          |
-| Turnip      | *Wave 2 not yet released* | 0x1520 (?)          | 0x37A0 (?)          |
-| Turnip      | *Wave 2 not yet released* | 0x157C (?)          | 0x37FC (?)          |
+| Turnip      | Tour New York Minute      | 0x1468 (?)          | 0x36E8 (?)          |
+| Turnip      | SNES Mario Circuit 3      | 0x14C4 (?)          | 0x3744 (?)          |
+| Turnip      | N64 Kalimari Desert       | 0x1520 (?)          | 0x37A0 (?)          |
+| Turnip      | DS Waluigi Pinball        | 0x157C (?)          | 0x37FC (?)          |
 ||||
-| Propeller   | *Wave 2 not yet released* | 0x15D8 (?)          | 0x3858 (?)          |
-| Propeller   | *Wave 2 not yet released* | 0x1634 (?)          | 0x38B4 (?)          |
-| Propeller   | *Wave 2 not yet released* | 0x1690 (?)          | 0x3910 (?)          |
-| Propeller   | *Wave 2 not yet released* | 0x16EC (?)          | 0x396C (?)          |
+| Propeller   | Tour Sydney Sprint        | 0x15D8 (?)          | 0x3858 (?)          |
+| Propeller   | GBA Snow Land             | 0x1634 (?)          | 0x38B4 (?)          |
+| Propeller   | Wii Mushroom Gorge        | 0x1690 (?)          | 0x3910 (?)          |
+| Propeller   | Sky-High Sundae           | 0x16EC (?)          | 0x396C (?)          |
 ||||
 | Rock        | *Wave 3 not yet released* | 0x1748 (?)          | 0x39C8 (?)          |
 | Rock        | *Wave 3 not yet released* | 0x17A4 (?)          | 0x3A24 (?)          |
