@@ -2,7 +2,7 @@
 At the moment this wiki contains just the documentation for various different file formats and identifiers across both versions of Mario Kart 8. Feel free to use either the links below or the sidebar to navigate around.
 
 ## File Formats
-- Common Data
+- [[Common Data]]
 - [[Ghost Data (Wii U)]]
 - [[Ghost Data (Deluxe)]]
 - [[Ghost List]] (Deluxe Only)
