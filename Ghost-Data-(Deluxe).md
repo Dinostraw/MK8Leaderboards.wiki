@@ -71,7 +71,7 @@ Below is a table detailing each portion of the filename. For some reason, data t
 | 54     | 6    | Lap 6 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
 | 60     | 6    | Lap 7 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
 | 66     | 40   | Player Name (represented as a hex string that follows a UTF-16 Big-Endian format) |
-| 106    | 4    | Country / Region ID (?) (represented as a big-endian hex string) |
+| 106    | 4    | Country ID (the [two-letter country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) represented as a hex string that follows an ASCII format) |
 | 110    | 2    | Motion Controls Flag (indicated by the Wheel icon in-game)<br>`00`: No Substantial Motion Controls Usage<br>`01`: Substantial Motion Controls Usage |
 | 112    | 4    | Padding (?)<br>Seems to always be `0000`. |
 
@@ -113,7 +113,7 @@ When a new ghost is created, the timestamp from the user's local time is used an
 ### Engine Class
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
-| 0x3C   | 4    | uint32 | Engine Class<br>`2`: 150cc<br>`3`: 200cc |
+| 0x3C   | 4    | uint32 | Engine Class<br>`0`: 50cc (impossible for vanilla ghosts)<br>`1`: 100cc (impossible for vanilla ghosts)<br>`2`: 150cc<br>`3`: 200cc |
 
 ### Character and Vehicle Combination
 It is currently unclear why each of these values occur at two separate offsets and in the exact same sequence.
@@ -145,7 +145,8 @@ Below is one particular offset within the embedded Mii data that may be of inter
 ### Player Info
 | Offset  | Size |  Format  | Description |
 | ------- | ---- | -------- | ----------- |
-| 0x2A0   | 0x04 | uint32   | Country / Region ID (?) |
+| 0x2A0   | 0x02 | char[]   | Country ID<br>Stored in the *reverse* order of the [two-letter country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) |
+| 0x2A2   | 0x02 | uint16   | Region ID (?)<br>Unused on Deluxe; always `00 FF` |
 | 0x300   | 0x14 | UTF-16[] | Player Name (Nickname on the User Profile) |
 
 ### Total Time and Lap Splits
