@@ -226,7 +226,7 @@ These tracks were included in Mario Kart 8 Deluxe's initial release and are thus
 | Bell        | Big Blue                | 0x112C              | 0x33AC              |
 
 ### Booster Course Pass Tracks
-The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. As of Version 2.1.0, only 16 courses have been released, so most of the offsets below are simply unused until the remaining four waves of the DLC are released in the future.
+The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. As of Version 2.2.0, only 24 courses have been released, so half of the offsets below are simply unused until the remaining three waves of the DLC are released in the future.
 |     Cup     |           Track           | Base Offset (150cc) | Base Offset (200cc) |
 | ----------- | ------------------------- | ------------------- | ------------------- |
 | Golden Dash | Tour Paris Promenade      | 0x1188 (?)          | 0x3408 (?)          |
@@ -249,15 +249,15 @@ The release of the Booster Course Pass coincided with the release of Version 2.0
 | Propeller   | Wii Mushroom Gorge        | 0x1690 (?)          | 0x3910 (?)          |
 | Propeller   | Sky-High Sundae           | 0x16EC (?)          | 0x396C (?)          |
 ||||
-| Rock        | *Wave 3 not yet released* | 0x1748 (?)          | 0x39C8 (?)          |
-| Rock        | *Wave 3 not yet released* | 0x17A4 (?)          | 0x3A24 (?)          |
-| Rock        | *Wave 3 not yet released* | 0x1800 (?)          | 0x3A80 (?)          |
-| Rock        | *Wave 3 not yet released* | 0x185C (?)          | 0x3ADC (?)          |
+| Rock        | Tour London Loop          | 0x1748 (?)          | 0x39C8 (?)          |
+| Rock        | GBA Boo Lake              | 0x17A4 (?)          | 0x3A24 (?)          |
+| Rock        | 3DS Rock Rock Mountain    | 0x1800 (?)          | 0x3A80 (?)          |
+| Rock        | Wii Maple Treeway         | 0x185C (?)          | 0x3ADC (?)          |
 ||||
-| Moon        | *Wave 3 not yet released* | 0x18B8 (?)          | 0x3B38 (?)          |
-| Moon        | *Wave 3 not yet released* | 0x1914 (?)          | 0x3B94 (?)          |
-| Moon        | *Wave 3 not yet released* | 0x1970 (?)          | 0x3BF0 (?)          |
-| Moon        | *Wave 3 not yet released* | 0x19CC (?)          | 0x3C4C (?)          |
+| Moon        | Tour Berlin Byways        | 0x18B8 (?)          | 0x3B38 (?)          |
+| Moon        | DS Peach Gardens          | 0x1914 (?)          | 0x3B94 (?)          |
+| Moon        | Tour Merry Mountain       | 0x1970 (?)          | 0x3BF0 (?)          |
+| Moon        | 3DS Rainbow Road          | 0x19CC (?)          | 0x3C4C (?)          |
 ||||
 | Fruit       | *Wave 4 not yet released* | 0x1A28 (?)          | 0x3CA8 (?)          |
 | Fruit       | *Wave 4 not yet released* | 0x1A84 (?)          | 0x3D04 (?)          |
