@@ -2,31 +2,37 @@ Below are the ID values for each of the tracks in the Booster Course Pass DLC, w
 
 If you wish to access the leaderboards for any of these tracks, subtract 0x1B (27 in decimal) from the appropriate track ID.
 
-|     Cup     |        Track         |  ID  | ID (decimal) |
-| ----------- | -------------------- | ---- | ------------ |
-| Golden Dash | Tour Paris Promenade | 0x4B | 75           |
-| Golden Dash | 3DS Toad Circuit     | 0x4C | 76           |
-| Golden Dash | N64 Choco Mountain   | 0x4D | 77           |
-| Golden Dash | Wii Coconut Mall     | 0x4E | 78           |
+|     Cup     |          Track          |  ID  | ID (decimal) |
+| ----------- | ----------------------- | ---- | ------------ |
+| Golden Dash | Tour Paris Promenade    | 0x4B | 75           |
+| Golden Dash | 3DS Toad Circuit        | 0x4C | 76           |
+| Golden Dash | N64 Choco Mountain      | 0x4D | 77           |
+| Golden Dash | Wii Coconut Mall        | 0x4E | 78           |
 ||||
-| Lucky Cat   | Tour Tokyo Blur      | 0x4F | 79           |
-| Lucky Cat   | DS Shroom Ridge      | 0x50 | 80           |
-| Lucky Cat   | GBA Sky Garden       | 0x51 | 81           |
-| Lucky Cat   | Tour Ninja Hideaway  | 0x52 | 82           |
+| Lucky Cat   | Tour Tokyo Blur         | 0x4F | 79           |
+| Lucky Cat   | DS Shroom Ridge         | 0x50 | 80           |
+| Lucky Cat   | GBA Sky Garden          | 0x51 | 81           |
+| Lucky Cat   | Tour Ninja Hideaway     | 0x52 | 82           |
 ||||
-| Turnip      | Tour New York Minute | 0x53 | 83           |
-| Turnip      | SNES Mario Circuit 3 | 0x54 | 84           |
-| Turnip      | N64 Kalimari Desert  | 0x55 | 85           |
-| Turnip      | DS Waluigi Pinball   | 0x56 | 86           |
+| Turnip      | Tour New York Minute    | 0x53 | 83           |
+| Turnip      | SNES Mario Circuit 3    | 0x54 | 84           |
+| Turnip      | N64 Kalimari Desert     | 0x55 | 85           |
+| Turnip      | DS Waluigi Pinball      | 0x56 | 86           |
 ||||
-| Propeller   | Tour Sydney Sprint   | 0x57 | 87           |
-| Propeller   | GBA Snow Land        | 0x58 | 88           |
-| Propeller   | Wii Mushroom Gorge   | 0x59 | 89           |
-| Propeller   | Sky-High Sundae      | 0x5A | 90           |
+| Propeller   | Tour Sydney Sprint      | 0x57 | 87           |
+| Propeller   | GBA Snow Land           | 0x58 | 88           |
+| Propeller   | Wii Mushroom Gorge      | 0x59 | 89           |
+| Propeller   | Sky-High Sundae         | 0x5A | 90           |
 ||||
-| Rock        | *Wave 3 not yet released*   |
+| Rock        | Tour London Loop        | 0x5B | 91           |
+| Rock        | GBA Boo Lake            | 0x5C | 92           |
+| Rock        | 3DS Rock Rock Mountain  | 0x5D | 93           |
+| Rock        | Wii Maple Treeway       | 0x5E | 94           |
 ||||
-| Moon        | *Wave 3 not yet released*   |
+| Moon        | Tour Berlin Byways      | 0x5F | 95           |
+| Moon        | DS Peach Gardens        | 0x60 | 96           |
+| Moon        | Tour Merry Mountain     | 0x61 | 97           |
+| Moon        | 3DS Rainbow Road        | 0x62 | 98           |
 ||||
 | Fruit       | *Wave 4 not yet released*   |
 ||||
