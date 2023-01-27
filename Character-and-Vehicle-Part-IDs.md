@@ -138,6 +138,17 @@ Neither the Character ID nor the Character Variant ID fields determine the weigh
 | Medium       | 0x01 | 1            |
 | Heavy        | 0x02 | 2            |
 
+The weight class of a Mii is determined by both its height and weight values. It can be calculated by first summing the Mii's height and weight values and then applying a simple threshold to the result. Below is the formula that can be used to determine the weight class of any Mii.
+```math
+\begin{flalign*}
+  \text{Weight Class} = &
+  \begin{cases}
+      \text{Light,}  & \text{if\enspace} \hphantom{00}0 \leq height + weight <  101 \\
+      \text{Medium,} & \text{if\enspace} 101 \leq height + weight <  150 \\
+      \text{Heavy,}  & \text{if\enspace} 150 \leq height + weight \leq 254
+  \end{cases} &
+\end{flalign*}
+```
 
 # Vehicle Body IDs
 Below are the IDs for each vehicle body. They will be divided into four distinct categories: karts, outward bikes, inward bikes, and ATVs. There is a gap in the ID values for the vehicle bodies on Wii U, so when Deluxe released, a few of the vehicle bodies' IDs were downshifted in order to close the gap. Thus, both ID values will be listed for a part *if and only if* its Wii U ID differs from its Deluxe ID.
