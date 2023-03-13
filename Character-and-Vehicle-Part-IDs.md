@@ -1,4 +1,8 @@
-Below are the IDs for each character and vehicle part in the game. **Characters and vehicle parts that are marked with (DX) are exclusive to Mario Kart 8 Deluxe.** These Deluxe-exclusive IDs will also be visually sectioned off in each respective table. All of the characters, character variants, and vehicle parts that were originally exclusive to the DLC Packs on Mario Kart 8 for the Wii U are included in the base-game of Mario Kart 8 Deluxe. Additionally, when Deluxe was updated to Version 1.6.0, there was new content themed around *The Legend of Zelda: Breath of the Wild* (BotW) which was given to everyone for free. This free update provided new vehicle parts themed after BotW and also gave Link an extra outfit in the form of the Champion's Tunic. However, just like Gold Mario and Metal Mario, Champion Link has his own Character ID instead of internally being a character variant of regular Link.
+Below are the IDs for each character and vehicle part in the game. **Characters and vehicle parts that are marked with (DX) are exclusive to Mario Kart 8 Deluxe.** These Deluxe-exclusive IDs will also be visually sectioned off in each respective table. All of the characters, character variants, and vehicle parts that were originally exclusive to the DLC Packs on Mario Kart 8 for the Wii U are included in the base-game of Mario Kart 8 Deluxe.<br>
+
+In addition to this, when Deluxe was updated to Version 1.6.0, there was new content themed around *The Legend of Zelda: Breath of the Wild* (BotW) which was given to everyone for free. This free update provided new vehicle parts themed after BotW and also gave Link an extra outfit in the form of the Champion's Tunic. However, just like Gold Mario and Metal Mario, Champion Link has his own Character ID instead of internally being a character variant of regular Link.<br>
+
+Version 2.3.0 of Deluxe also introduced Birdo and her color variants to the game. Unlike the tracks in the Booster Course Pass, Birdo and her variants were made available to everyone for free. In order to make room for Birdo on the character select screen, a brand new column was added, which leaves the possibility for 5 additional characters to be added in future updates.
 
 # Character IDs
 Characters marked with `*` have variants that are detailed in the [Character Variant IDs subsection](#character-variant-ids) below.
@@ -49,22 +53,24 @@ Characters marked with `*` have variants that are detailed in the [Character Var
 | Inkling Girl* (DX) | 0x29 | 41           |
 | Inkling Boy* (DX)  | 0x2A | 42           |
 | Champion Link (DX) | 0x2B | 43           |
+| Birdo* (DX)        | 0x2C | 44           |
 
 ## Character Variant IDs
-Yoshi, Shy Guy, both Inklings, Link, and Mii also have variants which share the exact same Character ID. These variants are instead differentiated by their own IDs in an adjacent offset. Below are the following ID values for each character's set of alts.
+Yoshi, Shy Guy, Birdo, both Inklings, and Mii also have variants which share the exact same Character ID. These variants are instead differentiated by their own IDs in an adjacent offset. Below are the following ID values for each character's set of alts.
 
-### Yoshi and Shy Guy Color Variants
-|    Yoshi Color    |  Shy Guy Color  |  ID  | ID (decimal) |
-| ----------------- | --------------- | :--: | :----------: |
-| Default (*Green*) | Default (*Red*) | 0x00 | 0            |
-| *Red*             | *Green*         | 0x01 | 1            |
-| Blue              | Blue            | 0x02 | 2            |
-| Light-blue        | Light-blue      | 0x03 | 3            |
-| Yellow            | Yellow          | 0x04 | 4            |
-| Pink              | Pink            | 0x05 | 5            |
-| Black             | Black           | 0x06 | 6            |
-| White             | White           | 0x07 | 7            |
-| Orange            | Orange          | 0x08 | 8            |
+### Yoshi, Shy Guy Color, and Birdo (Deluxe Only) Variants
+Yoshi and Shy Guy were first given color variants in Version 2.0 of Mario Kart 8 for the Wii U. On Deluxe, the color variants for these two characters were made a part of the base-game and have thus been available since Version 1.0.0 of Deluxe. Birdo is a Deluxe-exclusive character which was introduced alongside her color variants in Version 2.3.0 of Deluxe.
+|    Yoshi Color    |  Shy Guy Color  |   Birdo Color    |  ID  | ID (decimal) |
+| ----------------- | --------------- | ---------------- | :--: | :----------: |
+| Default (*Green*) | Default (*Red*) | Default (*Pink*) | 0x00 | 0            |
+| *Red*             | *Green*         | *Red*            | 0x01 | 1            |
+| Blue              | Blue            | Blue             | 0x02 | 2            |
+| Light-blue        | Light-blue      | Light-blue       | 0x03 | 3            |
+| Yellow            | Yellow          | Yellow           | 0x04 | 4            |
+| *Pink*            | *Pink*          | *Green*          | 0x05 | 5            |
+| Black             | Black           | Black            | 0x06 | 6            |
+| White             | White           | White            | 0x07 | 7            |
+| Orange            | Orange          | Orange           | 0x08 | 8            |
 
 ### Inkling Girl and Inkling Boy Color Variants (Deluxe Only)
 Inkling Girl and Inkling Boy were introduced in Deluxe, so these characters and thus their color variants are exclusive to Deluxe.
