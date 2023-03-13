@@ -34,15 +34,15 @@ If you wish to access the leaderboards for any of these tracks, subtract 0x1B (2
 | Moon        | Tour Merry Mountain     | 0x61 | 97           |
 | Moon        | 3DS Rainbow Road        | 0x62 | 98           |
 ||||
-| Fruit       | Tour Amsterdam Drift    | 0x63 (?) | 99  (?)          |
-| Fruit       | GBA Riverside Park      | 0x64 (?) | 100 (?)          |
-| Fruit       | Wii DK Summit           | 0x65 (?) | 101 (?)          |
-| Fruit       | Yoshi’s Island          | 0x66 (?) | 102 (?)          |
+| Fruit       | Tour Amsterdam Drift    | 0x63 | 99           |
+| Fruit       | GBA Riverside Park      | 0x64 | 100          |
+| Fruit       | Wii DK Summit           | 0x65 | 101          |
+| Fruit       | Yoshi’s Island          | 0x66 | 102          |
 ||||
-| Boomerang   | Tour Bangkok Rush       | 0x67 (?) | 103 (?)          |
-| Boomerang   | DS Mario Circuit        | 0x68 (?) | 104 (?)          |
-| Boomerang   | GCN Waluigi Stadium     | 0x69 (?) | 105 (?)          |
-| Boomerang   | Tour Singapore Speedway | 0x6A (?) | 106 (?)          |
+| Boomerang   | Tour Bangkok Rush       | 0x67 | 103          |
+| Boomerang   | DS Mario Circuit        | 0x68 | 104          |
+| Boomerang   | GCN Waluigi Stadium     | 0x69 | 105          |
+| Boomerang   | Tour Singapore Speedway | 0x6A | 106          |
 ||||
 | Feather     | *Wave 5 not yet released*   |
 ||||
