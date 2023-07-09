@@ -16,7 +16,7 @@ There is a 0x48-byte header at the start of the file. Below is information about
 | 0x3C   | 0x0C | Padding (?)<br>The hex values appear to always consist of zeros |
 
 # Records
-After the header (or in other words, starting at offset 0x48), the remaining data can currently be divided up into 224 sections. 32 of these sections are reserved for any ghosts which the player has downloaded. The remaining 192 sections are for each of the player's records. There are currently 72 tracks in the game (with there eventually being 96 tracks by the end of 2023), and a player may set a record in 150cc and 200cc for each track. Each of these sections is 0x5C bytes in length and corresponds to a specific ghost either downloaded or set by the player. If a player has not set a personal record on a specific track, then its corresponding section in the file will be unfilled.
+After the header (or in other words, starting at offset 0x48), the remaining data can currently be divided up into 224 sections. 32 of these sections are reserved for any ghosts which the player has downloaded. The remaining 192 sections are for each of the player's records. There are currently 88 tracks in the game (with there eventually being 96 tracks by the end of 2023), and a player may set a record in 150cc and 200cc for each track. Each of these sections is 0x5C bytes in length and corresponds to a specific ghost either downloaded or set by the player. If a player has not set a personal record on a specific track, then its corresponding section in the file will be unfilled.
 
 An *unfilled* section always starts with `FF FF FF FF`. From there it takes one of two forms depending on whether the unfilled section corresponds to a personal ghost for a DLC track that has not yet been purchased or if it corresponds to anything else.
 1. For personal ghost entries on *unpurchased* DLC tracks (?):<br>After the initial `FF FF FF FF`, it follows up with 0x0C bytes of zeros, then 0x14 bytes of `FF`, and then finally 0x38 more bytes of zeros.
@@ -226,7 +226,7 @@ These tracks were included in Mario Kart 8 Deluxe's initial release and are thus
 | Bell        | Big Blue                | 0x112C              | 0x33AC              |
 
 ### Booster Course Pass Tracks
-The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. As of Version 2.2.0, only 24 courses have been released, so half of the offsets below are simply unused until the remaining three waves of the DLC are released in the future.
+The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. As of Version 2.4.0, only 40 courses have been released, so the remaining 16 offsets below are simply unused until the final wave of the DLC is released in the future.
 |     Cup     |           Track           | Base Offset (150cc) | Base Offset (200cc) |
 | ----------- | ------------------------- | ------------------- | ------------------- |
 | Golden Dash | Tour Paris Promenade      | 0x1188 (?)          | 0x3408 (?)          |
@@ -259,25 +259,25 @@ The release of the Booster Course Pass coincided with the release of Version 2.0
 | Moon        | Tour Merry Mountain       | 0x1970 (?)          | 0x3BF0 (?)          |
 | Moon        | 3DS Rainbow Road          | 0x19CC (?)          | 0x3C4C (?)          |
 ||||
-| Fruit       | *Wave 4 not yet released* | 0x1A28 (?)          | 0x3CA8 (?)          |
-| Fruit       | *Wave 4 not yet released* | 0x1A84 (?)          | 0x3D04 (?)          |
-| Fruit       | *Wave 4 not yet released* | 0x1AE0 (?)          | 0x3D60 (?)          |
-| Fruit       | *Wave 4 not yet released* | 0x1B3C (?)          | 0x3DBC (?)          |
+| Fruit       | Tour Amsterdam Drift      | 0x1A28 (?)          | 0x3CA8 (?)          |
+| Fruit       | GBA Riverside Park        | 0x1A84 (?)          | 0x3D04 (?)          |
+| Fruit       | Wii DK Summit             | 0x1AE0 (?)          | 0x3D60 (?)          |
+| Fruit       | Yoshi’s Island            | 0x1B3C (?)          | 0x3DBC (?)          |
 ||||
-| Boomerang   | *Wave 4 not yet released* | 0x1B98 (?)          | 0x3E18 (?)          |
-| Boomerang   | *Wave 4 not yet released* | 0x1BF4 (?)          | 0x3E74 (?)          |
-| Boomerang   | *Wave 4 not yet released* | 0x1C50 (?)          | 0x3ED0 (?)          |
-| Boomerang   | *Wave 4 not yet released* | 0x1CAC (?)          | 0x3F2C (?)          |
+| Boomerang   | Tour Bangkok Rush         | 0x1B98 (?)          | 0x3E18 (?)          |
+| Boomerang   | DS Mario Circuit          | 0x1BF4 (?)          | 0x3E74 (?)          |
+| Boomerang   | GCN Waluigi Stadium       | 0x1C50 (?)          | 0x3ED0 (?)          |
+| Boomerang   | Tour Singapore Speedway   | 0x1CAC (?)          | 0x3F2C (?)          |
 ||||
-| Feather     | *Wave 5 not yet released* | 0x1D08 (?)          | 0x3F88 (?)          |
-| Feather     | *Wave 5 not yet released* | 0x1D64 (?)          | 0x3FE4 (?)          |
-| Feather     | *Wave 5 not yet released* | 0x1DC0 (?)          | 0x4040 (?)          |
-| Feather     | *Wave 5 not yet released* | 0x1E1C (?)          | 0x409C (?)          |
+| Feather     | Tour Athens Dash          | 0x1D08 (?)          | 0x3F88 (?)          |
+| Feather     | GCN Daisy Cruiser         | 0x1D64 (?)          | 0x3FE4 (?)          |
+| Feather     | Wii Moonview Highway      | 0x1DC0 (?)          | 0x4040 (?)          |
+| Feather     | Squeaky Clean Sprint      | 0x1E1C (?)          | 0x409C (?)          |
 ||||
-| Cherry      | *Wave 5 not yet released* | 0x1E78 (?)          | 0x40F8 (?)          |
-| Cherry      | *Wave 5 not yet released* | 0x1ED4 (?)          | 0x4154 (?)          |
-| Cherry      | *Wave 5 not yet released* | 0x1F30 (?)          | 0x41B0 (?)          |
-| Cherry      | *Wave 5 not yet released* | 0x1F8C (?)          | 0x420C (?)          |
+| Cherry      | Tour Los Angeles Laps     | 0x1E78 (?)          | 0x40F8 (?)          |
+| Cherry      | GBA Sunset Wilds          | 0x1ED4 (?)          | 0x4154 (?)          |
+| Cherry      | Wii Koopa Cape            | 0x1F30 (?)          | 0x41B0 (?)          |
+| Cherry      | Tour Vancouver Velocity   | 0x1F8C (?)          | 0x420C (?)          |
 ||||
 | Acorn       | *Wave 6 not yet released* | 0x1FE8 (?)          | 0x4268 (?)          |
 | Acorn       | *Wave 6 not yet released* | 0x2044 (?)          | 0x42C4 (?)          |
