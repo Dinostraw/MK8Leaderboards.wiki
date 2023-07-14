@@ -44,15 +44,15 @@ If you wish to access the leaderboards for any of these tracks, subtract 0x1B (2
 | Boomerang   | GCN Waluigi Stadium     | 0x69 | 105          |
 | Boomerang   | Tour Singapore Speedway | 0x6A | 106          |
 ||||
-| Feather     | Tour Athens Dash        | 0x6B (?) | 107 (?)          |
-| Feather     | GCN Daisy Cruiser       | 0x6C (?) | 108 (?)          |
-| Feather     | Wii Moonview Highway    | 0x6D (?) | 109 (?)          |
-| Feather     | Squeaky Clean Sprint    | 0x6E (?) | 110 (?)          |
+| Feather     | Tour Athens Dash        | 0x6B | 107          |
+| Feather     | GCN Daisy Cruiser       | 0x6C | 108          |
+| Feather     | Wii Moonview Highway    | 0x6D | 109          |
+| Feather     | Squeaky Clean Sprint    | 0x6E | 110          |
 ||||
-| Cherry      | Tour Los Angeles Laps   | 0x6F (?) | 111 (?)          |
-| Cherry      | GBA Sunset Wilds        | 0x70 (?) | 112 (?)          |
-| Cherry      | Wii Koopa Cape          | 0x71 (?) | 113 (?)          |
-| Cherry      | Tour Vancouver Velocity | 0x72 (?) | 114 (?)          |
+| Cherry      | Tour Los Angeles Laps   | 0x6F | 111          |
+| Cherry      | GBA Sunset Wilds        | 0x70 | 112          |
+| Cherry      | Wii Koopa Cape          | 0x71 | 113          |
+| Cherry      | Tour Vancouver Velocity | 0x72 | 114          |
 ||||
 | Acorn       | *Wave 6 not yet released*   |
 ||||
