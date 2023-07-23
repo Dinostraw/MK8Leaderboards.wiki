@@ -2,7 +2,11 @@ Below are the IDs for each character and vehicle part in the game. **Characters 
 
 In addition to this, when Deluxe was updated to Version 1.6.0, there was new content themed around *The Legend of Zelda: Breath of the Wild* (BotW) which was given to everyone for free. This free update provided new vehicle parts themed after BotW and also gave Link an extra outfit in the form of the Champion's Tunic. However, just like Gold Mario and Metal Mario, Champion Link has his own Character ID instead of internally being a character variant of regular Link.<br>
 
-Version 2.3.0 of Deluxe also introduced Birdo and her color variants to the game. Unlike the tracks in the Booster Course Pass, Birdo and her variants were made available to everyone for free. In order to make room for Birdo on the character select screen, a brand new column was added, which leaves the possibility for 5 additional characters to be added in future updates.
+Version 2.3.0 of Deluxe added a brand new column to the character select screen, which allows for 6 additional characters to be added to the game. This update also introduced Birdo and her variants.
+
+Version 2.4.0 introduced Kamek, Petey Piranha, and Wiggler to the game.
+
+Version 2.5.0 will likely add the final two new characters to the game.
 
 # Character IDs
 Characters marked with `*` have variants that are detailed in the [Character Variant IDs subsection](#character-variant-ids) below.
@@ -54,6 +58,9 @@ Characters marked with `*` have variants that are detailed in the [Character Var
 | Inkling Boy* (DX)  | 0x2A | 42           |
 | Champion Link (DX) | 0x2B | 43           |
 | Birdo* (DX)        | 0x2C | 44           |
+| Kamek (DX)         | 0x2D | 45           |
+| Petey Piranha (DX) | 0x2E | 46           |
+| Wiggler (DX)       | 0x2F | 47           |
 
 ## Character Variant IDs
 Yoshi, Shy Guy, Birdo, both Inklings, and Mii also have variants which share the exact same Character ID. These variants are instead differentiated by their own IDs in an adjacent offset. Below are the following ID values for each character's set of alts.
@@ -149,7 +156,7 @@ The weight class of a Mii is determined by both its height and weight values. It
 \begin{flalign*}
   \text{Weight Class} = &
   \begin{cases}
-      \text{Light,}  & \text{if\enspace} \hphantom{00}0 \leq height + weight <  101 \\
+      \text{Light,}  & \text{if\enspace} \mskip{1em}0 \leq height + weight <  101 \\
       \text{Medium,} & \text{if\enspace} 101 \leq height + weight <  150 \\
       \text{Heavy,}  & \text{if\enspace} 150 \leq height + weight \leq 254
   \end{cases} &
