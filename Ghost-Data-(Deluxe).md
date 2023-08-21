@@ -1,7 +1,9 @@
 Special thanks to [Adam](https://gbatemp.net/threads/post-your-wiiu-cheat-codes-here.395443/page-454#post-8640417), [Scutlet](https://github.com/Scutlet), and Will for helping to gather the [Wii U equivalent](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)) of the below information.
 
 **Quick Note about Mario Kart 8 Deluxe Ghost Data**<br>
-The game is unable to download or playback times that are exactly 0:00.000. The player can also never get a time that is slower than 9:59.999, since the game simply ends the Time Trial run instantly once it hits this time. Additionally, if a player manages to complete a Time Trial run with a time of 5:00.000 or slower, then the game will not create a ghost for this run. Therefore, the slowest possible time that one can achieve in this game while still being able to save the ghost data is a 4:59.999. (The slowest possible times are actually a 4:59.983 on both Mount Wario and Big Blue and a 4:59.984 on Tour Paris Promenade, and this is because each of these tracks have timer oddities.)
+The player can never get a time that is slower than 9:59.999, since the game simply ends the Time Trial run instantly once it hits this time. Additionally, if a player manages to complete a Time Trial run with a time of 5:00.000 or slower, then the game will not create a ghost for this run. Therefore, the slowest possible time that one can achieve in this game while still being able to save the ghost data is a 4:59.999.
+
+Prior to Version 2.3.0, several tracks experienced timer oddities. For Mount Wario and Big Blue, this meant that the slowest possible time was actually a 4:59.983. For Tour Paris Promenade, Tour Sydney Sprint, Tour Berlin Byways, and DS Peach Gardens, this meant that the slowest possible time was actually a 4:59.984. These timer oddities were fixed in Version 2.3.0, making the slowest possible time on these tracks from then onward a 4:59.999, just like the rest of the tracks in the game.
 
 # Filename Formats
 Mario Kart 8 Deluxe ghost files take the `.dat` extension. Much like the [filenames for the ghost files from Mario Kart 8 on Wii U](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format), the filenames for these ghost files also have a special format that must be followed. However, instead of there being just a single filename format (as was the case with Wii U), there appears to be multiple different filename formats for the ghost files in Deluxe. Whichever format gets used depends on one of three things:
@@ -27,7 +29,7 @@ Below is a short table detailing each portion of the filename. Note that the off
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0      | 2    | Type of Ghost<br>`sg`: 150cc Ghost<br>`fg`: 200cc Ghost |
-| 2      | 2    | Modified Track ID (represented as a *decimal* string)<br>This takes one of two forms:<br><ol><li>If the track is one of the 48 base-game tracks, then simply subtract 16 from the track ID (in decimal).</li><li>If the track is one of the new DLC tracks, subtract 27 from the track ID (in decimal) instead.</li></ol>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
+| 2      | 2    | Slot ID (represented as a *decimal* string)<br>This takes one of two forms:<br><ol><li>If the track is one of the 48 base-game tracks, then simply subtract 16 from the track ID (in decimal).</li><li>If the track is one of the new DLC tracks, subtract 27 from the track ID (in decimal) instead.</li></ol>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 
 ## Downloaded Ghosts
 The filename format for these ghosts are also very simple. Just like with the Player's Own Ghosts, the does not use the filenames to load in the information needed to preview ghosts on the ghost selection screen but instead pulls this information from the appropriate portion of data in the `ghostlist.dat` file. Below are a few sample ghost filenames.
@@ -41,7 +43,7 @@ Below is a short table detailing each portion of the filename. Note that the off
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0      | 2    | Type of Ghost<br>This is always `dg`. |
-| 2      | 2    | Order ID (represented as a *decimal* string)<br>Ranges anywhere from `00` to `31` inclusive. |
+| 2      | 2    | Slot ID (represented as a *decimal* string)<br>Ranges anywhere from `00` to `31` inclusive. |
 
 ## Staff Ghosts
 The staff ghosts have filenames which much more closely resemble the [filename format used for all ghosts on Wii U](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format), though it is still formatted somewhat differently. It's unclear why Nintendo chose to go this route versus doing something similar to the above filename formats; nonetheless, the files are probably formatted in this manner so that whenever a user previews a ghost on the ghost selection screen, the game can quickly load the relevant data without needing to directly access a particular ghost file's contents. Below are a few sample staff ghost filenames. (Note that spaces are added for clarity, no filename ever contains a space.)
@@ -54,7 +56,7 @@ Below is a table detailing each portion of the filename. For some reason, data t
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0      | 2    | Type of Ghost<br>`sg`: 150cc Ghost<br>`fg`: 200cc Ghost |
-| 2      | 2    | Modified Track ID (represented as a hex string)<br>This takes one of two forms:<br><ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol> |
+| 2      | 2    | Slot ID (represented as a hex string)<br>This takes one of two forms:<br><ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol> |
 | 4      | 2    | Track ID (represented as a hex string)<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 | 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) (represented as a hex string) |
 | 8      | 2    | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids) (represented as a hex string)<br>Only used by Yoshi, Shy Guy, both Inklings, and Mii. All other characters default to a value of `00`. |
@@ -85,7 +87,7 @@ Ghost data that either was set by the player themselves in-game or was downloade
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0x00   | 0x04 | File Type<br>The hex values are always `43 54 47 30` (or `0GTC` when converting each byte to ASCII) |
-| 0x04   | 0x04 | Padding (?)<br>The hex values appear to always be `00 00 00 00` |
+| 0x04   | 0x04 | Game Version (?)<br>Unused on Deluxe; the hex values always consist of zeros |
 | 0x08   | 0x04 | File Size (in bytes) |
 | 0x0C   | 0x2C | Padding (?)<br>The hex values appear to always consist of zeros |
 | 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
