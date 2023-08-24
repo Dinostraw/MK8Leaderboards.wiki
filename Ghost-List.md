@@ -9,7 +9,7 @@ There is a 0x48-byte header at the start of the file. Below is information about
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0x00   | 0x04 | File Type<br>The hex values are always `4C 47 54 43` (or `LGTC` when converting each byte to ASCII) |
-| 0x04   | 0x04 | Padding (?)<br>The hex values appear to always be `00 00 00 00` |
+| 0x04   | 0x04 | Game Version (?)<br>Unused on Deluxe; the hex values always consist of zeros |
 | 0x08   | 0x04 | File Size (in bytes) |
 | 0x0C   | 0x2C | Padding (?)<br>The hex values appear to always consist of zeros |
 | 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
@@ -27,7 +27,7 @@ For the sake of brevity, each offset mentioned in this entire section (including
 ## General Info
 | Offset | Size |  Type  | Description |
 | ------ | ---- | ------ | ----------- |
-| 0x00   | 4    | uint32 | Order ID:<br><ul><li>For Personal Ghosts:<ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol></li><li>For Downloaded Ghosts:<ol><li>150cc: Hex form of the [Slot Number](#downloaded-ghosts) (ranges from `00` to `1F`).</li><li>200cc: Add 0x20 to the [Slot Number](#downloaded-ghosts) (ranges from `20` to `3F`).</li></ol></li></ul> |
+| 0x00   | 4    | uint32 | Slot ID:<br><ul><li>For Personal Ghosts:<ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol></li><li>For Downloaded Ghosts:<ol><li>150cc: Hex form of the [Slot Number](#downloaded-ghosts) (ranges from `00` to `1F`).</li><li>200cc: Add 0x20 to the [Slot Number](#downloaded-ghosts) (ranges from `20` to `3F`).</li></ol></li></ul> |
 | 0x04   | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, and Mii; defaults to `00` for all other characters |
 | 0x05   | 1    | uint8  | [Mii Weight Class](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Used only by runs which use Mii; defaults to `00` for all other characters |
 | 0x06   | 2    | uint16 | Padding (?)<br>The hex values appear to always be `00 00` |
@@ -231,7 +231,7 @@ The release of the Booster Course Pass coincided with the release of Version 2.0
 | ----------- | ------------------------- | ------------------- | ------------------- |
 | Golden Dash | Tour Paris Promenade      | 0x1188 (?)          | 0x3408 (?)          |
 | Golden Dash | 3DS Toad Circuit          | 0x11E4 (?)          | 0x3464 (?)          |
-| Golden Dash | N64 Choco Mountain        | 0x1240 (?)          | 0x34C0 (?)          |
+| Golden Dash | N64 Choco Mountain        | 0x1240 (?)          | 0x34C0              |
 | Golden Dash | Wii Coconut Mall          | 0x129C (?)          | 0x351C (?)          |
 ||||
 | Lucky Cat   | Tour Tokyo Blur           | 0x12F8 (?)          | 0x3578 (?)          |
