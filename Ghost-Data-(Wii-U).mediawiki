@@ -1,7 +1,7 @@
-Special thanks to [https://gbatemp.net/threads/post-your-wiiu-cheat-codes-here.395443/page-454#post-8640417 Adam], [https://github.com/Scutlet Scutlet], and Will for helping to gather the below information.
+Special thanks to [https://gbatemp.net/threads/post-your-wiiu-cheat-codes-here.395443/page-454#post-8640417 Adam], [https://github.com/kinnay Kinnay], [https://github.com/Scutlet Scutlet], and Will for helping to gather the below information.
 
 '''Quick Note about Mario Kart 8 Ghost Data'''<br>
-The game is unable to download or playback times that are exactly 0:00.000. The player can also never get a time that is slower than 9:59.999, since the game simply ends the Time Trial run instantly once it hits this time. Additionally, if a player manages to complete a Time Trial run with a time of 5:00.000 or slower, then the game will not create a ghost for this run. Therefore, the slowest possible time that one can achieve in this game while still being able to save the ghost data is a 4:59.999 (or a 4:59.983 on both Mount Wario and Big Blue, since both of these tracks have timer oddities).
+The player can never get a time that is slower than 9:59.999, since the game simply ends the Time Trial run instantly once it hits this time. Additionally, if a player manages to complete a Time Trial run with a time of 5:00.000 or slower, then the game will not create a ghost for this run. Therefore, the slowest possible time that one can achieve in this game while still being able to save the ghost data is a 4:59.999 (or a 4:59.983 on both Mount Wario and Big Blue, since both of these tracks have timer oddities).
 
 __NOTOC__
 
@@ -25,8 +25,8 @@ Below is a table detailing each portion of the filename. Note that the offset an
 <code>dg</code>: Downloaded Ghost<br>
 <code>rp</code>: MKTV Replay (completely different filename and file format)
 |-
-| 2      || 2    || colspan="2"|An identifier value that takes one of two forms:
-# For <code>gs</code> & <code>sg</code> ghosts:<br>Simply subtract 0x10 from the track ID.<br><br>
+| 2      || 2    || colspan="2"|Slot ID (takes one of two forms):
+# For <code>gs</code> & <code>sg</code> ghosts:<br>Simply subtract 0x10 from the track ID.<br>
 # For <code>dg</code> ghosts:<br>Must be between <code>00</code> and <code>0f</code> inclusive.<br>This is used to enforce the 16 downloaded ghost limit. A ghost file with a value outside this range simply gets deleted. If two or more ghost files contain the same value, then the one with the lowest track ID remains and all others with this ID get deleted.
 |-
 | 4      || 2    || colspan="2"| [https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs Track ID]
@@ -158,7 +158,7 @@ Always <code>0x400</code>
 |-
 | 0x04   || 4    || File Version<br>
 Assume a bit-order of LSB to MSB:<br>
-* Bits 0-10: Patch level ID<br>
+* Bits 00-10: Patch level ID<br>
 * Bits 11-20: Minor version ID<br>
 * Bits 21-31: Major version ID<br>
 |-
@@ -179,11 +179,11 @@ When a new ghost is created, the timestamp from the user's local time is used an
 |-
 | 0x18   || 4    || uint32 || Weekday<br>From <code>0</code> (Sunday) to <code>6</code> (Saturday)
 |-
-| 0x1C   || 4    || uint32 || Hour (?)
+| 0x1C   || 4    || uint32 || Hour
 |-
-| 0x20   || 4    || uint32 || Minute (?)
+| 0x20   || 4    || uint32 || Minute
 |-
-| 0x24   || 4    || uint32 || Second (?)
+| 0x24   || 4    || uint32 || Second
 |}
 
 === Character and Vehicle Combination ===
