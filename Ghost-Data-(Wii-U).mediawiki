@@ -149,14 +149,21 @@ Ghost data that either was set by the player themselves in-game or was downloade
 
 == Information Section ==
 The remaining offset values will assume that the additional 0x48 bytes of header data are '''not present''' in the ghost file, so if you're using ghost data that was either set in-game or downloaded in-game, then add an additional 0x48 to each of the offsets below.
+=== File Info ===
 {|
 ! Offset !! Size !! Description
 |-
-| 0x00   || 6    || Unknown, but the hex values are always the same:<br><code>00 00 04 00 03 A0</code>
+| 0x00   || 4    || Section Size (in bytes)<br>
+Always <code>0x400</code>
 |-
-| 0x06   || 2    || File Version (?)
+| 0x04   || 4    || File Version<br>
+Assume a bit-order of LSB to MSB:<br>
+* Bits 0-10: Patch level ID<br>
+* Bits 11-20: Minor version ID<br>
+* Bits 21-31: Major version ID<br>
 |-
-| 0x08   || 4    || Size of Payload (everything after the 0x48-byte header)
+| 0x08   || 4    || Payload Size (in bytes)<br>
+Includes everything after the 0x48-byte header
 |}
 
 === Timestamp ===
