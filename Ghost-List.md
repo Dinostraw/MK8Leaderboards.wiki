@@ -1,6 +1,6 @@
 Exclusive to Mario Kart 8 Deluxe is a file called `ghostlist.dat`, which lists information about all of the player's current records as well as any downloaded ghosts. The information that is contained in these files is limited to just what is necessary to display on the ghost selection screen when previewing any particular ghost. This is different from how Mario Kart 8 for Wii U handles it, which appears to use the ghost's filename directly instead of an external file.
 
-From Version 1.0.0 through 1.7.2 of the game, this file is always 0x2E48 bytes in length. Starting with Version 2.0.0, this file is now always 0x50C8 bytes in length. This is due to Version 2.0.0 coinciding with the release of the Booster Course Pass DLC, which will add 48 newly remade tracks to the game. The file was reorganized to make room for ghosts set by the player on these new DLC tracks, so a majority of the offsets in this file will be different earlier versions of the game and Version 2.0.0 onward. Though there doesn't seem to be a version number or indicator in the header info, the file size is perhaps enough to differentiate between different versions of this file.
+From Version 1.0.0 through 1.7.2 of the game, this file is always 0x2E48 bytes in length. Starting with Version 2.0.0, this file is now always 0x50C8 bytes in length. This is due to Version 2.0.0 coinciding with the release of the Booster Course Pass DLC, which added 48 newly remade tracks over the course of six waves. The file was reorganized to make room for ghosts set by the player on these new DLC tracks, so a majority of the offsets in Version 1.0.0 to 1.7.2 will be different when compared to those in Version 2.0.0 and onward. Though there doesn't seem to be a version number or indicator in the header info, the file size is perhaps enough to differentiate between different versions of this file.
 
 **All data in this file is formatted as *Little-Endian.***
 
@@ -226,65 +226,65 @@ These tracks were included in Mario Kart 8 Deluxe's initial release and are thus
 | Bell        | Big Blue                | 0x112C              | 0x33AC              |
 
 ### Booster Course Pass Tracks
-The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. As of Version 2.4.0, only 40 courses have been released, so the remaining 16 offsets below are simply unused until the final wave of the DLC is released in the future.
-|     Cup     |           Track           | Base Offset (150cc) | Base Offset (200cc) |
-| ----------- | ------------------------- | ------------------- | ------------------- |
-| Golden Dash | Tour Paris Promenade      | 0x1188 (?)          | 0x3408 (?)          |
-| Golden Dash | 3DS Toad Circuit          | 0x11E4 (?)          | 0x3464 (?)          |
-| Golden Dash | N64 Choco Mountain        | 0x1240 (?)          | 0x34C0              |
-| Golden Dash | Wii Coconut Mall          | 0x129C (?)          | 0x351C (?)          |
+The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. As of Version 2.5.0, all 48 tracks in the Booster Course Pass were released, so all of the offsets below are in use.
+|     Cup     |          Track           | Base Offset (150cc) | Base Offset (200cc) |
+| ----------- | ------------------------ | ------------------- | ------------------- |
+| Golden Dash | Tour Paris Promenade     | 0x1188 (?)          | 0x3408 (?)          |
+| Golden Dash | 3DS Toad Circuit         | 0x11E4 (?)          | 0x3464 (?)          |
+| Golden Dash | N64 Choco Mountain       | 0x1240 (?)          | 0x34C0              |
+| Golden Dash | Wii Coconut Mall         | 0x129C (?)          | 0x351C (?)          |
 ||||
-| Lucky Cat   | Tour Tokyo Blur           | 0x12F8 (?)          | 0x3578 (?)          |
-| Lucky Cat   | DS Shroom Ridge           | 0x1354 (?)          | 0x35D4 (?)          |
-| Lucky Cat   | GBA Sky Garden            | 0x13B0 (?)          | 0x3630 (?)          |
-| Lucky Cat   | Tour Ninja Hideaway       | 0x140C (?)          | 0x368C (?)          |
+| Lucky Cat   | Tour Tokyo Blur          | 0x12F8 (?)          | 0x3578 (?)          |
+| Lucky Cat   | DS Shroom Ridge          | 0x1354 (?)          | 0x35D4 (?)          |
+| Lucky Cat   | GBA Sky Garden           | 0x13B0 (?)          | 0x3630 (?)          |
+| Lucky Cat   | Tour Ninja Hideaway      | 0x140C (?)          | 0x368C (?)          |
 ||||
-| Turnip      | Tour New York Minute      | 0x1468 (?)          | 0x36E8 (?)          |
-| Turnip      | SNES Mario Circuit 3      | 0x14C4 (?)          | 0x3744 (?)          |
-| Turnip      | N64 Kalimari Desert       | 0x1520 (?)          | 0x37A0 (?)          |
-| Turnip      | DS Waluigi Pinball        | 0x157C (?)          | 0x37FC (?)          |
+| Turnip      | Tour New York Minute     | 0x1468 (?)          | 0x36E8 (?)          |
+| Turnip      | SNES Mario Circuit 3     | 0x14C4 (?)          | 0x3744 (?)          |
+| Turnip      | N64 Kalimari Desert      | 0x1520 (?)          | 0x37A0 (?)          |
+| Turnip      | DS Waluigi Pinball       | 0x157C (?)          | 0x37FC (?)          |
 ||||
-| Propeller   | Tour Sydney Sprint        | 0x15D8 (?)          | 0x3858 (?)          |
-| Propeller   | GBA Snow Land             | 0x1634 (?)          | 0x38B4 (?)          |
-| Propeller   | Wii Mushroom Gorge        | 0x1690 (?)          | 0x3910 (?)          |
-| Propeller   | Sky-High Sundae           | 0x16EC (?)          | 0x396C (?)          |
+| Propeller   | Tour Sydney Sprint       | 0x15D8 (?)          | 0x3858 (?)          |
+| Propeller   | GBA Snow Land            | 0x1634 (?)          | 0x38B4 (?)          |
+| Propeller   | Wii Mushroom Gorge       | 0x1690 (?)          | 0x3910 (?)          |
+| Propeller   | Sky-High Sundae          | 0x16EC (?)          | 0x396C (?)          |
 ||||
-| Rock        | Tour London Loop          | 0x1748 (?)          | 0x39C8 (?)          |
-| Rock        | GBA Boo Lake              | 0x17A4 (?)          | 0x3A24 (?)          |
-| Rock        | 3DS Rock Rock Mountain    | 0x1800 (?)          | 0x3A80 (?)          |
-| Rock        | Wii Maple Treeway         | 0x185C (?)          | 0x3ADC (?)          |
+| Rock        | Tour London Loop         | 0x1748 (?)          | 0x39C8 (?)          |
+| Rock        | GBA Boo Lake             | 0x17A4 (?)          | 0x3A24 (?)          |
+| Rock        | 3DS Rock Rock Mountain   | 0x1800 (?)          | 0x3A80 (?)          |
+| Rock        | Wii Maple Treeway        | 0x185C (?)          | 0x3ADC (?)          |
 ||||
-| Moon        | Tour Berlin Byways        | 0x18B8 (?)          | 0x3B38 (?)          |
-| Moon        | DS Peach Gardens          | 0x1914 (?)          | 0x3B94 (?)          |
-| Moon        | Tour Merry Mountain       | 0x1970 (?)          | 0x3BF0 (?)          |
-| Moon        | 3DS Rainbow Road          | 0x19CC (?)          | 0x3C4C (?)          |
+| Moon        | Tour Berlin Byways       | 0x18B8 (?)          | 0x3B38 (?)          |
+| Moon        | DS Peach Gardens         | 0x1914 (?)          | 0x3B94 (?)          |
+| Moon        | Tour Merry Mountain      | 0x1970 (?)          | 0x3BF0 (?)          |
+| Moon        | 3DS Rainbow Road         | 0x19CC (?)          | 0x3C4C (?)          |
 ||||
-| Fruit       | Tour Amsterdam Drift      | 0x1A28 (?)          | 0x3CA8 (?)          |
-| Fruit       | GBA Riverside Park        | 0x1A84 (?)          | 0x3D04 (?)          |
-| Fruit       | Wii DK Summit             | 0x1AE0 (?)          | 0x3D60 (?)          |
-| Fruit       | Yoshi’s Island            | 0x1B3C (?)          | 0x3DBC (?)          |
+| Fruit       | Tour Amsterdam Drift     | 0x1A28 (?)          | 0x3CA8 (?)          |
+| Fruit       | GBA Riverside Park       | 0x1A84 (?)          | 0x3D04 (?)          |
+| Fruit       | Wii DK Summit            | 0x1AE0 (?)          | 0x3D60 (?)          |
+| Fruit       | Yoshi’s Island           | 0x1B3C (?)          | 0x3DBC (?)          |
 ||||
-| Boomerang   | Tour Bangkok Rush         | 0x1B98 (?)          | 0x3E18 (?)          |
-| Boomerang   | DS Mario Circuit          | 0x1BF4 (?)          | 0x3E74 (?)          |
-| Boomerang   | GCN Waluigi Stadium       | 0x1C50 (?)          | 0x3ED0 (?)          |
-| Boomerang   | Tour Singapore Speedway   | 0x1CAC (?)          | 0x3F2C (?)          |
+| Boomerang   | Tour Bangkok Rush        | 0x1B98 (?)          | 0x3E18 (?)          |
+| Boomerang   | DS Mario Circuit         | 0x1BF4 (?)          | 0x3E74 (?)          |
+| Boomerang   | GCN Waluigi Stadium      | 0x1C50 (?)          | 0x3ED0 (?)          |
+| Boomerang   | Tour Singapore Speedway  | 0x1CAC (?)          | 0x3F2C (?)          |
 ||||
-| Feather     | Tour Athens Dash          | 0x1D08 (?)          | 0x3F88 (?)          |
-| Feather     | GCN Daisy Cruiser         | 0x1D64 (?)          | 0x3FE4 (?)          |
-| Feather     | Wii Moonview Highway      | 0x1DC0 (?)          | 0x4040 (?)          |
-| Feather     | Squeaky Clean Sprint      | 0x1E1C (?)          | 0x409C (?)          |
+| Feather     | Tour Athens Dash         | 0x1D08 (?)          | 0x3F88 (?)          |
+| Feather     | GCN Daisy Cruiser        | 0x1D64 (?)          | 0x3FE4 (?)          |
+| Feather     | Wii Moonview Highway     | 0x1DC0 (?)          | 0x4040 (?)          |
+| Feather     | Squeaky Clean Sprint     | 0x1E1C (?)          | 0x409C (?)          |
 ||||
-| Cherry      | Tour Los Angeles Laps     | 0x1E78 (?)          | 0x40F8 (?)          |
-| Cherry      | GBA Sunset Wilds          | 0x1ED4 (?)          | 0x4154 (?)          |
-| Cherry      | Wii Koopa Cape            | 0x1F30 (?)          | 0x41B0 (?)          |
-| Cherry      | Tour Vancouver Velocity   | 0x1F8C (?)          | 0x420C (?)          |
+| Cherry      | Tour Los Angeles Laps    | 0x1E78 (?)          | 0x40F8 (?)          |
+| Cherry      | GBA Sunset Wilds         | 0x1ED4 (?)          | 0x4154 (?)          |
+| Cherry      | Wii Koopa Cape           | 0x1F30 (?)          | 0x41B0 (?)          |
+| Cherry      | Tour Vancouver Velocity  | 0x1F8C (?)          | 0x420C (?)          |
 ||||
-| Acorn       | *Wave 6 not yet released* | 0x1FE8 (?)          | 0x4268 (?)          |
-| Acorn       | *Wave 6 not yet released* | 0x2044 (?)          | 0x42C4 (?)          |
-| Acorn       | *Wave 6 not yet released* | 0x20A0 (?)          | 0x4320 (?)          |
-| Acorn       | *Wave 6 not yet released* | 0x20FC (?)          | 0x437C (?)          |
+| Acorn       | Tour Rome Avanti         | 0x1FE8 (?)          | 0x4268 (?)          |
+| Acorn       | GCN DK Mountain          | 0x2044 (?)          | 0x42C4 (?)          |
+| Acorn       | Wii Daisy Circuit        | 0x20A0 (?)          | 0x4320 (?)          |
+| Acorn       | Tour Piranha Plant Cove  | 0x20FC (?)          | 0x437C (?)          |
 ||||
-| Spiny       | *Wave 6 not yet released* | 0x2158 (?)          | 0x43D8 (?)          |
-| Spiny       | *Wave 6 not yet released* | 0x21B4 (?)          | 0x4434 (?)          |
-| Spiny       | *Wave 6 not yet released* | 0x2210 (?)          | 0x4490 (?)          |
-| Spiny       | *Wave 6 not yet released* | 0x226C (?)          | 0x44EC (?)          |
+| Spiny       | Tour Madrid Drive        | 0x2158 (?)          | 0x43D8 (?)          |
+| Spiny       | 3DS Rosalina's Ice World | 0x21B4 (?)          | 0x4434 (?)          |
+| Spiny       | SNES Bowser Castle 3     | 0x2210 (?)          | 0x4490 (?)          |
+| Spiny       | Wii Rainbow Road         | 0x226C (?)          | 0x44EC (?)          |
