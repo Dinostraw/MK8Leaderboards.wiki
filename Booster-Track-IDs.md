@@ -54,12 +54,12 @@ If you wish to access the leaderboards for any of these tracks, subtract 0x1B (2
 | Cherry      | Wii Koopa Cape           | 0x71 | 113          |
 | Cherry      | Tour Vancouver Velocity  | 0x72 | 114          |
 ||||
-| Acorn       | Tour Rome Avanti         | 0x73 (?) | 115 (?)          |
-| Acorn       | GCN DK Mountain          | 0x74 (?) | 116 (?)          |
-| Acorn       | Wii Daisy Circuit        | 0x75 (?) | 117 (?)          |
-| Acorn       | Tour Piranha Plant Cove  | 0x76 (?) | 118 (?)          |
+| Acorn       | Tour Rome Avanti         | 0x73 | 115          |
+| Acorn       | GCN DK Mountain          | 0x74 | 116          |
+| Acorn       | Wii Daisy Circuit        | 0x75 | 117          |
+| Acorn       | Tour Piranha Plant Cove  | 0x76 | 118          |
 ||||
-| Spiny       | Tour Madrid Drive        | 0x77 (?) | 119 (?)          |
-| Spiny       | 3DS Rosalina's Ice World | 0x78 (?) | 120 (?)          |
-| Spiny       | SNES Bowser Castle 3     | 0x79 (?) | 121 (?)          |
-| Spiny       | Wii Rainbow Road         | 0x7A (?) | 122 (?)          |
+| Spiny       | Tour Madrid Drive        | 0x77 | 119          |
+| Spiny       | 3DS Rosalina's Ice World | 0x78 | 120          |
+| Spiny       | SNES Bowser Castle 3     | 0x79 | 121          |
+| Spiny       | Wii Rainbow Road         | 0x7A | 122          |
