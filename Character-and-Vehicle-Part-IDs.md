@@ -6,7 +6,7 @@ Version 2.3.0 of Deluxe added a brand new column to the character select screen,
 
 Version 2.4.0 introduced Kamek, Petey Piranha, and Wiggler to the game.
 
-Version 2.5.0 will introduce four additional characters to the game: Diddy Kong, Funky Kong, Pauline, and Peachette.
+Version 3.0.0 introduced four additional characters to the game: Diddy Kong, Funky Kong, Pauline, and Peachette. The character select screen was once again rearranged to cleanly fit all of the characters. 17 new Mii Suits (one of which is a new Amiibo Suit) were also added to the game, and as a result of this, the Mii was also given a second character ID.
 
 # Character IDs
 Characters marked with `*` have variants that are detailed in the [Character Variant IDs subsection](#character-variant-ids) below.
@@ -41,7 +41,7 @@ Characters marked with `*` have variants that are detailed in the [Character Var
 | Iggy               | 0x1A | 26           |
 | Roy                | 0x1B | 27           |
 | Morton             | 0x1C | 28           |
-| Mii*               | 0x1D | 29           |
+| Mii [Part 1]*      | 0x1D | 29           |
 | Tanooki Mario      | 0x1E | 30           |
 | Link               | 0x1F | 31           |
 | Male Villager      | 0x20 | 32           |
@@ -61,10 +61,11 @@ Characters marked with `*` have variants that are detailed in the [Character Var
 | Kamek (DX)         | 0x2D | 45           |
 | Petey Piranha (DX) | 0x2E | 46           |
 | Wiggler (DX)       | 0x2F | 47           |
-| Diddy Kong (DX)    | (?)  | (?)          |
-| Funky Kong (DX)    | (?)  | (?)          |
-| Pauline (DX)       | (?)  | (?)          |
-| Peachette (DX)     | (?)  | (?)          |
+| Diddy Kong (DX)    | 0x30 | 48           |
+| Funky Kong (DX)    | 0x31 | 49           |
+| Peachette (DX)     | 0x32 | 50           |
+| Pauline (DX)       | 0x33 | 51           |
+| Mii [Part 2]* (DX) | 0x34 | 52           |
 
 ## Character Variant IDs
 Yoshi, Shy Guy, Birdo, both Inklings, and Mii also have variants which share the exact same Character ID. These variants are instead differentiated by their own IDs in an adjacent offset. Below are the following ID values for each character's set of alts.
@@ -92,7 +93,16 @@ Inkling Girl and Inkling Boy were introduced in Deluxe, so these characters and 
 | Magenta          | Teal           | 0x02 | 2            |
 
 ### Mii Suits
-For the sake of clarity, this section will be split into two subsections: [Normal Suits](#normal-suits) and [Amiibo Suits](#amiibo-suits). The Normal Suits are the ones which are accessible to all players, whereas the Amiibo Suits are unlocked by touching the appropriate amiibo figurine to the NFC module. If the player has not unlocked any of the Amiibo Suits, then the Normal Suits are the only ones the player has access to. The voice that gets used for a Mii when replaying the ghost data is also determined by this value. This is because the voice of the Mii is determined by both the color of its outfit and also its gender. There is not a unique voice for every individual combination of color and gender, however. Instead, the game divides the each of the 12 possible colors into distinct groups of three, and each of these distinct groups gets assigned to a unique voice. Each of these 4 groups of colors also has a male and female voice counterpart, which brings the total number of voice groups to 8. Below are each of the voice groups in the game. *The numbers assigned to each color group will be used strictly for convenience in the upcoming subsections.*
+For the sake of clarity, this section will be split into three subsections: [Normal Suits](#normal-suits), [Amiibo Suits](#amiibo-suits), and [DLC Suits (Deluxe Only)](#dlc-suits-deluxe-only). The Normal Suits are the ones which are accessible to all players, whereas the Amiibo Suits are unlocked by touching the appropriate amiibo figurine to the NFC module, and the DLC Suits are unlocked by purchasing the Booster Course Pass for Deluxe.
+If the player has not unlocked any of the Amiibo Suits and has not purchased the Booster Course Pass on Deluxe, then the Normal Suits are the only ones the player has access to.
+
+As of Version 3.0.0 of Deluxe, the Mii was given a second character ID to account for all of the new Mii Suits added to the game. Thus, the Mii Suits are now split between the two IDs in the following manner:
+- All of the [Normal Suits](#normal-suits) and [Amiibo Suits](#amiibo-suits) are associated with the Mii [Part 1] ID.
+- All of the [DLC Suits](#dlc-suits-deluxe-only) are associated with the Mii [Part 2] ID.
+
+The corresponding character IDs for both can be found in the [Character IDs section](#character-ids).
+
+The voice that gets used for a Mii when replaying the ghost data is also determined by the Mii Suit ID. This is because the voice of the Mii is determined by both the color of its outfit and also its gender. For the Amiibo and DLC Suits, there is not a unique voice for every individual combination of color and gender, however. Instead, the game divides the each of the 12 possible colors into distinct groups of three, and each of these distinct groups gets assigned to a unique voice. Each of these 4 groups of colors also has a male and female voice counterpart, which brings the total number of voice groups to 8. Below are each of the voice groups in the game. *The numbers assigned to each color group will be used strictly for convenience in the upcoming subsections.*
 |             Colors              |     Gender     | Group Number |
 | ------------------------------- | -------------- | :----------: |
 | Red, Orange, Pink               | Male<br>Female | 0<br>1       |
@@ -102,6 +112,8 @@ For the sake of clarity, this section will be split into two subsections: [Norma
 
 #### Normal Suits
 The Normal Suits come in a total of 12 different colors, which corresponds directly to the 12 colored outfits that a Mii can have. The player cannot directly choose which color of the Normal Suit they wish to use on their Mii, as the colored suit which gets used is directly determined by the color of their Mii. As such, if the player wishes to use a different colored Normal Suit for their Mii, they need to edit the Mii itself in order to sport a different colored suit. Each colored Normal Suit also comes in both a male and female variety, which brings the total number of Normal Suits to 24. Since (as explained above) the voice of a Mii is determined by its gender and colored outfit, these values also serve the purpose of determining which voice gets used for the Mii in the ghost data.
+
+*Each of these variant IDs are associated with the **Mii [Part 1]** character ID found in the [Character IDs section](#character-ids).*
 |    Color    |     Gender     |      ID      | ID (decimal) |
 | ----------- | -------------- | :----------: | :----------: |
 | Red         | Male<br>Female | 0x00<br>0x01 | 0<br>1       |
@@ -120,7 +132,9 @@ The Normal Suits come in a total of 12 different colors, which corresponds direc
 #### Amiibo Suits
 All Amiibo Suits are locked to the player by default, and none of the Amiibo Suits are obtainable through normal gameplay. The only way to unlock an Amiibo Suit is by touching any of the appropriate amiibo figures to the NFC module. However, many of these Amiibo Suits also support multiple different amiibo figurines to be used to unlock them. Once an Amiibo Suit is unlocked, the player then has it permanently on their save file.
 
-Each Amiibo suit has a range of 8 consecutive ID values. This is because the game needs to keep track of which voice to use for the Mii upon replaying the ghost data. For each Amiibo Suit, instead of having separate ID values for each combination of color and gender, it instead has a distinct value for each voice group as described at the [start of the whole Mii Suits section](#mii-suits). In order to determine which voice group gets assigned to which Amiibo Suit ID, simply add the voice group number from the voice group table detailed earlier to the desired Amiibo suit's lowest ID. Below are the ID ranges for each Amiibo Suit. Each of these ranges are also inclusive of both its ends.
+Each Amiibo Suit has a range of 8 consecutive ID values. This is because the game needs to keep track of which voice to use for the Mii upon replaying the ghost data. For each Amiibo Suit, instead of having separate ID values for each combination of color and gender, it instead has a distinct value for each voice group as described at the [beginning of the Mii Suits section](#mii-suits). In order to determine which voice group gets assigned to which Amiibo Suit ID, simply add the voice group number from the voice group table detailed earlier to the desired Amiibo Suit's lowest ID.
+
+Below are the ID ranges for each Amiibo Suit. Each of these ranges are also inclusive of both its ends, and *each of these variant IDs are associated with the **Mii [Part 1]** character ID found in the [Character IDs section](#character-ids).*
 |     Amiibo Suit      |  ID Range   | ID Range (decimal) |
 | -------------------- | :---------: | :----------------: |
 | Mario Suit           | 0x18 - 0x1F | 24 - 31            |
@@ -145,7 +159,35 @@ Each Amiibo suit has a range of 8 consecutive ID values. This is because the gam
 | PAC-MAN Suit         | 0xA0 - 0xA7 | 160 - 167          |
 | Mega Man Suit        | 0xA8 - 0xAF | 168 - 175          |
 | Sonic Suit           | 0xB0 - 0xB7 | 176 - 183          |
+||||
+| Daisy Suit (DX)      | ??? | ??? |
 
+#### DLC Suits (Deluxe Only)
+The DLC Suits are exclusive to Deluxe and were added in Version 3.0.0 of the game. All DLC Suits are locked to the player by default, and none of the DLC Suits are obtainable through normal gameplay. The only way to unlock the DLC Suits is by purchasing the Booster Course Pass.
+
+Just like with the Amiibo Suits, each DLC Suit has a range of 8 consecutive ID values. This is because the game needs to keep track of which voice to use for the Mii upon replaying the ghost data. For each DLC Suit, instead of having separate ID values for each combination of color and gender, it instead has a distinct value for each voice group as described at the [beginning of the Mii Suits section](#mii-suits). In order to determine which voice group gets assigned to which DLC Suit ID, simply add the voice group number from the voice group table detailed earlier to the desired DLC Suit's lowest ID.
+
+Below are the ID ranges for each DLC Suit. Each of these ranges are also inclusive of both its ends, and *each of these variant IDs are associated with the **Mii [Part 2]** character ID found in the [Character IDs section](#character-ids).*
+|       Mii Suit       |  ID Range   | ID Range (decimal) |
+| -------------------- | :---------: | :----------------: |
+| ? Block Suit         | 0x00 - 0x07 | 0 - 7              |
+| Toadette Suit        | 0x10 - 0x17 | 16 - 23            |
+| Chain Chomp Suit     | 0x20 - 0x27 | 32 - 39            |
+| Dolphin Suit         | 0x30 - 0x37 | 48 - 55            |
+| Moo Moo Suit         | 0x60 - 0x67 | 96 - 103           |
+||||
+| Castle Suit          | ??? | ??? |
+| Dry Bowser Suit      | ??? | ??? |
+| Cheep Cheep Suit     | ??? | ??? |
+| Pokey Suit           | ??? | ??? |
+| Blooper Suit         | ??? | ??? |
+| Koopa Clown Car Suit | ??? | ??? |
+| Para-Biddybud Suit   | ??? | ??? |
+| Ice Cream Suit       | ??? | ??? |
+| Birdo Suit           | ??? | ??? |
+| Petey Piranha Suit   | ??? | ??? |
+| Wiggler Suit         | ??? | ??? |
+| Goomba Suit          | ??? | ??? |
 
 ### Mii Weight Classes
 Neither the Character ID nor the Character Variant ID fields determine the weight class of the Mii used in the run. Instead, at a separate offset there is an *additional* field which holds the value for the Mii's weight class. Below are the ID values for each of the three weight classes.
@@ -160,7 +202,7 @@ The weight class of a Mii is determined by both its height and weight values. It
 \begin{flalign*}
   \text{Weight Class} = &
   \begin{cases}
-      \text{Light,}  & \text{if\enspace} \mskip{1em}0 \leq height + weight <  101 \\
+      \text{ Light,}  & \text{if\enspace} \mskip{1em}0 \leq height + weight <  101 \\
       \text{Medium,} & \text{if\enspace} 101 \leq height + weight <  150 \\
       \text{Heavy,}  & \text{if\enspace} 150 \leq height + weight \leq 254
   \end{cases} &
