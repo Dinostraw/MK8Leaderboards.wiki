@@ -226,7 +226,7 @@ These tracks were included in Mario Kart 8 Deluxe's initial release and are thus
 | Bell        | Big Blue                | 0x112C              | 0x33AC              |
 
 ### Booster Course Pass Tracks
-The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. As of Version 2.5.0, all 48 tracks in the Booster Course Pass were released, so all of the offsets below are in use.
+The release of the Booster Course Pass coincided with the release of Version 2.0.0 of the game. As such, the *base offsets* for the courses listed below were introduced in Version 2.0.0 and thus *do not exist in earlier versions of the game*. As of Version 3.0.0, all 48 tracks in the Booster Course Pass were released, so all of the offsets below are in use.
 |     Cup     |          Track           | Base Offset (150cc) | Base Offset (200cc) |
 | ----------- | ------------------------ | ------------------- | ------------------- |
 | Golden Dash | Tour Paris Promenade     | 0x1188 (?)          | 0x3408 (?)          |
