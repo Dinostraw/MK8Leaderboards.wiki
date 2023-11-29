@@ -6,7 +6,7 @@ Version 2.3.0 of Deluxe added a brand new column to the character select screen,
 
 Version 2.4.0 introduced Kamek, Petey Piranha, and Wiggler to the game.
 
-Version 3.0.0 introduced four additional characters to the game: Diddy Kong, Funky Kong, Pauline, and Peachette. The character select screen was once again rearranged to cleanly fit all of the characters. 17 new Mii Suits (one of which is a new Amiibo Suit) were also added to the game, and as a result of this, the Mii was also given a second character ID.
+Version 3.0.0 introduced four additional characters to the game: Diddy Kong, Funky Kong, Pauline, and Peachette. The character select screen was once again rearranged to cleanly fit all of the characters. 18 new Mii Suits (one of which is a new Amiibo Suit) were also added to the game, and as a result of this, the Mii was also given a second character ID.
 
 # Character IDs
 Characters marked with `*` have variants that are detailed in the [Character Variant IDs subsection](#character-variant-ids) below.
