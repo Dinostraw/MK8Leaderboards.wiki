@@ -4,9 +4,9 @@ In addition to this, when Deluxe was updated to Version 1.6.0, there was new con
 
 Version 2.3.0 of Deluxe added a brand new column to the character select screen, which contains 6 new character slots. This update also introduced Birdo and her variants.
 
-Version 2.4.0 introduced Kamek, Petey Piranha, and Wiggler to the game.
+Version 2.4.0 of Deluxe introduced Kamek, Petey Piranha, and Wiggler to the game.
 
-Version 3.0.0 introduced four additional characters to the game: Diddy Kong, Funky Kong, Pauline, and Peachette. The character select screen was once again rearranged to cleanly fit all of the characters. 18 new Mii Suits (one of which is a new Amiibo Suit) were also added to the game, and as a result of this, the Mii was also given a second character ID.
+Version 3.0.0 of Deluxe introduced four additional characters to the game: Diddy Kong, Funky Kong, Pauline, and Peachette. The character select screen was once again rearranged to cleanly fit all of the characters. 18 new Mii Suits (one of which is a new Amiibo Suit) were also added to the game, and as a result of this, the Mii was also given a second character ID.
 
 # Character IDs
 Characters marked with `*` have variants that are detailed in the [Character Variant IDs subsection](#character-variant-ids) below.
@@ -160,7 +160,7 @@ Below are the ID ranges for each Amiibo Suit. Each of these ranges are also incl
 | Mega Man Suit        | 0xA8 - 0xAF | 168 - 175          |
 | Sonic Suit           | 0xB0 - 0xB7 | 176 - 183          |
 ||||
-| Daisy Suit (DX)      | ??? | ??? |
+| Daisy Suit (DX)      | 0xB8 - 0xBF | 184 - 191          |
 
 #### DLC Suits (Deluxe Only)
 The DLC Suits are exclusive to Deluxe and were added in Version 3.0.0 of the game. All DLC Suits are locked to the player by default, and none of the DLC Suits are obtainable through normal gameplay. The only way to unlock the DLC Suits is by purchasing the Booster Course Pass.
@@ -171,23 +171,22 @@ Below are the ID ranges for each DLC Suit. Each of these ranges are also inclusi
 |       Mii Suit       |  ID Range   | ID Range (decimal) |
 | -------------------- | :---------: | :----------------: |
 | ? Block Suit         | 0x00 - 0x07 | 0 - 7              |
+| Castle Suit          | 0x08 - 0x0F | 8 - 15             |
 | Toadette Suit        | 0x10 - 0x17 | 16 - 23            |
+| Dry Bowser Suit      | 0x18 - 0x1F | 24 - 31            |
 | Chain Chomp Suit     | 0x20 - 0x27 | 32 - 39            |
+| Cheep Cheep Suit     | 0x28 - 0x2F | 40 - 47            |
 | Dolphin Suit         | 0x30 - 0x37 | 48 - 55            |
+| Pokey Suit           | 0x38 - 0x3F | 56 - 63            |
+| Blooper Suit         | 0x40 - 0x47 | 64 - 71            |
+| Koopa Clown Car Suit | 0x48 - 0x4F | 72 - 79            |
+| Para-Biddybud Suit   | 0x50 - 0x57 | 80 - 87            |
+| Ice Cream Suit       | 0x58 - 0x5F | 88 - 95            |
 | Moo Moo Suit         | 0x60 - 0x67 | 96 - 103           |
-||||
-| Castle Suit          | ??? | ??? |
-| Dry Bowser Suit      | ??? | ??? |
-| Cheep Cheep Suit     | ??? | ??? |
-| Pokey Suit           | ??? | ??? |
-| Blooper Suit         | ??? | ??? |
-| Koopa Clown Car Suit | ??? | ??? |
-| Para-Biddybud Suit   | ??? | ??? |
-| Ice Cream Suit       | ??? | ??? |
-| Birdo Suit           | ??? | ??? |
-| Petey Piranha Suit   | ??? | ??? |
-| Wiggler Suit         | ??? | ??? |
-| Goomba Suit          | ??? | ??? |
+| Birdo Suit           | 0x68 - 0x6F | 104 - 111          |
+| Petey Piranha Suit   | 0x70 - 0x77 | 112 - 119          |
+| Wiggler Suit         | 0x78 - 0x7F | 120 - 127          |
+| Goomba Suit          | 0x80 - 0x87 | 128 - 135          |
 
 ### Mii Weight Classes
 Neither the Character ID nor the Character Variant ID fields determine the weight class of the Mii used in the run. Instead, at a separate offset there is an *additional* field which holds the value for the Mii's weight class. Below are the ID values for each of the three weight classes.
