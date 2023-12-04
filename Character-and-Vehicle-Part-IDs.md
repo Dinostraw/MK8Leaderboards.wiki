@@ -209,71 +209,57 @@ The weight class of a Mii is determined by both its height and weight values. It
 ```
 
 # Vehicle Body IDs
-Below are the IDs for each vehicle body. They will be divided into four distinct categories: karts, outward bikes, inward bikes, and ATVs. There is a gap in the ID values for the vehicle bodies on Wii U, so when Deluxe released, a few of the vehicle bodies' IDs were downshifted in order to close the gap. Thus, both ID values will be listed for a part *if and only if* its Wii U ID differs from its Deluxe ID.
+In both editions of Mario Kart 8, the vehicle bodies are split up into the following four distinct categories:
+- **Karts**<br>These are the largest category of vehicle bodies in both editions of the game. They also happen to be the dominant class of vehicles in both editions; however, the karts which are used the most vary greatly between each edition.
+- **Outward-Drifting Bikes**<br>Also known as simply *outward bikes* or *standard bikes*, these are bikes which drift in the same manner as karts and ATVs.
+- **Inward-Drifting Bikes**<br>Also known as simply *inward bikes*, *sport bikes*, or *hang-on bikes* (in some locales), these are bikes which drift in a style that is more reminiscent of the ones which dominate the Mario Kart Wii scene.
+- **ATVs**<br>These are a new class of vehicles which were introduced in Mario Kart 8. They behave essentially in the same manner as karts and outward bikes.
 
-## Kart IDs
-Karts are the largest category of vehicle bodies in both versions of Mario Kart 8. They are the dominate class of vehicles across both versions of the game, though the karts which are used most vary greatly between each version.
-|       Kart        |  ID  | ID (decimal) |
-| ----------------- | ---- | ------------ |
-| Standard Kart     | 0x00 | 0            |
-| Pipe Frame        | 0x01 | 1            |
-| Mach 8            | 0x02 | 2            |
-| Steel Driver      | 0x03 | 3            |
-| Cat Cruiser       | 0x04 | 4            |
-| Circuit Special   | 0x05 | 5            |
-| Tri-Speeder       | 0x06 | 6            |
-| Badwagon          | 0x07 | 7            |
-| Prancer           | 0x08 | 8            |
-| Biddybuggy        | 0x09 | 9            |
-| Landship          | 0x0A | 10           |
-| Sneeker           | 0x0B | 11           |
-| Sports Coupe      | 0x0C | 12           |
-| Gold Standard     | 0x0D | 13           |
-| GLA               | 0x1A | 26           |
-| W 25 Silver Arrow | 0x1B | 27           |
-| 300 SL Roadster   | 0x1C | 28           |
-| Blue Falcon       | 0x1D | 29           |
-| Tanooki Kart      | 0x1E | 30           |
-| B Dasher          | 0x1F | 31           |
-| Streetle          | 0x23 (Wii U)<br>0x21 (Deluxe) | 35 (Wii U)<br>33 (Deluxe) |
-| P-Wing            | 0x24 (Wii U)<br>0x22 (Deluxe) | 36 (Wii U)<br>34 (Deluxe) |
+Below are the IDs for each vehicle body. There is a gap in the ID values for the vehicle bodies on Wii U, so when Deluxe released, a few of the vehicle bodies' IDs were downshifted in order to close the gap. Thus, both ID values will be listed for a part *if and only if* its Wii U ID differs from its Deluxe ID.
+|        Vehicle         |  Type   |  ID  | ID (decimal) |
+| ---------------------- | ------- | ---- | ------------ |
+| Standard Kart          | Kart    | 0x00 | 0            |
+| Pipe Frame             | Kart    | 0x01 | 1            |
+| Mach 8                 | Kart    | 0x02 | 2            |
+| Steel Driver           | Kart    | 0x03 | 3            |
+| Cat Cruiser            | Kart    | 0x04 | 4            |
+| Circuit Special        | Kart    | 0x05 | 5            |
+| Tri-Speeder            | Kart    | 0x06 | 6            |
+| Badwagon               | Kart    | 0x07 | 7            |
+| Prancer                | Kart    | 0x08 | 8            |
+| Biddybuggy             | Kart    | 0x09 | 9            |
+| Landship               | Kart    | 0x0A | 10           |
+| Sneeker                | Kart    | 0x0B | 11           |
+| Sports Coupe           | Kart    | 0x0C | 12           |
+| Gold Standard          | Kart    | 0x0D | 13           |
+| Standard Bike          | Outward | 0x0E | 14           |
+| Comet                  | Inward  | 0x0F | 15           |
+| Sport Bike             | Inward  | 0x10 | 16           |
+| The Duke               | Outward | 0x11 | 17           |
+| Flame Rider            | Outward | 0x12 | 18           |
+| Varmint                | Outward | 0x13 | 19           |
+| Mr. Scooty             | Outward | 0x14 | 20           |
+| Jet Bike               | Inward  | 0x15 | 21           |
+| Yoshi Bike             | Inward  | 0x16 | 22           |
+| Standard ATV           | ATV     | 0x17 | 23           |
+| Wild Wiggler           | ATV     | 0x18 | 24           |
+| Teddy Buggy            | ATV     | 0x19 | 25           |
+| GLA                    | Kart    | 0x1A | 26           |
+| W 25 Silver Arrow      | Kart    | 0x1B | 27           |
+| 300 SL Roadster        | Kart    | 0x1C | 28           |
+| Blue Falcon            | Kart    | 0x1D | 29           |
+| Tanooki Kart           | Kart    | 0x1E | 30           |
+| B Dasher               | Kart    | 0x1F | 31           |
+| Master Cycle           | Inward  | 0x20 | 32           |
+| Streetle               | Kart    | 0x23 (Wii U)<br>0x21 (Deluxe) | 35 (Wii U)<br>33 (Deluxe) |
+| P-Wing                 | Kart    | 0x24 (Wii U)<br>0x22 (Deluxe) | 36 (Wii U)<br>34 (Deluxe) |
+| City Tripper           | Outward | 0x25 (Wii U)<br>0x23 (Deluxe) | 37 (Wii U)<br>35 (Deluxe) |
+| Bone Rattler           | ATV     | 0x26 (Wii U)<br>0x24 (Deluxe) | 38 (Wii U)<br>36 (Deluxe) |
 |||
-| Koopa Clown (DX)  | N/A (Wii U)<br>0x25 (Deluxe) | N/A (Wii U)<br>37 (Deluxe) |
-
-## Outward Bike IDs
-Outward-drifting bikes (also known as simply outward bikes or standard bikes), are bikes which drift in the same manner as karts and ATVs.
-|      Outward Bike      |  ID  | ID (decimal) |
-| ---------------------- | ---- | ------------ |
-| Standard Bike          | 0x0E | 14           |
-| The Duke               | 0x11 | 17           |
-| Flame Rider            | 0x12 | 18           |
-| Varmint                | 0x13 | 19           |
-| Mr. Scooty             | 0x14 | 20           |
-| City Tripper           | 0x25 (Wii U)<br>0x23 (Deluxe) | 37 (Wii U)<br>35 (Deluxe) |
-|||
-| Master Cycle Zero (DX) | N/A (Wii U)<br>0x28 (Deluxe) | N/A (Wii U)<br>40 (Deluxe) |
-
-## Inward Bike IDs
-Inward-drifting bikes (also known as simply inward bikes, sport bikes, or hang-on bikes in some locales), are bikes which drift in a style that is more reminiscent of the ones which dominate the Mario Kart Wii scene.
-| Inward Bike  |  ID  | ID (decimal) |
-| ------------ | :--: | :----------: |
-| Comet        | 0x0F | 15           |
-| Sport Bike   | 0x10 | 16           |
-| Jet Bike     | 0x15 | 21           |
-| Yoshi Bike   | 0x16 | 22           |
-| Master Cycle | 0x20 | 32           |
-
-## ATV IDs
-ATVs are a new class of vehicles which were introduced in Mario Kart 8. They behave essentially in the same manner as karts and outward bikes.
-|       ATV        |  ID  | ID (decimal) |
-| ---------------- | ---- | ------------ |
-| Standard ATV     | 0x17 | 23           |
-| Wild Wiggler     | 0x18 | 24           |
-| Teddy Buggy      | 0x19 | 25           |
-| Bone Rattler     | 0x26 (Wii U)<br>0x24 (Deluxe) | 38 (Wii U)<br>36 (Deluxe) |
-|||
-| Splat Buggy (DX) | N/A (Wii U)<br>0x26 (Deluxe) | N/A (Wii U)<br>38 (Deluxe) |
-| Inkstriker (DX)  | N/A (Wii U)<br>0x27 (Deluxe) | N/A (Wii U)<br>39 (Deluxe) |
+| Koopa Clown (DX)       | Kart    | N/A (Wii U)<br>0x25 (Deluxe) | N/A (Wii U)<br>37 (Deluxe) |
+| Splat Buggy (DX)       | ATV     | N/A (Wii U)<br>0x26 (Deluxe) | N/A (Wii U)<br>38 (Deluxe) |
+| Inkstriker (DX)        | ATV     | N/A (Wii U)<br>0x27 (Deluxe) | N/A (Wii U)<br>39 (Deluxe) |
+| Master Cycle Zero (DX) | Outward | N/A (Wii U)<br>0x28 (Deluxe) | N/A (Wii U)<br>40 (Deluxe) |
 
 
 # Tires IDs
