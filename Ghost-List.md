@@ -1,6 +1,9 @@
+> [!NOTE]
+> *This page refers to how this file is currently formatted in Deluxe Version 2.0.0 and later. For how this file was formatted prior to Version 2.0.0, see [[Ghost List (Before v2.0.0)]].*
+
 Exclusive to Mario Kart 8 Deluxe is a file called `ghostlist.dat`, which lists information about all of the player's current records as well as any downloaded ghosts. The information that is contained in these files is limited to just what is necessary to display on the ghost selection screen when previewing any particular ghost. This is different from how Mario Kart 8 for Wii U handles it, which appears to use the ghost's filename directly instead of an external file.
 
-From Version 1.0.0 through 1.7.2 of the game, this file is always 0x2E48 bytes in length. Starting with Version 2.0.0, this file is now always 0x50C8 bytes in length. This is due to Version 2.0.0 coinciding with the release of the Booster Course Pass DLC, which added 48 newly remade tracks over the course of six waves. The file was reorganized to make room for ghosts set by the player on these new DLC tracks, so a majority of the offsets in Version 1.0.0 to 1.7.2 will be different when compared to those in Version 2.0.0 and onward. Though there doesn't seem to be a version number or indicator in the header info, the file size is perhaps enough to differentiate between different versions of this file.
+From Version 1.0.0 through 1.7.2 of the game, this file was always 0x2E48 bytes in length. Starting with Version 2.0.0, this file is now always 0x50C8 bytes in length. This is due to Version 2.0.0 coinciding with the release of the Booster Course Pass DLC, which added 48 newly remade tracks over the course of six waves. The file was reorganized to make room for ghosts set by the player on these new DLC tracks, so a majority of the offsets in Version 1.0.0 to 1.7.2 will be different when compared to those in Version 2.0.0 and onward. Though there doesn't seem to be a version number or indicator in the header info, the file size is perhaps enough to differentiate between different versions of this file.
 
 **All data in this file is formatted as *Little-Endian.***
 
@@ -10,13 +13,13 @@ There is a 0x48-byte header at the start of the file. Below is information about
 | ------ | ---- | ----------- |
 | 0x00   | 0x04 | File Type<br>The hex values are always `4C 47 54 43` (or `LGTC` when converting each byte to ASCII) |
 | 0x04   | 0x04 | Game Version (?)<br>Unused on Deluxe; the hex values always consist of zeros |
-| 0x08   | 0x04 | File Size (in bytes) |
+| 0x08   | 0x04 | File Size (in bytes)<br>Always `0x50C8` |
 | 0x0C   | 0x2C | Padding (?)<br>The hex values appear to always consist of zeros |
 | 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
 | 0x3C   | 0x0C | Padding (?)<br>The hex values appear to always consist of zeros |
 
 # Records
-After the header (or in other words, starting at offset 0x48), the remaining data can currently be divided up into 224 sections. 32 of these sections are reserved for any ghosts which the player has downloaded. The remaining 192 sections are for each of the player's records. There are currently 96 tracks in the game, and a player may set a record in 150cc and 200cc for each track. Each of these sections is 0x5C bytes in length and corresponds to a specific ghost either downloaded or set by the player. If a player has not set a personal record on a specific track, then its corresponding section in the file will be unfilled.
+After the header (or in other words, starting at offset 0x48), the remaining data can currently be divided up into 224 sections. The last 32 of these sections are reserved for any ghosts which the player has downloaded. The remaining 192 sections are for each of the player's records. There are currently 96 tracks in the game, and a player may set a record in 150cc and 200cc for each track. Each of these sections is 0x5C bytes in length and corresponds to a specific ghost either downloaded or set by the player. If a player has not set a personal record on a specific track, then its corresponding section in the file will be unfilled.
 
 An *unfilled* section always starts with `FF FF FF FF`. From there it takes one of two forms depending on whether the unfilled section corresponds to a personal ghost for a DLC track that has not yet been purchased or if it corresponds to anything else.
 1. For personal ghost entries on *unpurchased* DLC tracks (?):<br>After the initial `FF FF FF FF`, it follows up with 0x0C bytes of zeros, then 0x14 bytes of `FF`, and then finally 0x38 more bytes of zeros.
@@ -114,13 +117,11 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | 0x58   | 0x04 | uint32   | Padding (?)<br>The hex values appear to always be `00 00 00 00` |
 
 # Base Offsets
-**Please note that all subsequent offsets listed in this section assume that the game is on Version 2.0.0 or later.** Each subsection will also indicate how to properly adjust the offsets in this file for versions of the game prior to the Version 2.0.0 update.
-
 ## Personal Ghosts
 The bulk of this file is dedicated to each of the player's personal records and basic information from their corresponding ghost data. Each personal record for a given track on a given engine class (150cc or 200cc) has a specific base offset. If the player has not set a record for a given track on a given engine class, then the corresponding record (starting at the appropriate base offset) will remain unfilled until the player does. See the [Records](#Records) section above for more info. Below are the *base offsets* for each track in each engine class. (*The ones for the new DLC tracks are unverified and may be incorrect.*)
 
 ### Base-Game Tracks
-These tracks were included in Mario Kart 8 Deluxe's initial release and are thus included in all versions of the game. The offsets below are for Version 2.0.0 and later. For versions of the game earlier than this, the 150cc Base Offsets are identical, so no adjustments are necessary for those offsets. However, in order to get the 200cc Base Offsets for this file in earlier versions of the game, subtract 0x1140 from each offset.
+These tracks were included in Mario Kart 8 Deluxe's initial release and are thus included in all versions of the game. Below are the *base offsets* for Version 2.0.0 and later.
 |     Cup     |          Track          | Base Offset (150cc) | Base Offset (200cc) |
 | ----------- | ----------------------- | ------------------- | ------------------- |
 | Mushroom    | Mario Kart Stadium      | 0x043C              | 0x26BC              |
@@ -253,7 +254,7 @@ A player may download only 4 ghosts per engine class per track. This is a result
 
 In all versions of the game, there are 32 fully functional download slots within the file. However, **only as of Version 2.1.0 and later may the player download up to 32 ghosts in total.** Prior to this version, it was possible to download up to just 16 ghosts in total when playing the game normally. As a result, in all versions of the game prior to Version 2.1.0, only the first 16 download slots were actually utilized, whereas the remaining 16 went completely unused by the game under normal circumstances. However, since these 16 unused download slots were still fully functional, it is possible to manually inject data into these slots, allowing for up to 32 downloaded ghosts even in these older versions.
 
-Below are the *base offsets* for each of the downloaded ghosts as of Version 2.0.0 and onward. For versions of the game earlier than this, subtract 0x2280 from each of the offsets below.
+Below are the *base offsets* for each of the downloaded ghosts as of Version 2.0.0 and onward.
 | Ghost Slot | Base Offset |
 | ---------- | ----------- |
 | 0          | 0x4548      |
