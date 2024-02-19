@@ -1,4 +1,5 @@
-*This page refers to how this file was formatted from Deluxe Version 1.0.0 to 1.7.2. For how this file formatted in Version 2.0.0 and later, see [[Ghost List]].*
+> [!NOTE]
+> *This page refers to how this file was formatted from Deluxe Version 1.0.0 to 1.7.2. For how this file is currently formatted in Version 2.0.0 and later, see [[Ghost List]].*
 
 Exclusive to Mario Kart 8 Deluxe is a file called `ghostlist.dat`, which lists information about all of the player's current records as well as any downloaded ghosts. The information that is contained in these files is limited to just what is necessary to display on the ghost selection screen when previewing any particular ghost. This is different from how Mario Kart 8 for Wii U handles it, which appears to use the ghost's filename directly instead of an external file.
 
