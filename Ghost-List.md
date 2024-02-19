@@ -116,48 +116,6 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 # Base Offsets
 **Please note that all subsequent offsets listed in this section assume that the game is on Version 2.0.0 or later.** Each subsection will also indicate how to properly adjust the offsets in this file for versions of the game prior to the Version 2.0.0 update.
 
-## Downloaded Ghosts
-A player may download only 4 ghosts per engine class per track. This is a result of a UI limitation that exists on both Mario Kart 8 for Wii U and Mario Kart 8 Deluxe. If there are more than 6 ghosts per engine class per track, then when attempting to play said track on said engine class in Time Trials, the game will freeze upon selecting the track and attempting to load the ghost selection screen. Since the staff ghost and personal record count towards this limit, the game restricts the player to just 4 downloaded ghosts per engine class per track so that this max limit of 6 is never violated.
-
-In all versions of the game, there are 32 fully functional download slots within the file. However, **only as of Version 2.1.0 and later may the player download up to 32 ghosts in total.** Prior to this version, it was possible to download up to just 16 ghosts in total when playing the game normally. As a result, in all versions of the game prior to Version 2.1.0, only the first 16 download slots were actually utilized, whereas the remaining 16 went completely unused by the game under normal circumstances. However, since these 16 unused download slots were still fully functional, it is possible to manually inject data into these slots, allowing for up to 32 downloaded ghosts even in these older versions.
-
-Below are the *base offsets* for each of the downloaded ghosts as of Version 2.0.0 and onward. For versions of the game earlier than this, subtract 0x2280 from each of the offsets below.
-| Ghost Slot | Base Offset |
-| ---------- | ----------- |
-| 0          | 0x4548      |
-| 1          | 0x45A4      |
-| 2          | 0x4600      |
-| 3          | 0x465C      |
-| 4          | 0x46B8      |
-| 5          | 0x4714      |
-| 6          | 0x4770      |
-| 7          | 0x47CC      |
-| 8          | 0x4828      |
-| 9          | 0x4884      |
-| 10         | 0x48E0      |
-| 11         | 0x493C      |
-| 12         | 0x4998      |
-| 13         | 0x49F4      |
-| 14         | 0x4A50      |
-| 15         | 0x4AAC      |
-| 16         | 0x4B08      |
-| 17         | 0x4B64      |
-| 18         | 0x4BC0      |
-| 19         | 0x4C1C      |
-| 20         | 0x4C78      |
-| 21         | 0x4CD4      |
-| 22         | 0x4D30      |
-| 23         | 0x4D8C      |
-| 24         | 0x4DE8      |
-| 25         | 0x4E44      |
-| 26         | 0x4EA0      |
-| 27         | 0x4EFC      |
-| 28         | 0x4F58      |
-| 29         | 0x4FB4      |
-| 30         | 0x5010      |
-| 31         | 0x506C      |
-
-
 ## Personal Ghosts
 The bulk of this file is dedicated to each of the player's personal records and basic information from their corresponding ghost data. Each personal record for a given track on a given engine class (150cc or 200cc) has a specific base offset. If the player has not set a record for a given track on a given engine class, then the corresponding record (starting at the appropriate base offset) will remain unfilled until the player does. See the [Records](#Records) section above for more info. Below are the *base offsets* for each track in each engine class. (*The ones for the new DLC tracks are unverified and may be incorrect.*)
 
@@ -288,3 +246,45 @@ The release of the Booster Course Pass coincided with the release of Version 2.0
 | Spiny       | 3DS Rosalina's Ice World | 0x21B4 (?)          | 0x4434 (?)          |
 | Spiny       | SNES Bowser Castle 3     | 0x2210 (?)          | 0x4490 (?)          |
 | Spiny       | Wii Rainbow Road         | 0x226C (?)          | 0x44EC (?)          |
+
+
+## Downloaded Ghosts
+A player may download only 4 ghosts per engine class per track. This is a result of a UI limitation that exists on both Mario Kart 8 for Wii U and Mario Kart 8 Deluxe. If there are more than 6 ghosts per engine class per track, then when attempting to play said track on said engine class in Time Trials, the game will freeze upon selecting the track and attempting to load the ghost selection screen. Since the staff ghost and personal record count towards this limit, the game restricts the player to just 4 downloaded ghosts per engine class per track so that this max limit of 6 is never violated.
+
+In all versions of the game, there are 32 fully functional download slots within the file. However, **only as of Version 2.1.0 and later may the player download up to 32 ghosts in total.** Prior to this version, it was possible to download up to just 16 ghosts in total when playing the game normally. As a result, in all versions of the game prior to Version 2.1.0, only the first 16 download slots were actually utilized, whereas the remaining 16 went completely unused by the game under normal circumstances. However, since these 16 unused download slots were still fully functional, it is possible to manually inject data into these slots, allowing for up to 32 downloaded ghosts even in these older versions.
+
+Below are the *base offsets* for each of the downloaded ghosts as of Version 2.0.0 and onward. For versions of the game earlier than this, subtract 0x2280 from each of the offsets below.
+| Ghost Slot | Base Offset |
+| ---------- | ----------- |
+| 0          | 0x4548      |
+| 1          | 0x45A4      |
+| 2          | 0x4600      |
+| 3          | 0x465C      |
+| 4          | 0x46B8      |
+| 5          | 0x4714      |
+| 6          | 0x4770      |
+| 7          | 0x47CC      |
+| 8          | 0x4828      |
+| 9          | 0x4884      |
+| 10         | 0x48E0      |
+| 11         | 0x493C      |
+| 12         | 0x4998      |
+| 13         | 0x49F4      |
+| 14         | 0x4A50      |
+| 15         | 0x4AAC      |
+| 16         | 0x4B08      |
+| 17         | 0x4B64      |
+| 18         | 0x4BC0      |
+| 19         | 0x4C1C      |
+| 20         | 0x4C78      |
+| 21         | 0x4CD4      |
+| 22         | 0x4D30      |
+| 23         | 0x4D8C      |
+| 24         | 0x4DE8      |
+| 25         | 0x4E44      |
+| 26         | 0x4EA0      |
+| 27         | 0x4EFC      |
+| 28         | 0x4F58      |
+| 29         | 0x4FB4      |
+| 30         | 0x5010      |
+| 31         | 0x506C      |
