@@ -6,6 +6,7 @@ At the moment this wiki contains just the documentation for various different fi
 - [[Ghost Data (Wii U)]]
 - [[Ghost Data (Deluxe)]]
 - [[Ghost List]] (Deluxe Only)
+  - [[Before v2.0.0|Ghost List (Before v2.0.0)]]
 
 ## Identifiers
 - [[Battle Course IDs]] (Deluxe Only)
