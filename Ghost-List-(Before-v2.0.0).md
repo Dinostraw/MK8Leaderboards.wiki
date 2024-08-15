@@ -3,7 +3,7 @@
 
 Exclusive to Mario Kart 8 Deluxe is a file called `ghostlist.dat`, which lists information about all of the player's current records as well as any downloaded ghosts. The information that is contained in these files is limited to just what is necessary to display on the ghost selection screen when previewing any particular ghost. This is different from how Mario Kart 8 for Wii U handles it, which appears to use the ghost's filename directly instead of an external file.
 
-From Version 1.0.0 through 1.7.2 of the game, this file is always 0x2E48 bytes in length. This would later change in Version 2.0.0, where this file is now always 0x50C8 bytes in length. This is due to Version 2.0.0 coinciding with the release of the Booster Course Pass DLC, which added 48 newly remade tracks over the course of six waves. The file was reorganized to make room for ghosts set by the player on these new DLC tracks, so a majority of the offsets in Version 1.0.0 to 1.7.2 will be different when compared to those in Version 2.0.0 and onward. Though there doesn't seem to be a version number or indicator in the header info, the file size is perhaps enough to differentiate between different versions of this file.
+From Version 1.0.0 through 1.7.2 of the game, this file is always 0x2E48 bytes in length. This would later change in Version 2.0.0, where this file is now always 0x50C8 bytes in length. This is due to Version 2.0.0 coinciding with the initial release of the Booster Course Pass DLC, which added 48 newly remade tracks over the course of six waves. The file was reorganized to make room for ghosts set by the player on these new DLC tracks, so a majority of the offsets in Version 1.0.0 to 1.7.2 differ when compared to those in Version 2.0.0 and onward. Though there doesn't seem to be a version number or indicator in the header info, the file size is perhaps enough to differentiate between different versions of this file.
 
 **All data in this file is formatted as *Little-Endian.***
 
@@ -12,11 +12,11 @@ There is a 0x48-byte header at the start of the file. Below is information about
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0x00   | 0x04 | File Type<br>The hex values are always `4C 47 54 43` (or `LGTC` when converting each byte to ASCII) |
-| 0x04   | 0x04 | Game Version (?)<br>Unused on Deluxe; the hex values always consist of zeros |
+| 0x04   | 0x04 | Game Version (?)<br>Unused on Deluxe; always consists of zeros |
 | 0x08   | 0x04 | File Size (in bytes)<br>Always `0x2E48` |
-| 0x0C   | 0x2C | Padding (?)<br>The hex values appear to always consist of zeros |
+| 0x0C   | 0x2C | Padding (?)<br>Appears to always consist of zeros |
 | 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
-| 0x3C   | 0x0C | Padding (?)<br>The hex values appear to always consist of zeros |
+| 0x3C   | 0x0C | Padding (?)<br>Appears to always consist of zeros |
 
 # Records
 After the header (or in other words, starting at offset 0x48), the remaining data can currently be divided up into 128 sections. The last 32 of these sections are reserved for any ghosts which the player has downloaded. The remaining 96 sections are for each of the player's records. From Version 1.0.0 to 1.7.2, there are 48 tracks in the game, and a player may set a record in 150cc and 200cc for each track. Each of these sections is 0x5C bytes in length and corresponds to a specific ghost either downloaded or set by the player. If a player has not set a personal record on a specific track, then its corresponding section in the file will be unfilled. An unfilled section starts with `FF FF FF FF` and follows up with 0x58 bytes of zeros.
@@ -29,9 +29,9 @@ For the sake of brevity, each offset mentioned in this entire section (including
 | 0x00   | 4    | uint32 | Slot ID:<br><ul><li>For Personal Ghosts:<br>Simply subtract 0x10 from the track ID.</li><li>For Downloaded Ghosts:<ol><li>150cc: Hex form of the [Slot Number](#downloaded-ghosts) (ranges from `00` to `1F`).</li><li>200cc: Add 0x20 to the [Slot Number](#downloaded-ghosts) (ranges from `20` to `3F`).</li></ol></li></ul> |
 | 0x04   | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, and Mii; defaults to `00` for all other characters |
 | 0x05   | 1    | uint8  | [Mii Weight Class](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Used only by runs which use Mii; defaults to `00` for all other characters |
-| 0x06   | 2    | uint16 | Padding (?)<br>The hex values appear to always be `00 00` |
+| 0x06   | 2    | uint16 | Padding (?)<br>Appears to always be `00 00` |
 | 0x08   | 2    | uint16 | Country ID<br>Stored in the *reverse order* of the [two-letter country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements); defaults to `00 00` for accounts without any associated location data |
-| 0x0A   | 2    | uint16 | Padding (?)<br>The hex values appear to always be `00 00` |
+| 0x0A   | 2    | uint16 | Padding (?)<br>Appears to always be `00 00` |
 | 0x0C   | 4    | uint32 | Motion Controls Flag (indicated by the Wheel icon in-game)<br>`0`: No Substantial Motion Controls Usage<br>`1`: Substantial Motion Controls Usage|
 | 0x10   | 4    | uint32 | [Track ID](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) |
 
@@ -75,7 +75,7 @@ Despite the fact that the ghost data itself leaves room for a total of 10 laps, 
 | 0x32   | 2    | uint16 | Milliseconds |
 
 ### Lap 4 Time
-Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
+Currently used by only GCN Baby Park; all other tracks simply contain zeros for each field.
 | Offset | Size |  Type  | Description  |
 | ------ | ---- | ------ | ------------ |
 | 0x34   | 1    | uint8  | Minutes      |
@@ -83,7 +83,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | 0x36   | 2    | uint16 | Milliseconds |
 
 ### Lap 5 Time
-Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
+Currently used by only GCN Baby Park; all other tracks simply contain zeros for each field.
 | Offset | Size |  Type  | Description  |
 | ------ | ---- | ------ | ------------ |
 | 0x38   | 1    | uint8  | Minutes      |
@@ -91,7 +91,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | 0x3A   | 2    | uint16 | Milliseconds |
 
 ### Lap 6 Time
-Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
+Currently used by only GCN Baby Park; all other tracks simply contain zeros for each field.
 | Offset | Size |  Type  | Description  |
 | ------ | ---- | ------ | ------------ |
 | 0x3C   | 1    | uint8  | Minutes      |
@@ -99,7 +99,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | 0x3E   | 2    | uint16 | Milliseconds |
 
 ### Lap 7 Time
-Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
+Currently used by only GCN Baby Park; all other tracks simply contain zeros for each field.
 | Offset | Size |  Type  | Description  |
 | ------ | ---- | ------ | ------------ |
 | 0x40   | 1    | uint8  | Minutes      |
@@ -110,7 +110,7 @@ Currently used by only GCN Baby Park; all other tracks simply have zero values f
 | Offset | Size |   Type   | Description  |
 | ------ | ---- | -------- | ------------ |
 | 0x44   | 0x14 | UTF-16[] | Player Name  |
-| 0x58   | 0x04 | uint32   | Padding (?)<br>The hex values appear to always be `00 00 00 00` |
+| 0x58   | 0x04 | uint32   | Padding (?)<br>Appears to always be `00 00 00 00` |
 
 # Base Offsets
 ## Personal Ghosts
