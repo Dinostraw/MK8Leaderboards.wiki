@@ -53,29 +53,178 @@ fg 2d 3d 15 00 00 19 0f 03 03b2fd 00a1ca 008253 00730c 0080aa 008016 0081aa 0081
 fg 2f 3f 01 00 00 1b 03 09 10d204 01a10a 015190 019352 000000 000000 000000 000000 004e0069006e2605005200690065000000060000 4a50 00 0000.dat
 </pre>
 Below is a table detailing each portion of the filename. For some reason, data that was originally more than one-byte long in the actual ghost data instead gets represented as big-endian hex strings, despite the fact that the ghost data itself is formatted as little-endian. So for any data value that spans more than a single byte (take each character in the Player Name for instance), the byte order will be the reverse of what appears in the actual ghost data. Note that the offset and size values are in terms of characters. They are also in _decimal_ to make counting easier in this instance.
-| Offset | Size | Description |
-| ------ | ---- | ----------- |
-| 0      | 2    | Type of Ghost<br>`sg`: 150cc Ghost<br>`fg`: 200cc Ghost |
-| 2      | 2    | Slot ID (represented as a hex string)<br>This takes one of two forms:<br><ol><li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li><li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li></ol> |
-| 4      | 2    | Track ID (represented as a hex string)<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
-| 6      | 2    | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) (represented as a hex string) |
-| 8      | 2    | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids) (represented as a hex string)<br>Only used by Yoshi, Shy Guy, both Inklings, and Mii. All other characters default to a value of `00`. |
-| 10     | 2    | [Mii Weight Class ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes) (represented as a hex string)<br>Only used by Mii. All other characters default to a value of `00`. |
-| 12     | 2    | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) (represented as a hex string) |
-| 14     | 2    | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) (represented as a hex string) |
-| 16     | 2    | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) (represented as a hex string) |
-| 18     | 6    | Total Time<br>This is divided up into three sections. Each section is a big-endian hex string representation, with the first, middle, and final sections being one, two, and three characters in length respectively. The first, middle, and final sections represent the following respectively: <ol><li>Minutes</li><li>Seconds</li><li>Milliseconds</li></ol>To show how this works in practice, take an example value of `1170d8`.<br>`1` = 1 minute<br>`17` = 23 seconds<br>`0d8` = 216 milliseconds<br>Thus, `1170d8` represents a total time of 1:23.216. |
-| 24     | 6    | Lap 1 Splits (same format as above) |
-| 30     | 6    | Lap 2 Splits (same format as above) |
-| 36     | 6    | Lap 3 Splits (same format as above) |
-| 42     | 6    | Lap 4 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`, which represents a time of 0:00.000. |
-| 48     | 6    | Lap 5 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
-| 54     | 6    | Lap 6 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
-| 60     | 6    | Lap 7 Splits (same format as above)<br>Used only on (GCN) Baby Park. For all other tracks, it uses a placeholder value of `000000`. |
-| 66     | 40   | Player Name (represented as a hex string that follows a UTF-16 Big-Endian format) |
-| 106    | 4    | Country ID (the [two-letter country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) represented as a hex string that follows an ASCII format) |
-| 110    | 2    | Motion Controls Flag (indicated by the Wheel icon in-game)<br>`00`: No Substantial Motion Controls Usage<br>`01`: Substantial Motion Controls Usage |
-| 112    | 4    | Padding (?)<br>Seems to always be `0000`. |
+<table>
+  <thead>
+    <tr>
+      <th>Offset</th><th>Size</th><th colspan="2">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td><td>2</td>
+      <td colspan="2">Type of Ghost<br>
+        <code>sg</code>: 150cc Ghost<br>
+        <code>fg</code>: 200cc Ghost
+      </td>
+    </tr>
+    <tr>
+      <td>2</td><td>2</td>
+      <td colspan="2">Slot ID (represented as a hex string)<br>This takes one of two forms:<br>
+        <ol>
+          <li>If the track is one of the 48 base-game tracks, then simply subtract 0x10 from the track ID.</li>
+          <li>If the track is one of the new DLC tracks, subtract 0x1B from the track ID instead.</li>
+        </ol>
+      </td>
+    </tr>
+    <tr>
+      <td>4</td><td>2</td>
+      <td colspan="2">Track ID (represented as a hex string)<br>Reference the <a href="https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs">Base-Game Track IDs</a> and <a href="https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs">DLC Track IDs</a> by clicking the appropriate links.</td>
+    </tr>
+    <tr>
+      <td>6</td><td>2</td>
+      <td colspan="2">
+        <a href="https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids">Character ID</a> (represented as a hex string)
+      </td>
+    </tr>
+    <tr>
+      <td>8</td><td>2</td>
+      <td colspan="2">
+        <a href="https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids">Character Variant ID</a> (represented as a hex string)<br>Only used by Yoshi, Shy Guy, both Inklings, and Mii. All other characters default to a value of <code>00</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>10</td><td>2</td>
+      <td colspan="2">
+        <a href="https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes">Mii Weight Class ID</a> (represented as a hex string)<br>Only used by Mii. All other characters default to a value of <code>00</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>12</td><td>2</td>
+      <td colspan="2">
+        <a href="https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids">Vehicle Body ID</a> (represented as a hex string)
+      </td>
+    </tr>
+    <tr>
+      <td>14</td><td>2</td>
+      <td colspan="2">
+        <a href="https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids">Tires ID</a> (represented as a hex string)
+      </td>
+    </tr>
+    <tr>
+      <td>16</td><td>2</td>
+      <td colspan="2">
+        <a href="https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids">Glider ID</a> (represented as a hex string)
+      </td>
+    </tr>
+    <tr>
+      <td>18</td><td>1</td><td>Minutes</td>
+      <td rowspan="3">Total Time<br>Each field is represented as a Big-Endian hex string.</td>
+    </tr>
+    <tr>
+      <td>19</td><td>2</td><td>Seconds</td>
+    </tr>
+    <tr>
+      <td>21</td><td>3</td><td>Milliseconds</td>
+    </tr>
+    <tr>
+      <td>24</td><td>1</td><td>Minutes</td>
+      <td rowspan="3">Lap 1<br>Each field is represented as a Big-Endian hex string.</td>
+    </tr>
+    <tr>
+      <td>25</td><td>2</td><td>Seconds</td>
+    </tr>
+    <tr>
+      <td>27</td><td>3</td><td>Milliseconds</td>
+    </tr>
+    <tr>
+      <td>30</td><td>1</td><td>Minutes</td>
+      <td rowspan="3">Lap 2<br>Each field is represented as a Big-Endian hex string.</td>
+    </tr>
+    <tr>
+      <td>31</td><td>2</td><td>Seconds</td>
+    </tr>
+    <tr>
+      <td>33</td><td>3</td><td>Milliseconds</td>
+    </tr>
+    <tr>
+      <td>36</td><td>1</td><td>Minutes</td>
+      <td rowspan="3">Lap 3<br>Each field is represented as a Big-Endian hex string.</td>
+    </tr>
+    <tr>
+      <td>37</td><td>2</td><td>Seconds</td>
+    </tr>
+    <tr>
+      <td>39</td><td>3</td><td>Milliseconds</td>
+    </tr>
+    <tr>
+      <td>42</td><td>1</td><td>Minutes</td>
+      <td rowspan="3">Lap 4<br>Each field is represented as a Big-Endian hex string. Used only on (GCN) Baby Park.
+        For all other tracks, it uses a placeholder value of <code>000000</code>, which represents a time of 0:00.000.
+      </td>
+    </tr>
+    <tr>
+      <td>43</td><td>2</td><td>Seconds</td>
+    </tr>
+    <tr>
+      <td>45</td><td>3</td><td>Milliseconds</td>
+    </tr>
+    <tr>
+      <td>48</td><td>1</td><td>Minutes</td>
+      <td rowspan="3">Lap 5<br>Each field is represented as a Big-Endian hex string. Used only on (GCN) Baby Park.
+        For all other tracks, it uses a placeholder value of <code>000000</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>49</td><td>2</td><td>Seconds</td>
+    </tr>
+    <tr>
+      <td>51</td><td>3</td><td>Milliseconds</td>
+    </tr>
+    <tr>
+      <td>54</td><td>1</td><td>Minutes</td>
+      <td rowspan="3">Lap 6<br>Each field is represented as a Big-Endian hex string. Used only on (GCN) Baby Park.
+        For all other tracks, it uses a placeholder value of <code>000000</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>55</td><td>2</td><td>Seconds</td>
+    </tr>
+    <tr>
+      <td>57</td><td>3</td><td>Milliseconds</td>
+    </tr>
+    <tr>
+      <td>60</td><td>1</td><td>Minutes</td>
+      <td rowspan="3">Lap 7<br>Each field is represented as a Big-Endian hex string. Used only on (GCN) Baby Park.
+        For all other tracks, it uses a placeholder value of <code>000000</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>61</td><td>2</td><td>Seconds</td>
+    </tr>
+    <tr>
+      <td>63</td><td>3</td><td>Milliseconds</td>
+    </tr>
+    <tr>
+      <td>66</td><td>40</td>
+      <td colspan="2">Player Name (represented as a hex string that follows a UTF-16 Big-Endian format)</td>
+    </tr>
+    <tr>
+      <td>106</td><td>4</td>
+      <td colspan="2">Country ID (the <a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements" rel="nofollow">two-letter country code</a> represented as a hex string that follows an ASCII format)</td>
+    </tr>
+    <tr>
+      <td>110</td><td>2</td>
+      <td colspan="2">Motion Controls Flag (indicated by the Wheel icon in-game)<br>
+        <code>00</code>: No Substantial Motion Controls Usage<br>
+        <code>01</code>: Substantial Motion Controls Usage
+      </td>
+    </tr>
+    <tr>
+      <td>112</td><td>4</td>
+      <td colspan="2">Padding (?)<br>Seems to always be <code>0000</code>.</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
