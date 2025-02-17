@@ -38,7 +38,7 @@ For the sake of brevity, each offset mentioned in this entire section (including
 | 0x0A   | 2    | uint16 | Padding<br>Always `00 00` |
 | 0x0C   | 1    | bool   | Motion Controls Flag (indicated by the Wheel icon in-game)<br>`0`: No Substantial Motion Controls Usage<br>`1`: Substantial Motion Controls Usage |
 | 0x0D   | 3    | uint8[] | Padding<br>Always `00 00 00` |
-| 0x10   | 4    | uint32 | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
+| 0x10   | 4    | int32 | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 
 ## Character and Vehicle Combo
 | Offset | Size |  Type  | Description |
