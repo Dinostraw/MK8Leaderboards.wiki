@@ -24,5 +24,5 @@ When a request is made to the rankings server, common data is returned alongside
 | 0xA5   | 0x08 | Padding (?)        | Always zeros         |
 | 0xAD   | 0x10 | uint8[]            | Stamp Unlock Flags   |
 | 0xBD   | 0x02 | uint8[]            | DLC Pack Unlock Flags |
-| 0xCF   | 0x01 | uint8              | Unknown, but always `0xFF` |
+| 0xBF   | 0x01 | uint8              | Unknown, but always `0xFF` |
 | 0xC0   | 0x10 | [GUIDv1](https://devblogs.microsoft.com/oldnewthing/20220928-00/?p=107221) | Local Account ID<br>The only difference between a GUID and a UUID is that Microsoft made some of the fields little-endian instead of big-endian as specified by RFC [4122](https://datatracker.ietf.org/doc/html/rfc4122#section-4.1.2) and [9562](https://datatracker.ietf.org/doc/html/rfc9562#name-uuid-version-1) |
