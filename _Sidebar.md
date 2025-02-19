@@ -7,13 +7,14 @@
     - [Glider IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids)
   - [Track IDs (Nintendo Clients)](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs)
 - Wii U
-  - [[Common Data]]
+  - [[Common Data (Wii U)]]
   - [[Ghost Data (Wii U)]]
     - [Filename Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#filename-format)
     - [Ghost Data Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)#ghost-data-format)
 - Deluxe
   - [[Battle Course IDs]]
   - [[Booster Track IDs]]
+  - [[Common Data (Deluxe)]]
   - [[Ghost Data (Deluxe)]]
     - [Filename Formats](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Deluxe)#filename-formats)
     - [Ghost Data Format](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Deluxe)#ghost-data-format)
