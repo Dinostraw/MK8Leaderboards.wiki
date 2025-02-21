@@ -1,4 +1,4 @@
-Special thanks to [Adam](https://gbatemp.net/threads/post-your-wiiu-cheat-codes-here.395443/page-454#post-8640417), [Scutlet](https://github.com/Scutlet), and Will for helping to gather the [Wii U equivalent](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)) of the below information.
+Special thanks to [Adam](https://gbatemp.net/threads/post-your-wiiu-cheat-codes-here.395443/page-454#post-8640417), [Kinnay](https://github.com/kinnay), [Scutlet](https://github.com/Scutlet), and Will for helping to gather the [Wii U equivalent](https://github.com/Dinostraw/MK8Leaderboards/wiki/Ghost-Data-(Wii-U)) of the below information.
 
 **Quick Note about Mario Kart 8 Deluxe Ghost Data**<br>
 The player can never get a time that is slower than 9:59.999, since the game simply ends the Time Trial run instantly once it hits this time. Additionally, if a player manages to complete a Time Trial run with a time of 5:00.000 or slower, then the game will not create a ghost for this run. Therefore, the slowest possible time that one can achieve in this game while still being able to save the ghost data is a 4:59.999.
@@ -89,7 +89,7 @@ Below is a table detailing each portion of the filename. For some reason, data t
     <tr>
       <td>8</td><td>2</td>
       <td colspan="2">
-        <a href="https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids">Character Variant ID</a> (represented as a hex string)<br>Only used by Yoshi, Shy Guy, both Inklings, and Mii. All other characters default to a value of <code>00</code>.
+        <a href="https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids">Character Variant ID</a> (represented as a hex string)<br>Only used by Yoshi, Shy Guy, either Inkling, either Mii, or Birdo. All other characters default to a value of <code>00</code>.
       </td>
     </tr>
     <tr>
@@ -221,7 +221,7 @@ Below is a table detailing each portion of the filename. For some reason, data t
     </tr>
     <tr>
       <td>112</td><td>4</td>
-      <td colspan="2">Padding (?)<br>Seems to always be <code>0000</code>.</td>
+      <td colspan="2">Always <code>0000</code> (Hard-coded)</td>
     </tr>
   </tbody>
 </table>
@@ -235,152 +235,114 @@ Ghost data can either be extracted directly from the game and its save data or b
 Ghost data that either was set by the player themselves in-game or was downloaded from the leaderboards in-game has an additional 0x48-byte header at the very beginning of the data. **This header does not exist in staff ghost data nor in ghost data that is downloaded using the Nintendo Clients package.** While most of this 0x48-byte header is unknown, below is some information that is known about it.
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
-| 0x00   | 0x04 | File Type<br>The hex values are always `43 54 47 30` (or `0GTC` when converting each byte to ASCII) |
-| 0x04   | 0x04 | Game Version (?)<br>Unused on Deluxe; the hex values always consist of zeros |
+| 0x00   | 0x04 | File Type<br>Always `30 47 54 43` (or `0GTC` when converting each byte to ASCII) |
+| 0x04   | 0x04 | Game Version (?)<br>Unused on Deluxe; always consists of zeros |
 | 0x08   | 0x04 | File Size (in bytes) |
-| 0x0C   | 0x2C | Padding (?)<br>The hex values appear to always consist of zeros |
+| 0x0C   | 0x2C | Padding (?)<br>Appears to always consist of zeros |
 | 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
-| 0x3C   | 0x0C | Padding (?)<br>The hex values appear to always consist of zeros |
+| 0x3C   | 0x0C | Padding (?)<br>Appears to always consist of zeros |
 
 ## Information Section
-The remaining offset values will assume that the additional 0x48 bytes of header data are **not present** in the ghost file, so if you're using ghost data that was either set in-game or downloaded in-game, then add an additional 0x48 to each of the offsets below.
-| Offset | Size | Description |
-| ------ | ---- | ----------- |
-| 0x00   | 8    | Unknown, but the hex values appear to always the same:<br>`00 0C 00 00 00 00 20 00` |
-| 0x08   | 4    | Size of Payload (everything after the 0x48-byte header) |
+The remaining offset values will assume that the additional 0x48 bytes of header data are **not present** in the ghost file, so if you're using ghost data that was either set or downloaded in-game, then add an additional 0x48 to each of the offsets below. The table below describes this section in its entirety. It is further broken down into various other structures which are detailed afterwards in their own subsections.
+| Offset | Size  | Format | Description |
+| ------ | ----- | ------ | ----------- |
+| 0x000  | 0x004 | uint32 | Section Size<br>Always `0xC00` |
+| 0x004  | 0x004 | uint32 | File Version (Always 1.0.0)<br>Assume a bit-order of LSB to MSB:<br><ul><li>Bits 00-10: Patch level ID</li><li>Bits 11-20: Minor version ID</li><li>Bits 21-31: Major version ID</li></ul> |
+| 0x008  | 0x004 | uint32 | Size of Payload (everything after the 0x48-byte header) |
+| 0x00C  | 0x01C | [Timestamp](#timestamp) | Creation Timestamp (in Local Time) |
+| 0x028  | 0x004 | uint32 | CRC-32 Checksum<br>This value is first zeroed out, and then a CRC-32 is calculated over the entire file (excluding the additional header); the resulting value is then set here |
+| 0x02C  | 0x1E4 | [RaceInfo](#race-info) | General Race Information |
+| 0x210  | 0x01C | [DriverInfo](#driver-info) | Character and Vehicle Combination<br>Under normal circumstances, this is an exact duplicate of the first entry in the DriverInfo array |
+| 0x22C  | 0x004 | uint32 | Padding (?)<br>Always consists of zeros |
+| 0x230  | 0x100 | [PlayerInfo](#player-info) | Player Information |
+| 0x330  | 0x050 | [RaceTime](#race-time)[10] | Laps 1-10 |
+| 0x380  | 0x008 | [RaceTime](#race-time) | Total Time |
+| 0x388  | 0x008 | [RaceKartResult](#race-kart-result) | Unknown |
+| 0x390  | 0x870 | uint8[] | Unknown |
 
 ### Timestamp
 When a new ghost is created, the timestamp from the user's local time is used and included in the ghost data.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
-| 0x0C   | 4    | uint32 | Year          |
-| 0x10   | 4    | uint32 | Month         |
-| 0x14   | 4    | uint32 | Day           |
-| 0x18   | 4    | uint32 | Weekday<br>From `0` (Sunday) to `6` (Saturday) |
-| 0x1C   | 4    | uint32 | Hour (?)      |
-| 0x20   | 4    | uint32 | Minute (?)    |
-| 0x24   | 4    | uint32 | Second (?)    |
+| 0x00   | 4    | uint32 | Year          |
+| 0x04   | 4    | uint32 | Month         |
+| 0x08   | 4    | uint32 | Day           |
+| 0x0C   | 4    | uint32 | Weekday<br>From `0` (Sunday) to `6` (Saturday) |
+| 0x10   | 4    | uint32 | Hour          |
+| 0x14   | 4    | uint32 | Minute        |
+| 0x18   | 4    | uint32 | Second        |
 
-### Engine Class
+### Race Info
+Quite a bit of information about the run is stored in the ghost data. This includes various settings, flags, driver information, the track, and others related to the run.
+| Offset | Size  | Format |  Description  |
+| ------ | ----- | ------ | ------------- |
+| 0x000  | 0x004 | int32  | Play Type<br>`0`: Local<br>`1`: Wi-Fi<br>`2`: Build Test |
+| 0x004  | 0x004 | int32  | Participation Type<br>`0`: Race<br>`1`: Replay<br>`2`: Spectate |
+| 0x008  | 0x004 | int32  | Gamemode<br>`0`: Grand Prix (impossible for vanilla ghosts)<br>`1`: VS Race (impossible for vanilla ghosts)<br>`2`: Time Trials<br>`3`: Battle (impossible for vanilla ghosts)<br>`4`: Title Race (impossible for vanilla ghosts)<br>`5`: Menu (impossible for vanilla ghosts)<br>`6`: Theater Menu (impossible for vanilla ghosts)<br>`7`: Customizer (impossible for vanilla ghosts) |
+| 0x00C  | 0x004 | int32  | Battle Mode<br>`0`: Coin Runners (impossible for vanilla ghosts)<br>`1`: Balloon Battle (impossible for vanilla ghosts)<br>`2`: Renegade Roundup (impossible for vanilla ghosts)<br>`3`: Bob-omb Blast (impossible for vanilla ghosts)<br>`4`: Shine Thief (impossible for vanilla ghosts)<br>`5`: None |
+| 0x010  | 0x004 | int32  | Engine Class<br>`0`: 50cc (impossible for vanilla ghosts)<br>`1`: 100cc (impossible for vanilla ghosts)<br>`2`: 150cc<br>`3`: 200cc |
+| 0x014  | 0x004 | int32  | CPU Difficulty<br>`0`: Easy COM<br>`1`: Normal COM<br>`2`: Hard COM |
+| 0x018  | 0x004 | int32  | Item Ruleset<br>`0`: Normal Items (impossible for vanilla ghosts)<br>`1`: Mushrooms Only (impossible for vanilla ghosts)<br>`2`: Shells Only (impossible for vanilla ghosts)<br>`3`: Bananas Only (impossible for vanilla ghosts)<br>`4`: Bob-ombs Only (impossible for vanilla ghosts)<br>`5`: No Items<br>`6`: No Items or Coins (impossible for vanilla ghosts)<br>`7`: Dynamic (impossible for vanilla ghosts)<br>`8`: Stoic (impossible for vanilla ghosts) |
+| 0x01C  | 0x004 | uint32 | Unknown |
+| 0x020  | 0x004 | uint32 | Unknown |
+| 0x024  | 0x002 | RaceFlags | Various flags |
+| 0x026  | 0x001 | bool   | Whether the match is Mirror Mode |
+| 0x027  | 0x001 | bool   | Whether teams are enabled |
+| 0x028  | 0x001 | u8     | Unknown |
+| 0x029  | 0x001 | u8     | Unknown |
+| 0x02A  | 0x001 | bool   | Whether the match is neither Time Trials nor Bob-omb Blast |
+| 0x02B  | 0x001 | u8     | Unknown; always `3` |
+| 0x02C  | 0x004 | uint32 | Unknown |
+| 0x030  | 0x150 | [DriverInfo](#driver-info)[12] | Information about Each Racer |
+| 0x180  | 0x004 | uint32 | Total Number of Racers |
+| 0x184  | 0x004 | uint32 | Number of Human Racers<br>A simple sum of the numbers of Master and Network Opponent racers |
+| 0x188  | 0x004 | uint32 | Number of Master Racers<br>The total number of human racers local to the console |
+| 0x18C  | 0x004 | uint32 | Number of CPU Racers |
+| 0x190  | 0x004 | uint32 | Number of Network Opponents<br>The total number of human racers from other consoles |
+| 0x194  | 0x004 | uint32 | Number of Ghosts |
+| 0x198  | 0x004 | uint32 | Number of Unoccupied Slots |
+| 0x19C  | 0x004 | uint32 | Unknown |
+| 0x1A0  | 0x004 | int32  | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
+| 0x1A4  | 0x040 | uint8[] | Padding (?) |
+
+### Driver Info
+In each Time Trial run, there may be at most two participants: the player themselves and an optional ghost. Some information for each participant gets stored within the ghost data itself. This consists of the character, vehicle combination, player type, and team for each participant. Additionally, as outlined in the [RaceInfo](#race-info) struct description, the player's own information is duplicated to another offset.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
-| 0x3C   | 4    | uint32 | Engine Class<br>`0`: 50cc (impossible for vanilla ghosts)<br>`1`: 100cc (impossible for vanilla ghosts)<br>`2`: 150cc<br>`3`: 200cc |
-
-### Character and Vehicle Combination
-It is currently unclear why each of these values occur at two separate offsets and in the exact same sequence.
-|    Offsets    | Size | Format | Description |
-| ------------- | ---- | ------ | ----------- |
-| 0x05C & 0x210 | 4    | uint32 | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) |
-| 0x060 & 0x214 | 4    | uint32 | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) |
-| 0x064 & 0x218 | 4    | uint32 | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
-| 0x068 & 0x21C | 4    | uint32 | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
-| 0x06C & 0x220 | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, both Inklings, and Mii; defaults to `00` for all other characters
-| 0x06D & 0x221 | 1    | uint8  | [Mii Weight Class](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Seems to be used only by runs which use Mii; defaults to `00` for all other characters
-
-### Course Info
-| Offset  | Size | Format | Description |
-| ------- | ---- | ------ | ----------- |
-| 0x1CC   | 4    | uint32 | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
-
-### Mii Info
-Just like on the Wii U version, in every single ghost file there is embedded Mii data so that the game can reconstruct the Mii in the case that a Mii was used in the run. Below is the start offset and size of the Mii data. The complete breakdown of the Mii data structure can be found [here](https://github.com/HEYimHeroic/mii2studio/blob/master/gen3_switchgame.ksy).
-| Offset | Size |       Format       |    Description    |
-| ------ | ---- | ------------------ | ----------------- |
-| 0x244  | 0x58 | Mii Data Structure | Embedded Mii Data |
-
-Below is one particular offset within the embedded Mii data that may be of interest.
-| Offset | Size |  Format  |   Description    |
-| ------ | ---- | -------- | ---------------- |
-| 0x254  | 0x14 | UTF-16[] | Mii Name         |
+| 0x00   | 4    | int32  | [Vehicle Body ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#vehicle-body-ids) |
+| 0x04   | 4    | int32  | [Tires ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#tires-ids) |
+| 0x08   | 4    | int32  | [Glider ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#glider-ids) |
+| 0x0C   | 4    | int32  | [Character ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-ids) |
+| 0x10   | 1    | uint8  | [Character Variant ID](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#character-variant-ids)<br>Used only by runs which use Yoshi, Shy Guy, either Inkling, either Mii, or Birdo; defaults to `00` for all other characters |
+| 0x11   | 1    | uint8  | [Mii Weight Class](https://github.com/Dinostraw/MK8Leaderboards/wiki/Character-and-Vehicle-Part-IDs#mii-weight-classes)<br>Used only by runs which use either Mii; defaults to `00` for all other characters |
+| 0x12   | 2    | uint16 | Padding |
+| 0x14   | 4    | int32  | Player Type<br>`0`: Master<br>`1`: CPU<br>`2`: Network Opponent<br>`3`: Ghost<br>`4`: None (Unoccupied) |
+| 0x18   | 4    | int32  | Team<br>`0`: Red<br>`1`: Blue<br>`2`: None (Solo) |
 
 ### Player Info
+Just like on the Wii U version, every single ghost file includes information about the player at the time of the ghost being created. This includes many different statistics, flags, and even the entire Mii data struct for the player.
+
+If a Mii was used in the run, then this Mii is included in the ghost data. Otherwise, the Mii being used for the player's save data is instead included. Regardless, Mii data is always embedded in the ghost data so that if a Mii was used in the run, the game can reconstruct it for use during playback. The complete breakdown of the Mii data structure can be found either [here](https://github.com/HEYimHeroic/mii2studio/blob/master/gen3_switchgame.ksy) (thanks to HEYimHeroic) or [here](https://github.com/kinnay/NintendoClients/wiki/Mii-Data-%28Switch%29) (thanks to Kinnay).
 | Offset  | Size |  Format  | Description |
 | ------- | ---- | -------- | ----------- |
-| 0x2A0   | 0x02 | char[]   | Country ID<br>Stored in the *reverse* order of the [two-letter country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) |
-| 0x2A2   | 0x02 | uint16   | Region ID (?)<br>Unused on Deluxe; always `00 FF` |
-| 0x300   | 0x14 | UTF-16[] | Player Name (Nickname on the User Profile) |
+| 0x00    | 0xD0 | [Common Data](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) | Core Player Info |
+| 0xD0    | 0x2A | UTF-16[] | Player Name<br>Nickname on the User Profile; only the first ten code units are ever used as a result |
+| 0xFA    | 0x06 | uint8[]  | Padding (?)<br>Always zeros |
 
-### Total Time and Lap Splits
-#### Lap 1 Time
+### Race Time
+Both the total time and each lap or section time use this same structure. Nearly every track contains either three laps or three sections. The only exception to this is GCN Baby Park, which contains 7 laps. As such, Laps 4 through 7 are only ever used by GCN Baby Park; all other tracks simply have zeros for each offset.
+
+Laps 8, 9 and 10, however, are a different story. For each of these laps, all ghost data contains filler values across the latter 4 bytes which make up the lap time. This filler value is `09 3B E7 03`, which is equivalent to a time of 9:59.999. This is because the game initializes each lap with its maximum possible time of 9:59.999. Once the run's splits are written to the ghost data, only Laps 1-7 are updated, leaving Laps 8-10 at their default values. This also suggests that the developers left room for a track in Time Trials to last for up to 10 laps, but the functionality remains unused.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
-| 0x334  | 1    | uint8  | Minutes       |
-| 0x335  | 1    | uint8  | Seconds       |
-| 0x336  | 2    | uint16 | Milliseconds  |
+| 0x00   | 4    | uint32 | Padding       |
+| 0x04   | 1    | uint8  | Minutes       |
+| 0x05   | 1    | uint8  | Seconds       |
+| 0x06   | 2    | uint16 | Milliseconds  |
 
-#### Lap 2 Time
+### Race Kart Result
+The full purpose of this struct isn't fully understood yet. However, it does contain flags which indicate whether a run was set with substantial motion controls usage.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
-| 0x33C  | 1    | uint8  | Minutes       |
-| 0x33D  | 1    | uint8  | Seconds       |
-| 0x33E  | 2    | uint16 | Milliseconds  |
-
-#### Lap 3 Time
-| Offset | Size | Format |  Description  |
-| ------ | ---- | ------ | ------------- |
-| 0x344  | 1    | uint8  | Minutes       |
-| 0x345  | 1    | uint8  | Seconds       |
-| 0x346  | 2    | uint16 | Milliseconds  |
-
-#### Lap 4 Time
-Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
-| Offset | Size | Format |  Description  |
-| ------ | ---- | ------ | ------------- |
-| 0x34C  | 1    | uint8  | Minutes       |
-| 0x34D  | 1    | uint8  | Seconds       |
-| 0x34E  | 2    | uint16 | Milliseconds  |
-
-#### Lap 5 Time
-Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
-| Offset | Size | Format |  Description  |
-| ------ | ---- | ------ | ------------- |
-| 0x354  | 1    | uint8  | Minutes       |
-| 0x355  | 1    | uint8  | Seconds       |
-| 0x356  | 2    | uint16 | Milliseconds  |
-
-#### Lap 6 Time
-Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
-| Offset | Size | Format |  Description  |
-| ------ | ---- | ------ | ------------- |
-| 0x35C  | 1    | uint8  | Minutes       |
-| 0x35D  | 1    | uint8  | Seconds       |
-| 0x35E  | 2    | uint16 | Milliseconds  |
-
-#### Lap 7 Time
-Currently used by only GCN Baby Park; all other tracks simply have zero values for each offset.
-| Offset | Size | Format |  Description  |
-| ------ | ---- | ------ | ------------- |
-| 0x364  | 1    | uint8  | Minutes       |
-| 0x365  | 1    | uint8  | Seconds       |
-| 0x366  | 2    | uint16 | Milliseconds  |
-
-#### Lap 8 Time
-All ghost data seems to contain filler values across the 4 bytes which make up a lap time. This filler value is `09 3B E7 03`, which is equivalent to a time of 9:59.999. This suggests that the developers left room for a track in Time Trials to last for up to 10 laps, but the offsets for this, Lap 9, and Lap 10 currently go unused by any track in the game. It's interesting that this data isn't simply all zeros, since for tracks other than GCN Baby Park, laps 4 through 7 simply contain zero values at each offset.
-| Offset | Size | Format |  Description  |
-| ------ | ---- | ------ | ------------- |
-| 0x36C  | 1    | uint8  | Minutes       |
-| 0x36D  | 1    | uint8  | Seconds       |
-| 0x36E  | 2    | uint16 | Milliseconds  |
-
-#### Lap 9 Time
-All ghost data seems to contain filler values that read `09 3B E7 03`, refer to Lap 8 for the full explanation.
-| Offset | Size | Format |  Description  |
-| ------ | ---- | ------ | ------------- |
-| 0x374  | 1    | uint8  | Minutes       |
-| 0x375  | 1    | uint8  | Seconds       |
-| 0x376  | 2    | uint16 | Milliseconds  |
-
-#### Lap 10 Time
-All ghost data seems to contain filler values that read `09 3B E7 03`, refer to Lap 8 for the full explanation.
-| Offset | Size | Format |  Description  |
-| ------ | ---- | ------ | ------------- |
-| 0x37C  | 1    | uint8  | Minutes       |
-| 0x37D  | 1    | uint8  | Seconds       |
-| 0x37E  | 2    | uint16 | Milliseconds  |
-
-#### Total Time
-| Offset | Size | Format |  Description  |
-| ------ | ---- | ------ | ------------- |
-| 0x384  | 1    | uint8  | Minutes       |
-| 0x385  | 1    | uint8  | Seconds       |
-| 0x386  | 2    | uint16 | Milliseconds  |
+| 0x00   | 4    | uint32 | Racer-Specific Flags<br>Assume a bit-order of LSB to MSB:<ul><li>Bits 00-08: Unknown</li><li>Bits 09-10: Motion Controls Indicators</li><li>Bits 11-31: Unknown</li></ul> |
+| 0x04   | 4    | uint32 | Unknown       |
