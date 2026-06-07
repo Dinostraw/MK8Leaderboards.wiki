@@ -215,8 +215,9 @@ Below is a table detailing each portion of the filename. For some reason, data t
     <tr>
       <td>110</td><td>2</td>
       <td colspan="2">Motion Controls Flag (indicated by the Wheel icon in-game)<br>
-        <code>00</code>: No Substantial Motion Controls Usage<br>
-        <code>01</code>: Substantial Motion Controls Usage
+        <code>00</code>: No Substantial Motion Controls Usage (80% or below)<br>
+        <code>01</code>: Substantial Motion Controls Usage (above 80%)<br>
+        <code>02</code>: Gold Motion Controls (above 80% plus at least 50 of the last 100 races used motion)
       </td>
     </tr>
     <tr>
@@ -236,29 +237,36 @@ Ghost data that either was set by the player themselves in-game or was downloade
 | Offset | Size | Description |
 | ------ | ---- | ----------- |
 | 0x00   | 0x04 | File Type<br>Always `30 47 54 43` (or `0GTC` when converting each byte to ASCII) |
-| 0x04   | 0x04 | Game Version (?)<br>Unused on Deluxe; always consists of zeros |
+| 0x04   | 0x04 | Game Version (?)<br>Unused on Deluxe; always zeros |
 | 0x08   | 0x04 | File Size (in bytes) |
-| 0x0C   | 0x2C | Padding (?)<br>Appears to always consist of zeros |
+| 0x0C   | 0x2C | Padding (?)<br>Always zeros |
 | 0x38   | 0x04 | CRC-32 Checksum (for all bytes from offset 0x48 till the end) |
-| 0x3C   | 0x0C | Padding (?)<br>Appears to always consist of zeros |
+| 0x3C   | 0x04 | CRC-32 Checksum (unused; always zeros) |
+| 0x40   | 0x04 | CRC-32 Checksum (unused; always zeros) |
+| 0x44   | 0x04 | CRC-32 Checksum (unused; always zeros) |
 
 ## Information Section
 The remaining offset values will assume that the additional 0x48 bytes of header data are **not present** in the ghost file, so if you're using ghost data that was either set or downloaded in-game, then add an additional 0x48 to each of the offsets below. The table below describes this section in its entirety. It is further broken down into various other structures which are detailed afterwards in their own subsections.
 | Offset | Size  | Format | Description |
 | ------ | ----- | ------ | ----------- |
 | 0x000  | 0x004 | uint32 | Section Size<br>Always `0xC00` |
-| 0x004  | 0x004 | uint32 | File Version (Always 1.0.0)<br>Assume a bit-order of LSB to MSB:<br><ul><li>Bits 00-10: Patch level ID</li><li>Bits 11-20: Minor version ID</li><li>Bits 21-31: Major version ID</li></ul> |
+| 0x004  | 0x004 | uint32 | System Version (Always 1.0.0)<br>Assume a bit-order of LSB to MSB:<br><ul><li>Bits 00-10: Patch level ID</li><li>Bits 11-20: Minor version ID</li><li>Bits 21-31: Major version ID</li></ul> |
 | 0x008  | 0x004 | uint32 | Size of Payload (everything after the 0x48-byte header) |
 | 0x00C  | 0x01C | [Timestamp](#timestamp) | Creation Timestamp (in Local Time) |
 | 0x028  | 0x004 | uint32 | CRC-32 Checksum<br>This value is first zeroed out, and then a CRC-32 is calculated over the entire file (excluding the additional header); the resulting value is then set here |
 | 0x02C  | 0x1E4 | [RaceInfo](#race-info) | General Race Information |
 | 0x210  | 0x01C | [DriverInfo](#driver-info) | Character and Vehicle Combination<br>Under normal circumstances, this is an exact duplicate of the first entry in the DriverInfo array |
-| 0x22C  | 0x004 | uint32 | Padding (?)<br>Always consists of zeros |
+| 0x22C  | 0x004 | uint32 | Padding (?)<br>Always zeros |
 | 0x230  | 0x100 | [PlayerInfo](#player-info) | Player Information |
 | 0x330  | 0x050 | [RaceTime](#race-time)[10] | Laps 1-10 |
 | 0x380  | 0x008 | [RaceTime](#race-time) | Total Time |
-| 0x388  | 0x008 | [RaceKartResult](#race-kart-result) | Unknown |
-| 0x390  | 0x870 | uint8[] | Unknown |
+| 0x388  | 0x008 | [RaceKartResult](#race-kart-result) | Race Result Information |
+| 0x390  | 0x001 | uint8   | Filename Version<br>Always zero |
+| 0x391  | 0x001 | uint8   | File Version |
+| 0x392  | 0x002 | uint16  | Padding (?)<br>Always zeros |
+| 0x394  | 0x608 | [RecordKartData](#record-kart-data) | Unknown |
+| 0x99C  | 0x004 | uint32  | Padding (?)<br>Always zeros |
+| 0x9A0  | 0x260 | uint8[] | Padding (?)<br>Always zeros |
 
 ### Timestamp
 When a new ghost is created, the timestamp from the user's local time is used and included in the ghost data.
@@ -283,25 +291,25 @@ Quite a bit of information about the run is stored in the ghost data. This inclu
 | 0x010  | 0x004 | int32  | Engine Class<br>`0`: 50cc (impossible for vanilla ghosts)<br>`1`: 100cc (impossible for vanilla ghosts)<br>`2`: 150cc<br>`3`: 200cc |
 | 0x014  | 0x004 | int32  | CPU Difficulty<br>`0`: Easy COM<br>`1`: Normal COM<br>`2`: Hard COM |
 | 0x018  | 0x004 | int32  | Item Ruleset<br>`0`: Normal Items (impossible for vanilla ghosts)<br>`1`: Mushrooms Only (impossible for vanilla ghosts)<br>`2`: Shells Only (impossible for vanilla ghosts)<br>`3`: Bananas Only (impossible for vanilla ghosts)<br>`4`: Bob-ombs Only (impossible for vanilla ghosts)<br>`5`: No Items<br>`6`: No Items or Coins (impossible for vanilla ghosts)<br>`7`: Dynamic (impossible for vanilla ghosts)<br>`8`: Stoic (impossible for vanilla ghosts) |
-| 0x01C  | 0x004 | uint32 | Unknown |
-| 0x020  | 0x004 | uint32 | Unknown |
+| 0x01C  | 0x004 | int32  | Battle Round Length<br>`0`: 1 minute<br>`1`: 2 minutes<br>`2`: 3 minutes<br>`3`: 4 minutes<br>`4`: 5 minutes |
+| 0x020  | 0x004 | int32  | Unknown |
 | 0x024  | 0x002 | RaceFlags | Various flags |
 | 0x026  | 0x001 | bool   | Whether the match is Mirror Mode |
 | 0x027  | 0x001 | bool   | Whether teams are enabled |
-| 0x028  | 0x001 | u8     | Unknown |
-| 0x029  | 0x001 | u8     | Unknown |
+| 0x028  | 0x001 | bool   | Whether teams are enabled (?) (unknown why it's repeated) |
+| 0x029  | 0x001 | bool   | Whether blue team is the police team in Renegade Roundup |
 | 0x02A  | 0x001 | bool   | Whether the match is neither Time Trials nor Bob-omb Blast |
-| 0x02B  | 0x001 | u8     | Unknown; always `3` |
-| 0x02C  | 0x004 | uint32 | Unknown |
-| 0x030  | 0x150 | [DriverInfo](#driver-info)[12] | Information about Each Racer |
-| 0x180  | 0x004 | uint32 | Total Number of Racers |
-| 0x184  | 0x004 | uint32 | Number of Human Racers<br>A simple sum of the numbers of Master and Network Opponent racers |
-| 0x188  | 0x004 | uint32 | Number of Master Racers<br>The total number of human racers local to the console |
-| 0x18C  | 0x004 | uint32 | Number of CPU Racers |
-| 0x190  | 0x004 | uint32 | Number of Network Opponents<br>The total number of human racers from other consoles |
-| 0x194  | 0x004 | uint32 | Number of Ghosts |
-| 0x198  | 0x004 | uint32 | Number of Unoccupied Slots |
-| 0x19C  | 0x004 | uint32 | Unknown |
+| 0x02B  | 0x001 | uint8  | Unknown; always `3` |
+| 0x02C  | 0x004 | uint32 | Random seed for the match |
+| 0x030  | 0x150 | [DriverInfo](#driver-info)[12] | Information about each racer |
+| 0x180  | 0x004 | int32  | Total Number of Racers |
+| 0x184  | 0x004 | int32  | Number of Human Racers<br>A simple sum of the numbers of Master and Network Opponent racers |
+| 0x188  | 0x004 | int32  | Number of Master Racers<br>The total number of human racers local to the console |
+| 0x18C  | 0x004 | int32  | Number of CPU Racers |
+| 0x190  | 0x004 | int32  | Number of Network Opponents<br>The total number of human racers from other consoles |
+| 0x194  | 0x004 | int32  | Number of Ghosts |
+| 0x198  | 0x004 | int32  | Number of Unoccupied Slots |
+| 0x19C  | 0x004 | int32  | Number of Target Racers<br>Its purpose is currently unknown; used only for the title screen demo races and matches set to Build Test |
 | 0x1A0  | 0x004 | int32  | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
 | 0x1A4  | 0x040 | uint8[] | Padding (?) |
 
@@ -325,7 +333,7 @@ Just like on the Wii U version, every single ghost file includes information abo
 If a Mii was used in the run, then this Mii is included in the ghost data. Otherwise, the Mii being used for the player's save data is instead included. Regardless, Mii data is always embedded in the ghost data so that if a Mii was used in the run, the game can reconstruct it for use during playback. The complete breakdown of the Mii data structure can be found either [here](https://github.com/HEYimHeroic/mii2studio/blob/master/gen3_switchgame.ksy) (thanks to HEYimHeroic) or [here](https://github.com/kinnay/NintendoClients/wiki/Mii-Data-%28Switch%29) (thanks to Kinnay).
 | Offset  | Size |  Format  | Description |
 | ------- | ---- | -------- | ----------- |
-| 0x00    | 0xD0 | [Common Data](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) | Core Player Info |
+| 0x00    | 0xD0 | [Common Data](https://github.com/Dinostraw/MK8Leaderboards/wiki/Common-Data-%28Deluxe%29) | Core Player Info |
 | 0xD0    | 0x2A | UTF-16[] | Player Name<br>Nickname on the User Profile; only the first ten code units are ever used as a result |
 | 0xFA    | 0x06 | uint8[]  | Padding (?)<br>Always zeros |
 
@@ -341,8 +349,14 @@ Laps 8, 9 and 10, however, are a different story. For each of these laps, all gh
 | 0x06   | 2    | uint16 | Milliseconds  |
 
 ### Race Kart Result
-The full purpose of this struct isn't fully understood yet. However, it does contain flags which indicate whether a run was set with substantial motion controls usage.
+Like all the other race and battle modes, Time Trials creates a set of match results for each participating player. In the ghost data, however, just the race results for the player who set the run are stored. This includes the race ranking, a bit-packed copy of the total time of the run, and a few other flags.
 | Offset | Size | Format |  Description  |
 | ------ | ---- | ------ | ------------- |
-| 0x00   | 4    | uint32 | Racer-Specific Flags<br>Assume a bit-order of LSB to MSB:<ul><li>Bits 00-08: Unknown</li><li>Bits 09-10: Motion Controls Indicators</li><li>Bits 11-31: Unknown</li></ul> |
-| 0x04   | 4    | uint32 | Unknown       |
+| 0x00   | 4    | uint32 | Racer-Specific Flags<br>Assume a bit-order of LSB to MSB:<ul><li>Bits 00-03: Match Ranking</li><li>Bits 04-07: Match Ranking (Repeated?)</li><li>Bit 08: Whether the racer is a CPU</li><li>Bits 09-10: Motion Controls Indicators</li><li>Bits 11-20: Match Score</li><li>Bits 21-31: Padding</li></ul> |
+| 0x04   | 4    | uint32 | Finish Time<br>Assume a bit-order of LSB to MSB:<ul><li>Bits 00-03: Minutes</li><li>Bits 04-09: Seconds</li><li>Bits 10-19: Milliseconds</li><li>Bits 20-31: Padding</li></ul> |
+
+### Record Kart Data
+The purpose of this struct is not understood yet.
+| Offset | Size  | Format  |  Description  |
+| ------ | ----- | ------- | ------------- |
+| 0x00   | 0x608 | uint8[] | Unknown       |
