@@ -310,8 +310,8 @@ Quite a bit of information about the run is stored in the ghost data. This inclu
 | 0x194  | 0x004 | int32  | Number of Ghosts |
 | 0x198  | 0x004 | int32  | Number of Unoccupied Slots |
 | 0x19C  | 0x004 | int32  | Number of Target Racers<br>Its purpose is currently unknown; used only for the title screen demo races and matches set to Build Test |
-| 0x1A0  | 0x004 | int32  | Track ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links. |
-| 0x1A4  | 0x040 | uint8[] | Padding (?) |
+| 0x1A0  | 0x004 | int32  | Course ID<br>Reference the [Base-Game Track IDs](https://github.com/Kinnay/NintendoClients/wiki/Mario-Kart-8-Track-IDs) and [DLC Track IDs](https://github.com/Dinostraw/MK8Leaderboards/wiki/Booster-Track-IDs) by clicking the appropriate links |
+| 0x1A4  | 0x040 | char[] | Test Course Name<br>Always null-terminated; used only when the course ID is set to `1` |
 
 ### Driver Info
 In each Time Trial run, there may be at most two participants: the player themselves and an optional ghost. Some information for each participant gets stored within the ghost data itself. This consists of the character, vehicle combination, player type, and team for each participant. Additionally, as outlined in the [RaceInfo](#race-info) struct description, the player's own information is duplicated to another offset.
